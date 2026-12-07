@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Mockup D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <style>
+    :root { --paper: #fdfcf9; --ink: #14181f; --muted: #5d6470; --rule: #d9d6cf; --navy: #1f3a5f; --red: #a3312a; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px 120px; }
+
+    .masthead { border-bottom: 3px double var(--ink); padding: 26px 0 14px; display: flex; justify-content: space-between; align-items: baseline; }
+    .masthead .name { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; text-decoration: none; }
+    .masthead nav { display: flex; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    .masthead nav a { text-decoration: none; color: var(--muted); }
+    .masthead nav a:hover { color: var(--red); }
+
+    .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; padding: 72px 0 64px; border-bottom: 1px solid var(--rule); }
+    .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+    .hero h1 { font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; margin-top: 16px; }
+    .hero h1 em { color: var(--navy); }
+    .hero .dek { margin-top: 22px; font-size: 20px; color: var(--muted); max-width: 30em; }
+    .hero aside { border-left: 1px solid var(--rule); padding-left: 32px; align-self: end; }
+    .portrait { width: 100%; aspect-ratio: 4/5; background: repeating-linear-gradient(135deg, #eeeae2 0 10px, #f5f2ec 10px 20px); display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+    .caption { margin-top: 10px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+    .cols { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; padding: 56px 0; border-bottom: 1px solid var(--rule); }
+    .cols h2 { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .cols h2 + p { margin-top: 12px; font-style: italic; color: var(--muted); font-size: 15px; }
+    .body p + p { margin-top: 16px; }
+    .body p:first-child::first-letter { float: left; font-size: 64px; line-height: .85; font-weight: 700; padding: 6px 10px 0 0; color: var(--navy); }
+    .focus { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .focus span { font-size: 13px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 2px; color: var(--navy); }
+
+    .pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+    .piece { padding: 22px 24px 26px 0; border-right: 1px solid var(--rule); text-decoration: none; }
+    .piece + .piece { padding-left: 24px; }
+    .piece:last-child { border-right: 0; }
+    .piece .type { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+    .piece h3 { font-size: 21px; font-weight: 600; line-height: 1.25; margin-top: 10px; }
+    a.piece:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .piece p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+    .cv { width: 100%; border-collapse: collapse; }
+    .cv td { padding: 16px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+    .cv tr:first-child td { border-top: 1px solid var(--ink); }
+    .cv .yr { width: 150px; font-size: 14px; color: var(--muted); padding-top: 19px; }
+    .cv b { font-weight: 600; }
+    .cv .org { color: var(--muted); }
+    .cv p { font-size: 15px; color: var(--muted); margin-top: 2px; }
+
+    .project { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); text-decoration: none; }
+    .project .no { font-size: 40px; font-weight: 700; color: var(--rule); line-height: 1; }
+    .project h3 { font-size: 22px; font-weight: 600; }
+    .project p { font-size: 15px; color: var(--muted); }
+    .project .go { font-size: 14px; font-weight: 500; color: var(--red); }
+
+    .contact { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; }
+    .contact a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .contact a:hover { border-color: var(--red); color: var(--red); }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 3px double var(--ink); display: flex; justify-content: space-between; gap: 24px; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 820px) {
+      .masthead nav { display: none; }
+      .hero, .cols { grid-template-columns: 1fr; gap: 28px; }
+      .hero aside { border: 0; padding: 0; max-width: 280px; }
+      .pieces { grid-template-columns: 1fr; }
+      .piece, .piece + .piece { padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--rule); }
+      .cv .yr { width: 100px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <a class="name" href="#">Ryan Grunwald</a>
+      <nav class="sans">
+        <a href="#about">About</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <div class="kicker sans">Strategy &middot; Economics &middot; National Security</div>
+        <h1>I work where <em>economic power</em> becomes national power.</h1>
+        <p class="dek">Air Force officer and Harvard Kennedy School graduate focused on strategic economics, defense industry, and the technologies that will decide long-term competition.</p>
+      </div>
+      <aside>
+        <div class="portrait sans">Photo</div>
+        <div class="caption">[Caption, e.g. Cambridge, 2024]</div>
+      </aside>
+    </div>
+
+    <div class="cols" id="about">
+      <div><h2 class="sans">About</h2><p>Draft bio, pulled from your résumé</p></div>
+      <div class="body">
+        <p>I spent six years as an electronic warfare officer and mission crew commander on the EC-130H Compass Call, flying combat missions over Afghanistan, Syria, and Africa, and later training the crews who came after me.</p>
+        <p>The Air Force then sent me to the Harvard Kennedy School as a Strategic Economics Scholar, where I studied how industrial policy, trade, and talent shape geopolitical competition, with a focus on China, supply chains, and emerging technology. I've also worked on defense budgets and the industrial base at the American Enterprise Institute.</p>
+        <p>I care about turning strategy into things that actually work, and in my spare time I build small software tools.</p>
+        <div class="focus sans"><span>Strategic economics</span><span>Defense industrial base</span><span>U.S.&ndash;China competition</span><span>Space &amp; spectrum</span><span>Industrial policy</span></div>
+      </div>
+    </div>
+
+    <div class="cols" id="writing">
+      <div><h2 class="sans">Selected writing</h2><p>Reports, memos and op-eds</p></div>
+      <div class="pieces">
+        <a class="piece" href="#"><div class="type sans">Report &middot; AEI</div><h3>10 Ways the US Is Falling Behind China in National Security</h3><p>Co-author. Cited in Congress.</p></a>
+        <a class="piece" href="#"><div class="type sans">Thesis &middot; HKS</div><h3>[AUKUS export controls and allied tech cooperation]</h3><p>[One-line summary]</p></a>
+        <a class="piece" href="#"><div class="type sans">Op-ed</div><h3>Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</h3><p>[Publication, year]</p></a>
+      </div>
+    </div>
+
+    <div class="cols" id="experience">
+      <div><h2 class="sans">Experience</h2><p><a href="#">Full résumé (PDF)</a></p></div>
+      <table class="cv">
+        <tr><td class="yr sans">[Now]</td><td><b>[Current role]</b> <span class="org">&middot; U.S. Air Force</span></td></tr>
+        <tr><td class="yr sans">2022 &ndash; 2024</td><td><b>Strategic Economics Scholar</b> <span class="org">&middot; Air Force Institute of Technology</span><p>One of six officers selected to study fields critical to future defense strategy.</p></td></tr>
+        <tr><td class="yr sans">Summer 2023</td><td><b>Research Aide, Foreign &amp; Defense Policy</b> <span class="org">&middot; American Enterprise Institute</span><p>Defense budgets, the industrial base, and military readiness.</p></td></tr>
+        <tr><td class="yr sans">2016 &ndash; 2022</td><td><b>Instructor EWO &amp; Mission Crew Commander</b> <span class="org">&middot; 55th Electronic Combat Group</span><p>Led EC-130H crews in combat; trained 167 new crew commanders.</p></td></tr>
+        <tr><td class="yr sans">Education</td><td><b>MPP, Harvard Kennedy School</b> <span class="org">&middot; 2024</span><p>BA Economics &amp; Political Science, University of Wisconsin&ndash;Madison, 2015</p></td></tr>
+      </table>
+    </div>
+
+    <div class="cols" id="projects">
+      <div><h2 class="sans">Projects</h2><p>Things I've built</p></div>
+      <div>
+        <a class="project" href="/points"><span class="no">01</span><div><h3>GW</h3><p>A personal tracker for credit card points, airline miles, and hotel rewards.</p></div><span class="go sans">Open &rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="cols" id="contact">
+      <div><h2 class="sans">Contact</h2></div>
+      <div class="contact sans">
+        <a href="mailto:hello@ryangrunwald.com">hello@ryangrunwald.com</a>
+        <a href="https://www.linkedin.com/in/ryan-grunwald/">LinkedIn</a>
+        <a href="https://github.com/rgunwald">GitHub</a>
+      </div>
+    </div>
+
+    <footer class="sans"><span>&copy; 2026 Ryan Grunwald</span><span>Views are my own and do not represent the U.S. Air Force or Department of Defense.</span></footer>
+  </div>
+</body>
+</html>
