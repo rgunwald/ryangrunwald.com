@@ -1,11 +1,154 @@
 <!DOCTYPE html>
-  <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ryan Grunwald</title>
-  </head>
-  <body>
-    <h1>Coming soon</h1>
-  </body>
-  </html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan Grunwald</title>
+  <meta name="description" content="Ryan Grunwald: professional background, projects, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0d0b;
+      --surface: #171512;
+      --line: #2a2723;
+      --text: #ece7df;
+      --muted: #a39c91;
+      --accent: #d4a574;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 400 17px/1.65 "Manrope", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    header.nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0;
+    }
+    .nav .mark { font-family: "Fraunces", serif; font-size: 20px; color: var(--text); }
+    .nav ul { display: flex; gap: 24px; list-style: none; font-size: 15px; }
+    .nav ul a { color: var(--muted); }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 96px 0 72px; }
+    .hero h1 {
+      font-family: "Fraunces", serif; font-weight: 400;
+      font-size: clamp(40px, 7vw, 64px); line-height: 1.1; letter-spacing: -0.01em;
+    }
+    .hero p { margin-top: 20px; font-size: 20px; color: var(--muted); max-width: 34em; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section h2 {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 24px;
+    }
+    section p + p { margin-top: 16px; }
+
+    .card {
+      display: block; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px; color: var(--text);
+      transition: border-color .15s;
+    }
+    a.card:hover { border-color: var(--accent); text-decoration: none; }
+    .card + .card { margin-top: 16px; }
+    .card h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 22px; }
+    .card p { color: var(--muted); margin-top: 6px; }
+    .card .go { margin-top: 14px; font-size: 15px; color: var(--accent); }
+
+    .item { display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
+    .item + .item { margin-top: 24px; }
+    .item .when { color: var(--muted); font-size: 15px; padding-top: 2px; }
+    .item h3 { font-size: 17px; font-weight: 600; }
+    .item p { color: var(--muted); }
+
+    .links { display: flex; flex-wrap: wrap; gap: 12px 28px; list-style: none; }
+
+    footer { padding: 48px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 560px) {
+      .nav ul { gap: 16px; }
+      .hero { padding: 64px 0 48px; }
+      .item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="mark" href="/">Ryan Grunwald</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1>Hi, I'm Ryan.</h1>
+        <!-- TODO: one-line headline, e.g. your role and what you focus on -->
+        <p>[One-line headline: what you do and what you're interested in.]</p>
+      </div>
+
+      <section id="about">
+        <h2>About</h2>
+        <!-- TODO: two or three short paragraphs about you -->
+        <p>[A short introduction: your background, what you work on now, and what you care about.]</p>
+        <p>[Optional second paragraph: interests outside work, or what you're looking for next.]</p>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <a class="card" href="/points">
+          <h3>GW</h3>
+          <p>A personal tracker for credit card points, airline miles, and hotel rewards.</p>
+          <div class="go">Open GW &rarr;</div>
+        </a>
+        <!-- Copy a card above for each new project. -->
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <!-- TODO: one .item per role; newest first -->
+        <div class="item">
+          <div class="when">[2024 &ndash; now]</div>
+          <div>
+            <h3>[Role] &middot; [Company]</h3>
+            <p>[One or two lines on what you did there.]</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">[2020 &ndash; 2024]</div>
+          <div>
+            <h3>[Role] &middot; [Company]</h3>
+            <p>[One or two lines on what you did there.]</p>
+          </div>
+        </div>
+        <!-- Optional: link a PDF resume once it's added to the repo, e.g. <p><a href="/resume.pdf">Download resume</a></p> -->
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <!-- TODO: replace with your real links, and remove any you don't want public -->
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/[your-handle]">LinkedIn</a></li>
+          <li><a href="https://github.com/rgunwald">GitHub</a></li>
+          <li><a href="mailto:[you@example.com]">Email</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>&copy; <span id="y">2026</span> Ryan Grunwald</footer>
+  </div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
