@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
   <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
   <style>
     :root { --bg: #f4f4f1; --tile: #ffffff; --ink: #0d0d0d; --muted: #6b6b6b; --line: #e2e2dd; --blue: #1d4ed8; --blue-soft: #e6ecfd; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,7 +23,8 @@
     header nav { grid-column: 3 / 5; display: flex; justify-content: flex-end; gap: 24px; font-size: 14px; }
     header nav a:hover { color: var(--blue); }
 
-    .hero { padding: 64px 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hero { position: relative; padding: 64px 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hero > :not(canvas) { position: relative; z-index: 1; }
     .hero h1 { grid-column: 1 / 5; font-weight: 800; font-size: clamp(54px, 10.5vw, 150px); line-height: .9; letter-spacing: -0.05em; }
     .hero h1 span { color: var(--blue); }
     .hero .meta { margin-top: 36px; }
@@ -30,7 +32,8 @@
     .hero .lead { grid-column: 3 / 5; margin-top: 36px; font-size: 22px; line-height: 1.35; font-weight: 500; }
 
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .t { background: var(--tile); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; min-height: 200px; position: relative; }
+    .t { background: var(--tile); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; min-height: 200px; position: relative; overflow: hidden; }
+    .t > :not(canvas) { position: relative; z-index: 1; }
     .t h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-top: 12px; }
     .t p { color: var(--muted); margin-top: 10px; }
     a.t { transition: border-color .15s, transform .15s; }
@@ -41,7 +44,12 @@
     .about .body { margin-top: 14px; font-size: 18px; line-height: 1.55; }
     .about .body p { color: var(--ink); }
     .about .body p + p { margin-top: 14px; }
-    .photo { grid-row: span 2; padding: 0; overflow: hidden; background: repeating-linear-gradient(0deg, #ececea 0 1px, #fafaf8 1px 14px); align-items: center; justify-content: center; }
+    .photo { grid-row: span 2; padding: 0; }
+    .photo img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+    .photo .mono { position: absolute !important; left: 12px; bottom: 12px; background: rgba(255,255,255,.9); color: var(--ink); padding: 4px 8px; border-radius: 3px; }
+    .route { grid-column: span 4; }
+    .route .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .route [data-route] { margin-top: 12px; }
     .stat .big { font-size: 64px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-top: auto; }
     .stat .big span { color: var(--blue); }
     .blue { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -92,6 +100,7 @@
     </header>
 
     <div class="hero">
+      <canvas data-topo data-color="#1d4ed8" data-alpha="0.10" data-seed="5" data-scale="0.0035"></canvas>
       <h1>Strategy,<br/>economics &amp;<br/>national <span>security.</span></h1>
       <div class="meta mono">Based in<b>[City, State]</b></div>
       <div class="meta mono">Background<b>U.S. Air Force &middot; Harvard Kennedy School</b></div>
@@ -107,11 +116,16 @@
           <p>On the side, I build small software tools.</p>
         </div>
       </div>
-      <div class="t photo"><span class="mono">[Photo]</span></div>
+      <div class="t photo"><img src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" /><span class="mono">Washington, DC</span></div>
       <div class="t stat"><span class="mono">Combat missions</span><div class="big">119</div><p>Afghanistan, Syria, Africa</p></div>
-      <div class="t stat blue"><span class="mono">MPP</span><div class="big">HKS</div><p>Harvard Kennedy School, 2024</p></div>
+      <div class="t stat blue"><canvas data-topo data-color="#ffffff" data-alpha="0.16" data-seed="3" data-scale="0.012" data-levels="10"></canvas><span class="mono">MPP</span><div class="big">HKS</div><p>Harvard Kennedy School, 2024</p></div>
 
       <div class="t focus"><span class="mono">Focus areas</span><span class="c">Strategic economics</span><span class="c">Defense industrial base</span><span class="c">U.S.&ndash;China competition</span><span class="c">Space &amp; spectrum</span><span class="c">Industrial policy</span><span class="c">AI &amp; emerging tech</span></div>
+
+      <div class="t route" id="map">
+        <div class="head"><span class="mono">Waypoints</span><span class="mono">Plus 15 countries flown</span></div>
+        <div data-route data-color="#0d0d0d" data-accent="#1d4ed8" data-font="'IBM Plex Mono', monospace"></div>
+      </div>
 
       <a class="t gw" href="/points" id="work">
         <span class="mono">02 / Project</span><span class="go">&nearr;</span>

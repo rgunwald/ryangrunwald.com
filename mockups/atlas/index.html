@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
   <style>
     :root { --bg: #0a1220; --panel: #0f1a2c; --line: #1e2c44; --text: #e6ecf5; --muted: #8a99b3; --cyan: #5ec8e5; --cyan-dim: rgba(94,200,229,.12); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,10 +24,14 @@
       background-attachment: fixed;
     }
     a { color: inherit; text-decoration: none; }
+    .topo-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 1px solid var(--line); box-shadow: 0 0 0 5px rgba(94,200,229,.10); margin-bottom: 22px; }
+    .chart { border: 1px solid var(--line); border-radius: 12px; background: rgba(15,26,44,.75); padding: 16px 18px 8px; }
+    .chart .foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
     .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     .layout { max-width: 1160px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 400px 1fr; gap: 88px; }
 
-    aside { position: sticky; top: 0; height: 100vh; padding: 88px 0 56px; display: flex; flex-direction: column; }
+    aside { position: sticky; top: 0; height: 100vh; padding: 64px 0 48px; display: flex; flex-direction: column; }
     .coords { color: var(--cyan); }
     aside h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -0.01em; margin-top: 18px; }
     aside .role { margin-top: 16px; font-size: 18px; font-weight: 500; }
@@ -87,8 +92,10 @@
   </style>
 </head>
 <body>
+  <div class="topo-bg"><canvas data-topo data-color="#5ec8e5" data-alpha="0.07" data-seed="9" data-scale="0.0032" data-levels="16"></canvas></div>
   <div class="layout">
     <aside>
+      <img class="avatar" src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" />
       <span class="mono coords">42.37&deg; N &nbsp;/&nbsp; 71.12&deg; W</span>
       <h1>Ryan Grunwald</h1>
       <div class="role">Air Force officer &amp; policy strategist</div>
@@ -99,6 +106,7 @@
       <ul class="toc mono">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#waypoints">Waypoints</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -125,6 +133,14 @@
         <div class="entry"><span class="mono">2022 &ndash; 24</span><div><h3>Strategic Economics Scholar <span class="at">&middot; AFIT &amp; Harvard Kennedy School</span></h3><p>One of six officers selected to study fields critical to future defense strategy. MPP, 2024.</p></div></div>
         <div class="entry"><span class="mono">2023</span><div><h3>Research Aide, Foreign &amp; Defense Policy <span class="at">&middot; American Enterprise Institute</span></h3><p>Defense budgets, the industrial base, and military readiness.</p></div></div>
         <div class="entry"><span class="mono">2016 &ndash; 22</span><div><h3>Instructor EWO &amp; Mission Crew Commander <span class="at">&middot; 55th Electronic Combat Group</span></h3><p>Led EC-130H crews on 119 combat missions; trained 167 new crew commanders.</p></div></div>
+      </section>
+
+      <section id="waypoints">
+        <h2 class="mono">Waypoints</h2>
+        <div class="chart">
+          <div data-route data-color="#e6ecf5" data-accent="#5ec8e5" data-font="'JetBrains Mono', monospace"></div>
+          <div class="foot mono"><span>Route through school, service &amp; policy</span><span>+15 countries flown</span></div>
+        </div>
       </section>
 
       <section id="writing">
