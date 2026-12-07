@@ -35,6 +35,28 @@
     .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: saturate(.9); }
     .plate { position: relative; border: 1px solid var(--ink); padding: 18px 18px 8px; background: #fbf9f4; }
     .plate::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--rule); pointer-events: none; }
+    .mapart { display: block; width: 100%; height: auto; }
+    .plate .mapart .m-sea, .plate .mapart .m-water { fill: #d9e3e8; }
+    .plate .mapart .m-water { stroke: #1f3a5f; stroke-width: .8; stroke-opacity: .6; }
+    .plate .mapart .m-land { fill: #f6f1e6; }
+    .plate .mapart .m-river { fill: none; stroke: #1f3a5f; stroke-opacity: .55; stroke-width: 1.1; }
+    .plate .mapart .m-road { fill: none; stroke: #a3312a; stroke-opacity: .35; stroke-width: 1; }
+    .plate .mapart .m-grat { fill: none; stroke: #14181f; stroke-opacity: .12; }
+    .plate .mapart text { font-family: "IBM Plex Sans", sans-serif; }
+    .plate .mapart .m-tick { font-size: 11px; fill: #5d6470; }
+    .plate .mapart .m-town { font-size: 14px; fill: #14181f; }
+    .plate .mapart .m-dot { fill: #14181f; }
+    .plate .mapart .m-water-label { font: italic 22px "Source Serif 4", serif; fill: #1f3a5f; letter-spacing: .04em; }
+    .plate .mapart .m-ring { fill: none; stroke: #a3312a; stroke-width: 1.5; }
+    .plate .mapart .m-star { fill: #a3312a; }
+    .plate .mapart .m-city { font: 700 20px "Source Serif 4", serif; fill: #14181f; letter-spacing: .12em; }
+    .plate .mapart .m-coord { font-size: 11px; fill: #5d6470; }
+    .worldband { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+    .worldband .mapart .w-dot { stroke: #c9c4b8; stroke-width: 4.2; stroke-linecap: round; }
+    .worldband .mapart .w-hdot { stroke: #1f3a5f; stroke-width: 4.2; stroke-linecap: round; }
+    .worldband .mapart .w-pin { fill: #a3312a; stroke: var(--paper); stroke-width: 2; }
+    .worldband .mapart .w-label { font: 600 13px "IBM Plex Sans", sans-serif; fill: #14181f; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+    .worldband .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 13px; color: var(--muted); font-style: italic; }
     .plate figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); font-style: italic; display: flex; justify-content: space-between; gap: 16px; }
     .caption { margin-top: 10px; font-size: 13px; color: var(--muted); font-style: italic; }
 
@@ -118,10 +140,10 @@
     </div>
 
     <div class="cols" id="waypoints">
-      <div><h2 class="sans">Waypoints</h2><p>The places that shaped my work</p></div>
+      <div><h2 class="sans">Home waters</h2><p>Where it started: Oshkosh, on the shore of Lake Winnebago</p></div>
       <figure class="plate">
-        <div data-route data-color="#14181f" data-accent="#a3312a" data-font="'IBM Plex Sans', sans-serif"></div>
-        <figcaption><span>Plate I. A route through school, service, and policy work.</span><span class="sans" style="font-style:normal">Plus 15 countries flown</span></figcaption>
+        <div data-svg="/mockups/maps/oshkosh.svg"></div>
+        <figcaption><span>Plate I. Oshkosh and the Lake Winnebago region, Wisconsin.</span><span class="sans" style="font-style:normal">Natural Earth</span></figcaption>
       </figure>
     </div>
 
@@ -132,6 +154,11 @@
         <a class="piece" href="#"><div class="type sans">Thesis &middot; HKS</div><h3>[AUKUS export controls and allied tech cooperation]</h3><p>[One-line summary]</p></a>
         <a class="piece" href="#"><div class="type sans">Op-ed</div><h3>Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</h3><p>[Publication, year]</p></a>
       </div>
+    </div>
+
+    <div class="worldband">
+      <div data-svg="/mockups/maps/world.svg"></div>
+      <div class="cap"><span>Plate II. From Wisconsin to Colombia, Syria, and Afghanistan.</span><span class="sans" style="font-style:normal">[Add more of the 15 countries]</span></div>
     </div>
 
     <div class="cols" id="experience">

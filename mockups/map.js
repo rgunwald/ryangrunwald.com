@@ -106,7 +106,12 @@
     el.innerHTML = s;
   }
 
+  function inlineSvg(el) {
+    fetch(el.dataset.svg).then(function (r) { return r.text(); }).then(function (t) { el.innerHTML = t; });
+  }
+
   function init() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-svg]"), inlineSvg);
     Array.prototype.forEach.call(document.querySelectorAll("[data-route]"), drawRoute);
     var topos = document.querySelectorAll("canvas[data-topo]");
     Array.prototype.forEach.call(topos, drawTopo);

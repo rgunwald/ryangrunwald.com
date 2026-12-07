@@ -27,6 +27,27 @@
     .topo-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
     .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 1px solid var(--line); box-shadow: 0 0 0 5px rgba(94,200,229,.10); margin-bottom: 22px; }
     .chart { border: 1px solid var(--line); border-radius: 12px; background: rgba(15,26,44,.75); padding: 16px 18px 8px; }
+    .mapart { display: block; width: 100%; height: auto; }
+    .chart .mapart .m-sea, .chart .mapart .m-water { fill: #0c2236; }
+    .chart .mapart .m-water { stroke: #5ec8e5; stroke-width: .8; stroke-opacity: .7; }
+    .chart .mapart .m-land { fill: #0f1a2c; }
+    .chart .mapart .m-river { fill: none; stroke: #5ec8e5; stroke-opacity: .55; stroke-width: 1.1; }
+    .chart .mapart .m-road { fill: none; stroke: #8a99b3; stroke-opacity: .35; stroke-width: 1; }
+    .chart .mapart .m-grat { fill: none; stroke: #5ec8e5; stroke-opacity: .12; }
+    .chart .mapart text { font-family: "JetBrains Mono", monospace; }
+    .chart .mapart .m-tick { font-size: 11px; fill: #8a99b3; }
+    .chart .mapart .m-town { font-size: 13px; fill: #c9d3e3; }
+    .chart .mapart .m-dot { fill: #c9d3e3; }
+    .chart .mapart .m-water-label { font: italic 24px "Instrument Serif", serif; fill: #5ec8e5; }
+    .chart .mapart .m-ring { fill: none; stroke: #5ec8e5; stroke-width: 1.5; }
+    .chart .mapart .m-star { fill: #5ec8e5; }
+    .chart .mapart .m-city { font: 400 26px "Instrument Serif", serif; fill: #e6ecf5; letter-spacing: .1em; }
+    .chart .mapart .m-coord { font-size: 11px; fill: #8a99b3; }
+    .chart .mapart .w-dot { stroke: #24344f; stroke-width: 4.4; stroke-linecap: round; }
+    .chart .mapart .w-hdot { stroke: #5ec8e5; stroke-width: 4.4; stroke-linecap: round; }
+    .chart .mapart .w-pin { fill: #e6ecf5; }
+    .chart .mapart .w-label { font: 13px "JetBrains Mono", monospace; fill: #e6ecf5; paint-order: stroke; stroke: #0f1a2c; stroke-width: 4px; }
+    .chart + .chart { margin-top: 16px; }
     .chart .foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
     .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     .layout { max-width: 1160px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 400px 1fr; gap: 88px; }
@@ -138,8 +159,12 @@
       <section id="waypoints">
         <h2 class="mono">Waypoints</h2>
         <div class="chart">
-          <div data-route data-color="#e6ecf5" data-accent="#5ec8e5" data-font="'JetBrains Mono', monospace"></div>
-          <div class="foot mono"><span>Route through school, service &amp; policy</span><span>+15 countries flown</span></div>
+          <div data-svg="/mockups/maps/oshkosh.svg"></div>
+          <div class="foot mono"><span>Home &middot; Oshkosh &amp; Lake Winnebago</span><span>Wisconsin</span></div>
+        </div>
+        <div class="chart">
+          <div data-svg="/mockups/maps/world.svg"></div>
+          <div class="foot mono"><span>Served &amp; flown</span><span>15 countries</span></div>
         </div>
       </section>
 
