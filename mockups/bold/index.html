@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Mockup C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <style>
+    :root { --bg: #0b0b0c; --tile: #151517; --tile-2: #1c1c1f; --line: #26262a; --text: #f3f3f1; --muted: #8d8d93; --accent: #c8f560; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 400 16px/1.6 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px 110px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+
+    header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+    header .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    header .logo span { color: var(--accent); }
+    header nav { display: flex; gap: 8px; }
+    header nav a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; color: var(--muted); transition: color .15s, border-color .15s; }
+    header nav a:hover { color: var(--text); border-color: var(--muted); }
+
+    .hero { padding: 72px 0 56px; }
+    .hero h1 { font-weight: 700; font-size: clamp(56px, 12vw, 168px); line-height: .88; letter-spacing: -0.055em; }
+    .hero h1 .dot { color: var(--accent); }
+    .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+    .hero-row p { font-size: 22px; line-height: 1.4; max-width: 26em; color: #cfcfcc; }
+    .pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #0b0b0c; font-weight: 500; }
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0b0b0c; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 50% { opacity: .25; } }
+
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(150px, auto); gap: 14px; }
+    .tile { background: var(--tile); border: 1px solid var(--line); border-radius: 22px; padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .tile h2 { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin-top: 10px; }
+    .tile p { color: var(--muted); margin-top: 10px; }
+    a.tile { transition: border-color .2s, transform .2s; }
+    a.tile:hover { border-color: var(--accent); transform: translateY(-3px); }
+    a.tile .arrow { position: absolute; top: 22px; right: 22px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--tile-2); border: 1px solid var(--line); transition: background .2s, color .2s; }
+    a.tile:hover .arrow { background: var(--accent); color: #0b0b0c; }
+
+    .about { grid-column: span 4; }
+    .about h2 { font-size: 30px; max-width: 22em; }
+    .photo { grid-column: span 2; grid-row: span 2; padding: 0; background: linear-gradient(160deg, #2a2a2f, #121214); align-items: center; justify-content: center; }
+    .photo .initials { font-size: 96px; font-weight: 700; letter-spacing: -0.06em; color: #3a3a40; }
+    .photo .mono { position: absolute; bottom: 20px; left: 22px; }
+    .stat { grid-column: span 2; justify-content: space-between; }
+    .stat .num { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .stat .num span { color: var(--accent); }
+
+    .gw { grid-column: span 4; grid-row: span 2; background: linear-gradient(135deg, #1a1712, #0f0e0c); }
+    .gw .screen { margin-top: auto; padding-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gw .card { border-radius: 14px; padding: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(212,165,116,.25); }
+    .gw .card .mono { color: #a39c91; font-size: 11px; }
+    .gw .card b { display: block; font-size: 24px; font-weight: 500; color: #d4a574; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .chips span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+    .next { grid-column: span 2; grid-row: span 2; border-style: dashed; background: transparent; justify-content: center; align-items: center; text-align: center; color: var(--muted); }
+    .next .plus { font-size: 40px; line-height: 1; color: var(--line); }
+
+    .exp { grid-column: span 4; }
+    .job { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .job:last-child { border-bottom: 0; padding-bottom: 0; }
+    .job b { font-weight: 500; font-size: 18px; }
+    .job .co { color: var(--muted); }
+    .exp .jobs { margin-top: 14px; }
+
+    .contact { grid-column: span 2; background: var(--accent); color: #0b0b0c; border-color: var(--accent); }
+    .contact .mono { color: rgba(11,11,12,.6); }
+    .contact h2 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+    .contact .links { margin-top: auto; display: grid; gap: 8px; padding-top: 24px; }
+    .contact .links a { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(11,11,12,.2); font-weight: 500; }
+    .contact .links a:hover { padding-left: 4px; }
+
+    footer { margin-top: 48px; display: flex; justify-content: space-between; }
+
+    @media (max-width: 860px) {
+      header nav { display: none; }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .about, .gw, .exp { grid-column: span 2; }
+      .photo, .next { grid-row: span 1; }
+      .photo, .stat, .next, .contact { grid-column: span 1; }
+      .contact { grid-column: span 2; }
+      .gw .screen { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .photo, .stat, .next { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">rg<span>.</span></a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Ryan<br/>Grunwald<span class="dot">.</span></h1>
+      <div class="hero-row">
+        <p>[Your role] [one line on what you do and what you're interested in.]</p>
+        <span class="pill">Currently at [Company]</span>
+      </div>
+    </div>
+
+    <div class="bento" id="work">
+      <div class="tile about">
+        <span class="mono">About</span>
+        <h2>[A one- or two-sentence introduction: your background and what you care about.]</h2>
+      </div>
+      <div class="tile photo" aria-hidden="true">
+        <span class="initials">RG</span>
+        <span class="mono">[Your photo here]</span>
+      </div>
+      <div class="tile stat">
+        <span class="mono">Experience</span>
+        <div class="num">[8]<span>+</span></div>
+        <p>[years in your field]</p>
+      </div>
+      <div class="tile stat">
+        <span class="mono">Based in</span>
+        <div class="num" style="font-size:36px">[City]</div>
+        <p>[Region]</p>
+      </div>
+
+      <a class="tile gw" href="/points">
+        <span class="mono">Project 01</span>
+        <span class="arrow">&nearr;</span>
+        <h2>GW</h2>
+        <p>A personal tracker for credit card points, airline miles, and hotel rewards.</p>
+        <div class="chips"><span>React</span><span>TypeScript</span><span>Vite</span></div>
+        <div class="screen" aria-hidden="true">
+          <div class="card"><span class="mono">Card points</span><b>184,250</b></div>
+          <div class="card"><span class="mono">Miles</span><b>96,400</b></div>
+          <div class="card"><span class="mono">Hotels</span><b>212,000</b></div>
+        </div>
+      </a>
+      <div class="tile next">
+        <div class="plus">+</div>
+        <p>Next project<br/>coming soon</p>
+      </div>
+
+      <div class="tile exp" id="experience">
+        <span class="mono">Experience</span>
+        <div class="jobs">
+          <div class="job"><div><b>[Role]</b> <span class="co">&middot; [Company]</span></div><span class="mono">[2024 &ndash; Now]</span></div>
+          <div class="job"><div><b>[Role]</b> <span class="co">&middot; [Company]</span></div><span class="mono">[2020 &ndash; 2024]</span></div>
+          <div class="job"><div><b>[Degree]</b> <span class="co">&middot; [School]</span></div><span class="mono">[2016 &ndash; 2020]</span></div>
+        </div>
+      </div>
+      <div class="tile contact" id="contact">
+        <span class="mono">Contact</span>
+        <h2>Let's talk.</h2>
+        <div class="links">
+          <a href="#">Email <span>&rarr;</span></a>
+          <a href="#">LinkedIn <span>&rarr;</span></a>
+          <a href="https://github.com/rgunwald">GitHub <span>&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mono"><span>&copy; 2026 Ryan Grunwald</span><span>Built by hand</span></footer>
+  </div>
+</body>
+</html>

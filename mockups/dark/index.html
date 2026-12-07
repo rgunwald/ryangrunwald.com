@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Mockup A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <style>
+    :root {
+      --bg: #0e0d0b; --surface: #171512; --surface-2: #1e1b17; --line: #2a2723;
+      --text: #ece7df; --muted: #a39c91; --accent: #d4a574; --accent-dim: rgba(212,165,116,.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(212,165,116,.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 400 17px/1.7 "Manrope", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 96px; }
+
+    header.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 22px 0; background: linear-gradient(var(--bg) 70%, transparent); }
+    .mark { font-family: "Fraunces", serif; font-size: 20px; color: var(--text); }
+    .nav ul { display: flex; gap: 26px; list-style: none; font-size: 15px; }
+    .nav ul a { color: var(--muted); transition: color .15s; }
+    .nav ul a:hover { color: var(--text); }
+
+    .hero { padding: 88px 0 80px; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+    .avatar { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; font-family: "Fraunces", serif; font-size: 44px; color: var(--accent); background: var(--surface-2); border: 1px solid var(--line); box-shadow: 0 0 0 6px var(--accent-dim); }
+    .hero h1 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(40px, 6.5vw, 60px); line-height: 1.08; letter-spacing: -0.015em; }
+    .hero h1 em { color: var(--accent); }
+    .hero p { margin-top: 16px; font-size: 19px; color: var(--muted); max-width: 32em; }
+    .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--muted); }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #7cc68a; box-shadow: 0 0 0 4px rgba(124,198,138,.15); }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section h2 { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+    section h2 span { font-family: "Fraunces", serif; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--accent); }
+    section p + p { margin-top: 16px; }
+    .lede { font-family: "Fraunces", serif; font-size: 24px; line-height: 1.45; }
+
+    .project { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--text); transition: border-color .2s, transform .2s; }
+    .project:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project .body { padding: 28px; display: flex; flex-direction: column; }
+    .project h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 26px; }
+    .project p { color: var(--muted); margin-top: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tags li { list-style: none; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-dim); color: var(--accent); }
+    .project .go { margin-top: auto; padding-top: 20px; font-size: 15px; color: var(--accent); }
+    .shot { background: var(--surface-2); border-left: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+    .row b { font-weight: 600; color: var(--text); }
+    .row i { font-style: normal; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .soon { margin-top: 16px; padding: 18px 22px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); font-size: 15px; }
+
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+    .job { position: relative; }
+    .job + .job { margin-top: 32px; }
+    .job::before { content: ""; position: absolute; left: -28px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+    .job .when { font-size: 14px; color: var(--muted); }
+    .job h3 { font-size: 18px; font-weight: 600; margin-top: 2px; }
+    .job h3 span { color: var(--muted); font-weight: 400; }
+    .job p { color: var(--muted); margin-top: 4px; }
+
+    .contact-lede { font-family: "Fraunces", serif; font-size: 28px; line-height: 1.3; max-width: 20em; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn { padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: 15px; transition: border-color .15s, background .15s; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #1a140d; border-color: var(--accent); font-weight: 600; }
+    .btn.primary:hover { background: #e0b585; }
+
+    footer { padding-top: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; }
+
+    @media (max-width: 640px) {
+      .nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 48px 0 56px; }
+      .avatar { width: 96px; height: 96px; font-size: 34px; }
+      .project { grid-template-columns: 1fr; }
+      .shot { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="mark" href="#">Ryan Grunwald</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="avatar" aria-hidden="true">RG</div>
+        <div>
+          <h1>Hi, I'm Ryan.<br/><em>[Your role]</em> who builds things.</h1>
+          <p>[One line on what you do and what you're interested in.]</p>
+          <div class="status">Currently [Role] at [Company]</div>
+        </div>
+      </div>
+
+      <section id="about">
+        <h2>About <span>a little background</span></h2>
+        <p class="lede">[A one-sentence summary of who you are and what drives your work.]</p>
+        <p>[A short paragraph on your background and what you work on now.]</p>
+        <p>[Optional: interests outside work, or what you're looking for next.]</p>
+      </section>
+
+      <section id="projects">
+        <h2>Projects <span>things I've built</span></h2>
+        <a class="project" href="/points">
+          <div class="body">
+            <h3>GW</h3>
+            <p>A personal tracker for credit card points, airline miles, and hotel rewards.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+            <div class="go">Open GW &rarr;</div>
+          </div>
+          <div class="shot" aria-hidden="true">
+            <div class="row"><b>Card points</b><i>184,250</i></div>
+            <div class="row"><b>Airline miles</b><i>96,400</i></div>
+            <div class="row"><b>Hotel points</b><i>212,000</i></div>
+          </div>
+        </a>
+        <div class="soon">More projects coming soon.</div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience <span>where I've worked</span></h2>
+        <div class="timeline">
+          <div class="job">
+            <div class="when">[2024 &ndash; Present]</div>
+            <h3>[Role] <span>&middot; [Company]</span></h3>
+            <p>[One or two lines on what you did there.]</p>
+          </div>
+          <div class="job">
+            <div class="when">[2020 &ndash; 2024]</div>
+            <h3>[Role] <span>&middot; [Company]</span></h3>
+            <p>[One or two lines on what you did there.]</p>
+          </div>
+          <div class="job">
+            <div class="when">[2016 &ndash; 2020]</div>
+            <h3>[Degree] <span>&middot; [School]</span></h3>
+            <p>[Optional education line.]</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact <span>say hello</span></h2>
+        <p class="contact-lede">[A friendly line, e.g. "I'm always happy to talk about new projects and ideas."]</p>
+        <div class="buttons">
+          <a class="btn primary" href="#">Email me</a>
+          <a class="btn" href="#">LinkedIn</a>
+          <a class="btn" href="https://github.com/rgunwald">GitHub</a>
+          <a class="btn" href="#">Résumé (PDF)</a>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>&copy; 2026 Ryan Grunwald</span><a href="#">Back to top &uarr;</a></footer>
+  </div>
+</body>
+</html>
