@@ -114,8 +114,8 @@ order=['oir','ofs','oss','co','de','il','id','bt']
 marks=''.join(f'<button class="gm c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><span>{i+1}</span></button>' for i,g in enumerate(order))
 lis=''
 for cat,title in [('svc','Deployments'),('adv','Advising'),('hks','HKS travel')]:
-    items=''.join(f'<li data-g="{g}"><span class="n c-{cat}">{order.index(g)+1}</span><span><b>{G[g][1].replace("HKS &middot; ","").replace("Advising &middot; ","")}</b><small>{", ".join(MEMBERS[g])}</small></span></li>' for g in order if G[g][0]==cat)
-    lis+=f'<h4>{title}</h4><ol>{items}</ol>'
+    items=''.join(f'<li data-g="{g}"><span class="n c-{cat}">{order.index(g)+1}</span><span><b>{G[g][1].replace("HKS &middot; ","").replace("Advising &middot; ","")}</b>{"" if len(MEMBERS[g])<2 else "<small>"+", ".join(MEMBERS[g])+"</small>"}</span></li>' for g in order if G[g][0]==cat)
+    lis+=f'<div><h4>{title}</h4><ol>{items}</ol></div>'
 B=f'''<div class="mapB"><div class="xmap quiet" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}{usroute}{"".join(labels)}{marks}{pins}</div><aside class="mlist">{lis}</aside></div>'''
 # C: flight lines from the base each trip started from
 ORIG={'oir':'az','ofs':'az','oss':'az','co':'az','de':'az','il':'ma','id':'ma','bt':'ma'}

@@ -48,14 +48,14 @@
     .pin li i { font-style: normal; opacity: .65; display: block; font-size: 11px; } .pin li b { display: block; font-size: 13px; }
 
     /* B: numbered markers + legend list. Countries stay hidden until a marker or list item is hovered. */
-    .mapB { display: grid; grid-template-columns: 1fr 260px; gap: 22px; align-items: start; }
+    .mapB { display: block; } .mapB .mlist { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; margin-top: 20px; }
     .xmap.quiet.in .xmap-c path:not(.c-home) { opacity: 0; }
     .xmap.quiet.in .xmap-c path.on { opacity: .85; }
     .gm { position: absolute; z-index: 5; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid #fff; color: #fff; font: 600 11px/18px "IBM Plex Sans", sans-serif; text-align: center; cursor: default; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .2s; }
     .gm.c-svc { background: var(--svc); } .gm.c-adv { background: var(--red); } .gm.c-hks { background: var(--edu); }
     .gm:hover, .gm.on { transform: scale(1.18); }
     .mlist h4 { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
-    .mlist h4:first-child { margin-top: 0; }
+    .mlist h4 { margin-top: 0; }
     .mlist ol { list-style: none; border-top: 1px solid var(--rule); }
     .mlist li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 4px; border-bottom: 1px solid var(--rule); cursor: default; transition: background .2s; }
     .mlist li:hover, .mlist li.on { background: var(--tint); }
@@ -75,7 +75,7 @@
     .ge.on i { background: currentColor; }
     .flights .clab { display: none; }
 
-    @media (max-width: 900px) { .mapB { grid-template-columns: 1fr; } .opt-head { flex-direction: column; } .opt-head p { text-align: left; } }
+    @media (max-width: 900px) { .mapB .mlist { grid-template-columns: 1fr; } .opt-head { flex-direction: column; } .opt-head p { text-align: left; } }
   </style>
 </head>
 <body>
