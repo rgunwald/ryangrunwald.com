@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Experience timeline options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/motion.js"></script>
+  <link rel="stylesheet" href="/mockups/motion.css" />
+  <style>
+    :root { --paper: #ffffff; --tint: #f4f5f7; --ink: #111827; --muted: #5b6472; --rule: #dde1e7; --navy: #14284b; --red: #b4332b;
+            --svc: #2b4f8e; --pol: #b4332b; --edu: #3f97d0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    .sans, .label, .key, .yr { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .label { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 48px 32px 140px; }
+    header h1 { font-weight: 600; font-size: 34px; letter-spacing: -0.01em; }
+    header p { color: var(--muted); margin-top: 6px; max-width: 46em; }
+    .opt { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--ink); }
+    .opt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 30px; }
+    .opt-head h2 { font-weight: 600; font-size: 26px; }
+    .opt-head p { color: var(--muted); font-size: 15px; max-width: 34em; text-align: right; }
+    .key { display: flex; gap: 22px; font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .key span { display: inline-flex; align-items: center; gap: 8px; }
+    .sh { display: inline-block; width: 12px; height: 12px; }
+    .sh.svc { background: var(--svc); border-radius: 50%; }
+    .sh.edu { background: var(--edu); }
+    .sh.pol { background: var(--pol); transform: rotate(45deg) scale(.85); }
+
+    /* ---------- 1. Route map: evenly spaced stops ---------- */
+    .route { position: relative; height: 250px; }
+    .route .line { position: absolute; left: 0; right: 0; top: 125px; height: 4px; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+    .route.in .line { animation: grow 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .route .line::after { content: ""; position: absolute; right: -2px; top: -5px; border-left: 12px solid var(--ink); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+    .stop { position: absolute; top: 125px; width: 0; }
+    .stop .m { position: absolute; left: -9px; top: -7px; width: 18px; height: 18px; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--ink); opacity: 0; transition: transform .25s; }
+    .route.in .stop .m { animation: pop .45s cubic-bezier(.3,1.6,.5,1) var(--d) forwards; }
+    .stop.svc .m { background: var(--svc); border-radius: 50%; }
+    .stop.edu .m { background: var(--edu); }
+    .stop.pol .m { background: var(--pol); transform: rotate(45deg); }
+    .stop:hover .m { transform: scale(1.25); } .stop.pol:hover .m { transform: rotate(45deg) scale(1.25); }
+    .stop .t { position: absolute; left: 50%; width: 132px; margin-left: -66px; text-align: center; opacity: 0; }
+    .route.in .stop .t { animation: fade .5s ease calc(var(--d) + 150ms) forwards; }
+    .stop.up .t { bottom: 22px; } .stop.dn .t { top: 26px; }
+    .stop .t::before { content: ""; position: absolute; left: 50%; width: 1px; height: 12px; background: var(--rule); }
+    .stop.up .t::before { bottom: -14px; } .stop.dn .t::before { top: -15px; }
+    .stop .yr { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+    .stop b { display: block; font-size: 15px; line-height: 1.25; font-weight: 600; }
+    .stop .o { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+    .stop:hover b { color: var(--red); }
+
+    /* ---------- 2. Chapters ---------- */
+    .chapters { display: grid; grid-template-columns: 1fr 1.25fr 1.4fr .8fr; border-top: 3px solid var(--ink); }
+    .ch { padding: 18px 22px 8px 0; border-right: 1px solid var(--rule); }
+    .ch + .ch { padding-left: 22px; }
+    .ch:last-child { border-right: 0; }
+    .ch h3 { font-size: 20px; font-weight: 600; margin-top: 4px; }
+    .ch ul { list-style: none; margin-top: 16px; }
+    .ch li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--rule); transition: background .2s; }
+    .ch li:hover { background: var(--tint); }
+    .ch li .sh { margin-top: 6px; }
+    .ch li b { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; }
+    .ch li span.o { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* ---------- 3. Vertical record ---------- */
+    .record { position: relative; max-width: 860px; margin: 0 auto; }
+    .record::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--rule); }
+    .ent { position: relative; width: 50%; padding: 0 44px 26px 0; text-align: right; }
+    .ent:nth-child(even) { margin-left: 50%; padding: 0 0 26px 44px; text-align: left; }
+    .ent .m { position: absolute; top: 6px; right: -8px; width: 16px; height: 16px; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--rule); }
+    .ent:nth-child(even) .m { right: auto; left: -8px; }
+    .ent.svc .m { background: var(--svc); border-radius: 50%; } .ent.edu .m { background: var(--edu); } .ent.pol .m { background: var(--pol); transform: rotate(45deg); }
+    .ent .yr { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+    .ent b { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+    .ent .o { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); }
+    .ent p { font-size: 15px; color: var(--muted); margin-top: 4px; }
+    .ent { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .ent:hover { transform: translateX(-4px); } .ent:nth-child(even):hover { transform: translateX(4px); }
+    .ent:hover b { color: var(--red); }
+
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes pop { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .route .line { transform: none; } .stop .m, .stop .t { opacity: 1; } }
+    @media (max-width: 900px) {
+      .route { height: auto; } .route .line { display: none; }
+      .stop { position: static; width: auto; display: grid; grid-template-columns: 30px 1fr; padding: 8px 0; }
+      .stop .m, .stop .t { position: relative; opacity: 1; left: auto; top: auto; bottom: auto; margin: 0; width: auto; text-align: left; }
+      .stop .t::before { display: none; }
+      .chapters { grid-template-columns: 1fr; } .ch, .ch + .ch { padding: 18px 0; border-right: 0; }
+      .record::before { left: 8px; } .ent, .ent:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 22px 36px; text-align: left; }
+      .ent .m, .ent:nth-child(even) .m { left: 0; right: auto; }
+      .opt-head { flex-direction: column; } .opt-head p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="label">Experience section</span>
+      <h1>Three other ways to show the timeline</h1>
+      <p>These put every role on equal footing, so a semester or a summer reads as clearly as six years. The current version, with bars to scale, is on <a href="/mockups/institute/#experience" style="color:var(--red)">Institute</a>. Any of these can drop into Institute, Hybrid or Tiles.</p>
+    </header>
+
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">Option 1</span><h2>Route map</h2></div><p>Each role is a stop on one line, evenly spaced and in order. It nods to the maps without being decorative for its own sake.</p></div>
+      <div class="key"><span><i class="sh svc"></i>Service</span><span><i class="sh edu"></i>Education</span><span><i class="sh pol"></i>Policy &amp; research</span></div>
+      <div class="route" data-reveal>
+        <div class="line"></div>
+        <div class="stop edu up" style="left:3%;--d:200ms"><i class="m"></i><span class="t"><span class="yr">2011&ndash;15</span><b>BA, Economics &amp; Poli Sci</b><span class="o">UW&ndash;Madison</span></span></div>
+        <div class="stop pol dn" style="left:15%;--d:350ms"><i class="m"></i><span class="t"><span class="yr">2014</span><b>Congressional Intern</b><span class="o">Rep. Paul Ryan</span></span></div>
+        <div class="stop svc up" style="left:27%;--d:500ms"><i class="m"></i><span class="t"><span class="yr">2016&ndash;22</span><b>Mission Crew Commander</b><span class="o">55th ECG &middot; 119 combat missions</span></span></div>
+        <div class="stop svc dn" style="left:39%;--d:650ms"><i class="m"></i><span class="t"><span class="yr">2020&ndash;22</span><b>Instructor EWO</b><span class="o">Trained 167 crew commanders</span></span></div>
+        <div class="stop edu up" style="left:51%;--d:800ms"><i class="m"></i><span class="t"><span class="yr">2022&ndash;24</span><b>MPP &middot; AFIT Scholar</b><span class="o">Harvard Kennedy School</span></span></div>
+        <div class="stop pol dn" style="left:63%;--d:950ms"><i class="m"></i><span class="t"><span class="yr">Jan 2023</span><b>Legislative Fellow</b><span class="o">Wisconsin State Legislature</span></span></div>
+        <div class="stop pol up" style="left:75%;--d:1100ms"><i class="m"></i><span class="t"><span class="yr">Summer 2023</span><b>Research Aide</b><span class="o">American Enterprise Institute</span></span></div>
+        <div class="stop svc dn" style="left:89%;--d:1250ms"><i class="m"></i><span class="t"><span class="yr">2024&ndash;now</span><b>[Current role]</b><span class="o">U.S. Air Force</span></span></div>
+      </div>
+    </section>
+
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">Option 2</span><h2>Chapters</h2></div><p>Groups roles into the eras of your career, so short stints sit beside the bigger role they belong to.</p></div>
+      <div class="chapters">
+        <div class="ch" data-reveal><span class="label">2011&ndash;2015</span><h3>Wisconsin</h3><ul>
+          <li><i class="sh edu"></i><div><b>BA, Economics &amp; Political Science</b><span class="o">UW&ndash;Madison, with distinction</span></div></li>
+          <li><i class="sh pol"></i><div><b>Congressional Intern</b><span class="o">Office of Rep. Paul Ryan, 2014</span></div></li>
+        </ul></div>
+        <div class="ch" data-reveal data-delay="120"><span class="label">2016&ndash;2022</span><h3>Electronic warfare</h3><ul>
+          <li><i class="sh svc"></i><div><b>Mission Crew Commander</b><span class="o">EC-130H Compass Call &middot; 119 combat missions</span></div></li>
+          <li><i class="sh svc"></i><div><b>Mission Planning Cell Chief</b><span class="o">U.S. Central Command, 2020&ndash;21</span></div></li>
+          <li><i class="sh svc"></i><div><b>Instructor EWO</b><span class="o">Trained 167 new crew commanders</span></div></li>
+        </ul></div>
+        <div class="ch" data-reveal data-delay="240"><span class="label">2022&ndash;2024</span><h3>Policy &amp; economics</h3><ul>
+          <li><i class="sh edu"></i><div><b>Master in Public Policy</b><span class="o">Harvard Kennedy School &middot; AFIT Strategic Economics Scholar</span></div></li>
+          <li><i class="sh pol"></i><div><b>Legislative Fellow</b><span class="o">Wisconsin State Legislature, Jan 2023</span></div></li>
+          <li><i class="sh pol"></i><div><b>Research Aide, Foreign &amp; Defense Policy</b><span class="o">American Enterprise Institute, Summer 2023</span></div></li>
+          <li><i class="sh pol"></i><div><b>Capstone: Principled Redistricting</b><span class="o">For the Wisconsin State Legislature, 2024</span></div></li>
+        </ul></div>
+        <div class="ch" data-reveal data-delay="360"><span class="label">2024&ndash;now</span><h3>Today</h3><ul>
+          <li><i class="sh svc"></i><div><b>[Current role]</b><span class="o">U.S. Air Force</span></div></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">Option 3</span><h2>Service record</h2></div><p>A vertical record, newest first, with room for one line of detail under each role. The most readable on a phone.</p></div>
+      <div class="record">
+        <div class="ent svc" data-reveal><i class="m"></i><span class="yr">2024 &ndash; present</span><b>[Current role]</b><span class="o">U.S. Air Force</span></div>
+        <div class="ent pol" data-reveal><i class="m"></i><span class="yr">Summer 2023</span><b>Research Aide, Foreign &amp; Defense Policy</b><span class="o">American Enterprise Institute</span><p>Defense budgets, the industrial base, and a China military capabilities report.</p></div>
+        <div class="ent pol" data-reveal><i class="m"></i><span class="yr">January 2023</span><b>Legislative Fellow</b><span class="o">Wisconsin State Legislature</span></div>
+        <div class="ent edu" data-reveal><i class="m"></i><span class="yr">2022 &ndash; 2024</span><b>Master in Public Policy</b><span class="o">Harvard Kennedy School &middot; AFIT Strategic Economics Scholar</span></div>
+        <div class="ent svc" data-reveal><i class="m"></i><span class="yr">2016 &ndash; 2022</span><b>Mission Crew Commander &amp; Instructor EWO</b><span class="o">55th Electronic Combat Group</span><p>119 combat missions over Afghanistan, Syria and Africa. Trained 167 new crew commanders.</p></div>
+        <div class="ent pol" data-reveal><i class="m"></i><span class="yr">2014</span><b>Congressional Intern</b><span class="o">Office of Rep. Paul Ryan</span></div>
+        <div class="ent edu" data-reveal><i class="m"></i><span class="yr">2011 &ndash; 2015</span><b>BA, Economics &amp; Political Science</b><span class="o">University of Wisconsin&ndash;Madison</span></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
