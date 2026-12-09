@@ -103,6 +103,9 @@ def densify_ring(c):
     out.append(c[-1]); return out
 landw=unary_union([shape(f['geometry']) for f in json.load(open(D+'land.json'))['features']]).simplify(0.18)
 landw=landw.intersection(box(-180,-60,180,80))
+GL=('Lake Superior','Lake Michigan','Lake Huron','Lake Erie','Lake Ontario')
+lakes_gl=unary_union([shape(f['geometry']) for f in load('ne_10m_lakes') if f['properties'].get('name') in GL]).simplify(0.05)
+landw=landw.difference(lakes_gl)
 landp=transform(lambda x,y,z=None:P(x,y),landw).buffer(0)
 w=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WW} {HH}" class="engraved" aria-hidden="true" preserveAspectRatio="xMidYMid slice">']
 w.append('<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="e-hatch"/></pattern></defs>')
@@ -122,10 +125,10 @@ for i,dist in enumerate([3.5,8,13]):
     w.append(f'<path class="e-wl e-wl{i}" d="{d_of(r.boundary)}"/>')
 w.append(f'<path class="e-land" d="{d_of(landp)}" fill="url(#hatch)"/>')
 w.append(f'<path class="e-shore" d="{d_of(landp.boundary)}"/>')
-x,y=P(-88.54,44.02); w.append(f'<g class="e-home"><circle cx="{x:.1f}" cy="{y:.1f}" r="4"/><circle cx="{x:.1f}" cy="{y:.1f}" r="9" class="e-o"/></g>')
+x,y=P(-88.54,44.02); w.append(f'<g class="e-home"><circle cx="{x:.1f}" cy="{y:.1f}" r="2.5"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6" class="e-o"/></g>')
 w.append(rose(*P(-150,-40),70))
 for la in range(-45,76,15):
-    x,y=P(-180,la); w.append(f'<text class="e-town" x="{x+16:.1f}" y="{y-4:.1f}">{abs(la)}°{"N" if la>0 else ("S" if la<0 else "")}</text>')
+    x,y=P(-180,la); w.append(f'<text class="e-lat" x="{x+14:.1f}" y="{y-3:.1f}">{abs(la)}°{"N" if la>0 else ("S" if la<0 else "")}</text>')
 w.append('</svg>')
 open(OUT+'world-engraved.svg','w').write('\n'.join(w))
 print('world',WW,HH)

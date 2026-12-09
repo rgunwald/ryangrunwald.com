@@ -22,3 +22,4 @@
 .engraved .e-town { font-size: 15px; } .engraved .e-town-dot { fill: var(--map-ink); }
 .engraved .e-home circle { fill: var(--map-accent, var(--map-ink)); } .engraved .e-home .e-o { fill: none; stroke: var(--map-accent, var(--map-ink)); }
 .engraved .e-neat { fill: none; stroke: var(--map-ink); stroke-width: 2; } .engraved .e-neat2 { fill: none; stroke: var(--map-ink); stroke-width: .7; }
+.engraved .e-lat { font-size: 9px; font-style: normal; letter-spacing: .06em; opacity: .8; }
