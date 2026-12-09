@@ -126,8 +126,19 @@ def garc(o,g):
 flines=''.join(garc(ORIG[g],g) for g in order)
 ends=''.join(f'<button class="ge c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
 Cv=f'''<div class="xmap quiet flights" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
+# D: shading + flight lines to each group's anchor, always visible
+Dv=f'''<div class="xmap flights combo" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
+# E: shading; on hover, lines fan out from the origin to every country in the group
+fan=''; fdots=''
+for name,(grp,lab) in C.items():
+    if not grp or not lab: continue
+    q=shape(feats[name]['geometry']).representative_point(); bx,by=pc(q.x,q.y)
+    (ax,ay)=pts[ORIG[grp]]; mx,my=(ax+bx)/2,(ay+by)/2; lift=min(34,abs(bx-ax)*.4)
+    fan+=f'<path class="fl c-{G[grp][0]}" data-g="{grp}" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx:.2f} {(my-lift)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
+    fdots+=f'<i class="fd c-{G[grp][0]}" data-g="{grp}" style="left:{bx:.2f}%;top:{by:.2f}%"></i>'
+Ev=f'''<div class="xmap fanout" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{fan}</svg>{"".join(labels)}{fdots}{pins}</div>'''
 key=frag[frag.index('<div class="key xkey">'):]
 page=open(ROOT+'maps/compare-template.html').read()
-page=page.replace('<!--A-->',frag).replace('<!--B-->',B+key).replace('<!--C-->',Cv+key)
+page=page.replace('<!--A-->',frag).replace('<!--B-->',B+key).replace('<!--C-->',Cv+key).replace('<!--D-->',Dv+key).replace('<!--E-->',Ev+key)
 open(ROOT+'maps/index.html','w').write(page)
 print('compare page ok')

@@ -73,6 +73,14 @@
     .ge.c-svc { color: var(--svc); } .ge.c-adv { color: var(--red); } .ge.c-hks { color: var(--edu); }
     .ge span { position: absolute; left: 9px; top: -8px; font: 600 10.5px "IBM Plex Sans", sans-serif; letter-spacing: .06em; color: var(--ink); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
     .ge.on i { background: currentColor; }
+    .combo .fls .fl { opacity: .3; }
+    .combo.hov .fls .fl:not(.on) { opacity: .1; }
+    .combo .fls .fl.on { opacity: 1; }
+    .fanout .fls .fl { opacity: 0; stroke-width: 1.8; transition: opacity .35s; }
+    .fanout .fls .fl.on { opacity: .95; }
+    .fd { position: absolute; z-index: 4; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; border: 2px solid currentColor; opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .fd.c-svc { color: var(--svc); } .fd.c-adv { color: var(--red); } .fd.c-hks { color: var(--edu); }
+    .fd.on { opacity: 1; }
     .flights .clab { display: none; }
 
     @media (max-width: 900px) { .mapB .mlist { grid-template-columns: 1fr; } .opt-head { flex-direction: column; } .opt-head p { text-align: left; } }
@@ -82,9 +90,17 @@
   <div class="wrap">
     <header>
       <span class="label">Experience map</span>
-      <h1>Three ways to draw the map</h1>
+      <h1>Ways to draw the map</h1>
       <p>Same places and groupings in each. Hovering a country, marker, line or list item lights everything that belongs to the same operation or trip.</p>
     </header>
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">New &middot; Option 4</span><h2>Shading with routes</h2></div><p>Option 1&rsquo;s tinted countries with Option 3&rsquo;s routes on top. Hover a country, line end or route and the whole operation lights up.</p></div>
+      <!--D-->
+    </section>
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">New &middot; Option 5</span><h2>Shading, routes on hover</h2></div><p>Calm tinted map at rest. Hover a country and routes fan out from Tucson or Cambridge to every country in that operation or trip.</p></div>
+      <!--E-->
+    </section>
     <section class="opt">
       <div class="opt-head"><div><span class="label">Option 1</span><h2>Shaded countries</h2></div><p>Countries carry a soft tint by type and come forward on hover. The most map-like of the three.</p></div>
       <!--A-->
