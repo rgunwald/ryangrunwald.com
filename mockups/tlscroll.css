@@ -18,7 +18,7 @@
 .tls-bar.svc { background: var(--c-svc); } .tls-bar.edu { background: var(--c-edu); } .tls-bar.pol { background: var(--c-pol); }
 .tls-bar.now { border-radius: 0; }
 .tls-bar.now::after { content: ""; position: absolute; right: -28px; top: 0; bottom: 0; width: 28px; background: linear-gradient(90deg, var(--c-svc), transparent); }
-.tls-bar .lab { display: block; overflow: hidden; text-overflow: ellipsis; }
+.tls-bar .lab { display: block; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 .tls-bar.short .lab { position: absolute; left: calc(100% + 7px); top: 0; color: var(--t-ink); font-weight: 600; overflow: visible; }
 .tls-bar.short.lft .lab { left: auto; right: calc(100% + 7px); }
 .tls-bar:hover, .tls-bar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--t-bg), 0 0 0 3px var(--t-ink); }
@@ -32,7 +32,8 @@
 .tls-hint button:hover { border-color: var(--c-pol); color: var(--c-pol); }
 .tls.at-start .tls-hint .back { display: none; } .tls:not(.at-start) .tls-hint .fwd { display: none; }
 .tls-bar { transform-origin: left; }
-.tls.in .tls-bar { animation: tls-grow .8s cubic-bezier(.2,.7,.2,1) both; }
+.tls-bar { clip-path: inset(0 100% 0 0); }
+.tls.in .tls-bar { clip-path: none; animation: tls-grow .8s cubic-bezier(.2,.7,.2,1) backwards; }
 @keyframes tls-grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (max-width: 700px) { .tls { --lane: 84px; } }
-@media (prefers-reduced-motion: reduce) { .tls.in .tls-bar { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tls-bar, .tls.in .tls-bar { clip-path: none; animation: none; } }
