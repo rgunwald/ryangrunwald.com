@@ -37,3 +37,13 @@
 @media (prefers-reduced-motion: reduce) {
   [data-draw] * { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
 }
+
+/* Street plan layers (oshkosh-streets.svg) */
+.engraved .e-street { fill: none; stroke: var(--map-ink); stroke-width: .55; stroke-opacity: .45; }
+.engraved .e-art { fill: none; stroke: var(--map-ink); stroke-width: 1.3; stroke-opacity: .7; }
+.engraved .e-hwy { fill: none; stroke: var(--map-ink); stroke-width: 2.4; stroke-opacity: .75; }
+.engraved .e-spaced { letter-spacing: .5em; font-style: normal; }
+[data-draw] .e-street, [data-draw] .e-art, [data-draw] .e-hwy { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-draw].drawn .e-street { animation: e-draw 3.4s .6s ease-out forwards; }
+[data-draw].drawn .e-art, [data-draw].drawn .e-hwy { animation: e-draw 2.4s 1.2s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { [data-draw] .e-street, [data-draw] .e-art, [data-draw] .e-hwy { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; } }
