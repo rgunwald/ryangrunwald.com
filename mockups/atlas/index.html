@@ -25,7 +25,7 @@
       background-attachment: fixed;
     }
     a { color: inherit; text-decoration: none; }
-    .topo-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; --map-ink: #5ec8e5; --map-accent: #e6ecf5; --map-font: "Instrument Serif", serif; opacity: .16;
+    .topo-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; --map-ink: #5ec8e5; --map-accent: #e6ecf5; --map-font: "Instrument Serif", serif; opacity: .3;
       -webkit-mask-image: radial-gradient(ellipse 80% 80% at 65% 45%, #000 40%, transparent 85%); mask-image: radial-gradient(ellipse 80% 80% at 65% 45%, #000 40%, transparent 85%); }
     .contact { position: relative; padding: 40px 0 120px; }
     .contact > :not(.bgmap) { position: relative; z-index: 1; }
@@ -56,7 +56,7 @@
     .chart + .chart { margin-top: 16px; }
     .chart .foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
     .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .layout { max-width: 1160px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 400px 1fr; gap: 88px; }
+    .layout { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 400px 1fr; gap: 88px; }
 
     aside { position: sticky; top: 0; height: 100vh; padding: 64px 0 48px; display: flex; flex-direction: column; }
     .coords { color: var(--cyan); }
