@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <script src="/mockups/switcher.js"></script>
   <script src="/mockups/map.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
   <style>
     :root { --bg: #0a1220; --panel: #0f1a2c; --line: #1e2c44; --text: #e6ecf5; --muted: #8a99b3; --cyan: #5ec8e5; --cyan-dim: rgba(94,200,229,.12); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +25,12 @@
       background-attachment: fixed;
     }
     a { color: inherit; text-decoration: none; }
-    .topo-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .topo-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; --map-ink: #5ec8e5; --map-accent: #e6ecf5; --map-font: "Instrument Serif", serif; opacity: .16;
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 65% 45%, #000 40%, transparent 85%); mask-image: radial-gradient(ellipse 80% 80% at 65% 45%, #000 40%, transparent 85%); }
+    .contact { position: relative; padding: 40px 0 120px; }
+    .contact > :not(.bgmap) { position: relative; z-index: 1; }
+    .contact .bgmap { --map-ink: #5ec8e5; --map-accent: #e6ecf5; inset: 0 -12%; opacity: .3;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%); }
     .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 1px solid var(--line); box-shadow: 0 0 0 5px rgba(94,200,229,.10); margin-bottom: 22px; }
     .chart { border: 1px solid var(--line); border-radius: 12px; background: rgba(15,26,44,.75); padding: 16px 18px 8px; }
     .mapart { display: block; width: 100%; height: auto; }
@@ -113,7 +119,7 @@
   </style>
 </head>
 <body>
-  <div class="topo-bg"><canvas data-topo data-color="#5ec8e5" data-alpha="0.07" data-seed="9" data-scale="0.0032" data-levels="16"></canvas></div>
+  <div class="topo-bg bgmap" data-svg="/mockups/maps/oshkosh-engraved.svg"></div>
   <div class="layout">
     <aside>
       <img class="avatar" src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" />
@@ -127,7 +133,6 @@
       <ul class="toc mono">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#waypoints">Waypoints</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -156,18 +161,6 @@
         <div class="entry"><span class="mono">2016 &ndash; 22</span><div><h3>Instructor EWO &amp; Mission Crew Commander <span class="at">&middot; 55th Electronic Combat Group</span></h3><p>Led EC-130H crews on 119 combat missions; trained 167 new crew commanders.</p></div></div>
       </section>
 
-      <section id="waypoints">
-        <h2 class="mono">Waypoints</h2>
-        <div class="chart">
-          <div data-svg="/mockups/maps/oshkosh.svg"></div>
-          <div class="foot mono"><span>Home &middot; Oshkosh &amp; Lake Winnebago</span><span>Wisconsin</span></div>
-        </div>
-        <div class="chart">
-          <div data-svg="/mockups/maps/world.svg"></div>
-          <div class="foot mono"><span>Served &amp; flown</span><span>15 countries</span></div>
-        </div>
-      </section>
-
       <section id="writing">
         <h2 class="mono">Writing</h2>
         <a class="entry" href="#"><span class="mono">AEI</span><div><h3>10 Ways the US Is Falling Behind China in National Security</h3><p>Co-author. Cited in Congress.</p></div></a>
@@ -185,6 +178,7 @@
       </section>
 
       <section id="contact" class="contact">
+        <div class="bgmap" data-svg="/mockups/maps/world-engraved.svg"></div>
         <h2 class="mono">Contact</h2>
         <p>Always happy to talk strategy, policy, or side projects. <a href="mailto:hello@ryangrunwald.com">Say hello.</a></p>
       </section>

@@ -1,0 +1,24 @@
+/* Engraved vintage map backgrounds. Set --map-ink and --map-accent on the container. */
+.bgmap { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bgmap svg.engraved { width: 100%; height: 100%; display: block; }
+.engraved .e-grat { fill: none; stroke: var(--map-ink); stroke-opacity: .16; stroke-width: .8; }
+.engraved .e-eq { fill: none; stroke: var(--map-ink); stroke-opacity: .3; stroke-width: 1; stroke-dasharray: 6 4; }
+.engraved .e-globe { fill: none; stroke: var(--map-ink); stroke-width: 1.6; }
+.engraved .e-wl { fill: none; stroke: var(--map-ink); stroke-width: .7; }
+.engraved .e-wl0 { stroke-opacity: .55; } .engraved .e-wl1 { stroke-opacity: .42; } .engraved .e-wl2 { stroke-opacity: .32; }
+.engraved .e-wl3 { stroke-opacity: .24; } .engraved .e-wl4 { stroke-opacity: .17; } .engraved .e-wl5 { stroke-opacity: .12; } .engraved .e-wl6 { stroke-opacity: .08; }
+.engraved .e-shore { fill: none; stroke: var(--map-ink); stroke-width: 1.4; }
+.engraved .e-river { fill: none; stroke: var(--map-ink); stroke-width: 1; stroke-opacity: .7; }
+.engraved .e-road { fill: none; stroke: var(--map-ink); stroke-width: .8; stroke-opacity: .35; stroke-dasharray: 5 3; }
+.engraved .e-hatch { stroke: var(--map-ink); stroke-width: .6; stroke-opacity: .45; }
+.engraved .e-land { stroke: none; }
+.engraved .e-rose circle, .engraved .e-rose line { fill: none; stroke: var(--map-ink); stroke-width: .8; }
+.engraved .e-pt { fill: var(--map-ink); } .engraved .e-pt2 { fill: none; stroke: var(--map-ink); stroke-width: .8; }
+.engraved text { font-family: var(--map-font, Georgia, serif); font-style: italic; fill: var(--map-ink); }
+.engraved .e-n { font-size: 20px; }
+.engraved .e-lake { font-size: 26px; letter-spacing: .28em; }
+.engraved .e-lake-s { font-size: 18px; letter-spacing: .1em; }
+.engraved .e-city { font-size: 30px; }
+.engraved .e-town { font-size: 15px; } .engraved .e-town-dot { fill: var(--map-ink); }
+.engraved .e-home circle { fill: var(--map-accent, var(--map-ink)); } .engraved .e-home .e-o { fill: none; stroke: var(--map-accent, var(--map-ink)); }
+.engraved .e-neat { fill: none; stroke: var(--map-ink); stroke-width: 2; } .engraved .e-neat2 { fill: none; stroke: var(--map-ink); stroke-width: .7; }

@@ -10,11 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="/mockups/switcher.js"></script>
   <script src="/mockups/map.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
   <style>
     :root { --paper: #fdfcf9; --ink: #14181f; --muted: #5d6470; --rule: #d9d6cf; --navy: #1f3a5f; --red: #a3312a; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--paper); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; background: var(--paper); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
     .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px 120px; }
@@ -30,7 +31,13 @@
     .hero h1 { font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; margin-top: 16px; }
     .hero h1 em { color: var(--navy); }
     .hero .dek { margin-top: 22px; font-size: 20px; color: var(--muted); max-width: 30em; }
-    .hero > :not(canvas) { position: relative; z-index: 1; }
+    .hero > :not(.bgmap) { position: relative; z-index: 1; }
+    .hero-map { --map-ink: #1f3a5f; --map-accent: #a3312a; --map-font: "Source Serif 4", serif; left: 50%; right: auto; width: 100vw; transform: translateX(-50%); opacity: .34;
+      -webkit-mask-image: radial-gradient(ellipse 60% 75% at 62% 50%, #000 35%, transparent 80%); mask-image: radial-gradient(ellipse 60% 75% at 62% 50%, #000 35%, transparent 80%); }
+    .closing { position: relative; padding-top: 24px; }
+    .closing > :not(.bgmap) { position: relative; z-index: 1; }
+    .world-map { --map-ink: #1f3a5f; --map-accent: #a3312a; left: 50%; right: auto; width: 100vw; transform: translateX(-50%); top: -40px; bottom: -120px; opacity: .26;
+      -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
     .hero aside { background: var(--paper); padding-top: 4px; border-left: 1px solid var(--rule); padding-left: 32px; align-self: end; }
     .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: saturate(.9); }
     .plate { position: relative; border: 1px solid var(--ink); padding: 18px 18px 8px; background: #fbf9f4; }
@@ -112,12 +119,12 @@
     <header class="masthead">
       <a class="name" href="#">Ryan Grunwald</a>
       <nav class="sans">
-        <a href="#about">About</a><a href="#waypoints">Map</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </nav>
     </header>
 
     <div class="hero">
-      <canvas data-topo data-color="#1f3a5f" data-alpha="0.09" data-seed="11"></canvas>
+      <div class="bgmap hero-map" data-svg="/mockups/maps/oshkosh-engraved.svg"></div>
       <div>
         <div class="kicker sans">Strategy &middot; Economics &middot; National Security</div>
         <h1>Air Force officer and policy strategist, working where <em>economics, technology, and national security</em> meet.</h1>
@@ -139,14 +146,6 @@
       </div>
     </div>
 
-    <div class="cols" id="waypoints">
-      <div><h2 class="sans">Home waters</h2><p>Where it started: Oshkosh, on the shore of Lake Winnebago</p></div>
-      <figure class="plate">
-        <div data-svg="/mockups/maps/oshkosh.svg"></div>
-        <figcaption><span>Plate I. Oshkosh and the Lake Winnebago region, Wisconsin.</span><span class="sans" style="font-style:normal">Natural Earth</span></figcaption>
-      </figure>
-    </div>
-
     <div class="cols" id="writing">
       <div><h2 class="sans">Selected writing</h2><p>Reports, memos and op-eds</p></div>
       <div class="pieces">
@@ -154,11 +153,6 @@
         <a class="piece" href="#"><div class="type sans">Thesis &middot; HKS</div><h3>[AUKUS export controls and allied tech cooperation]</h3><p>[One-line summary]</p></a>
         <a class="piece" href="#"><div class="type sans">Op-ed</div><h3>Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</h3><p>[Publication, year]</p></a>
       </div>
-    </div>
-
-    <div class="worldband">
-      <div data-svg="/mockups/maps/world.svg"></div>
-      <div class="cap"><span>Plate II. From Wisconsin to Colombia, Syria, and Afghanistan.</span><span class="sans" style="font-style:normal">[Add more of the 15 countries]</span></div>
     </div>
 
     <div class="cols" id="experience">
@@ -179,6 +173,8 @@
       </div>
     </div>
 
+    <div class="closing">
+    <div class="bgmap world-map" data-svg="/mockups/maps/world-engraved.svg"></div>
     <div class="cols" id="contact">
       <div><h2 class="sans">Contact</h2></div>
       <div class="contact sans">
@@ -189,6 +185,7 @@
     </div>
 
     <footer class="sans"><span>&copy; 2026 Ryan Grunwald</span><span>Views are my own and do not represent the U.S. Air Force or Department of Defense.</span></footer>
+    </div>
   </div>
 </body>
 </html>

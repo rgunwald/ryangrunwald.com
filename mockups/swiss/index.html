@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
   <script src="/mockups/switcher.js"></script>
   <script src="/mockups/map.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
   <style>
     :root { --bg: #f4f4f1; --tile: #ffffff; --ink: #0d0d0d; --muted: #6b6b6b; --line: #e2e2dd; --blue: #1d4ed8; --blue-soft: #e6ecfd; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +25,13 @@
     header nav a:hover { color: var(--blue); }
 
     .hero { position: relative; padding: 64px 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .hero > :not(canvas) { position: relative; z-index: 1; }
+    .hero > :not(.bgmap) { position: relative; z-index: 1; }
+    body { overflow-x: hidden; }
+    .hero-map { --map-ink: #1d4ed8; --map-accent: #1d4ed8; --map-font: "Inter Tight", sans-serif; left: 50%; right: auto; width: 100vw; transform: translateX(-50%); top: -90px; opacity: .2;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 35%, #000 85%, transparent); }
+    .worldstrip { position: relative; height: 380px; margin-top: 14px; border-radius: 6px; overflow: hidden; background: #0d0d0d; display: flex; align-items: flex-end; padding: 22px 24px; }
+    .worldstrip .bgmap { --map-ink: #8fa9ff; --map-accent: #ffffff; opacity: .55; }
+    .worldstrip .mono { position: relative; z-index: 1; color: rgba(255,255,255,.7); }
     .hero h1 { grid-column: 1 / 5; font-weight: 800; font-size: clamp(54px, 10.5vw, 150px); line-height: .9; letter-spacing: -0.05em; }
     .hero h1 span { color: var(--blue); }
     .hero .meta { margin-top: 36px; }
@@ -122,7 +129,7 @@
     </header>
 
     <div class="hero">
-      <canvas data-topo data-color="#1d4ed8" data-alpha="0.10" data-seed="5" data-scale="0.0035"></canvas>
+      <div class="bgmap hero-map" data-svg="/mockups/maps/oshkosh-engraved.svg"></div>
       <h1>Strategy,<br/>economics &amp;<br/>national <span>security.</span></h1>
       <div class="meta mono">Based in<b>[City, State]</b></div>
       <div class="meta mono">Background<b>U.S. Air Force &middot; Harvard Kennedy School</b></div>
@@ -140,19 +147,9 @@
       </div>
       <div class="t photo"><img src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" /><span class="mono">Washington, DC</span></div>
       <div class="t stat"><span class="mono">Combat missions</span><div class="big">119</div><p>Afghanistan, Syria, Africa</p></div>
-      <div class="t stat blue"><canvas data-topo data-color="#ffffff" data-alpha="0.16" data-seed="3" data-scale="0.012" data-levels="10"></canvas><span class="mono">MPP</span><div class="big">HKS</div><p>Harvard Kennedy School, 2024</p></div>
+      <div class="t stat blue"><span class="mono">MPP</span><div class="big">HKS</div><p>Harvard Kennedy School, 2024</p></div>
 
       <div class="t focus"><span class="mono">Focus areas</span><span class="c">Strategic economics</span><span class="c">Defense industrial base</span><span class="c">U.S.&ndash;China competition</span><span class="c">Space &amp; spectrum</span><span class="c">Industrial policy</span><span class="c">AI &amp; emerging tech</span></div>
-
-      <div class="t route osh" id="map">
-        <div class="head"><span class="mono">Home &middot; Oshkosh, WI</span><span class="mono">44.02&deg;N 88.54&deg;W</span></div>
-        <div data-svg="/mockups/maps/oshkosh.svg"></div>
-      </div>
-      <div class="t route world">
-        <div class="head"><span class="mono">Served &amp; flown</span><span class="mono">15 countries</span></div>
-        <div data-svg="/mockups/maps/world.svg"></div>
-        <p style="color:rgba(255,255,255,.6)">From Wisconsin to Colombia, Syria, and Afghanistan.</p>
-      </div>
 
       <a class="t gw" href="/points" id="work">
         <span class="mono">02 / Project</span><span class="go">&nearr;</span>
@@ -186,6 +183,8 @@
         </div>
       </div>
     </div>
+
+    <div class="worldstrip"><div class="bgmap" data-svg="/mockups/maps/world-engraved.svg"></div><span class="mono">Oshkosh, Wisconsin &rarr; Colombia, Syria, Afghanistan &amp; beyond</span></div>
 
     <footer class="mono"><span>&copy; 2026 Ryan Grunwald</span><span>Views are my own and do not represent the U.S. Air Force or DoD.</span></footer>
   </div>
