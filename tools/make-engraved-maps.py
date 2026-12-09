@@ -90,15 +90,11 @@ print('osh',W,H)
 # ============ Engraved world (Equal Earth projection) ============
 A1,A2,A3,A4=1.340264,-0.081106,0.000893,0.003796
 M=math.sqrt(3)/2
-def ee(lon,lat):
-    p=math.asin(M*math.sin(math.radians(lat))); p2=p*p; p6=p2*p2*p2
-    x=math.radians(lon)*math.cos(p)/(M*(A1+3*A2*p2+p6*(7*A3+9*A4*p2)))
-    y=p*(A1+A2*p2+p6*(A3+A4*p2))
-    return x,y
-xmax,_=ee(180,0); _,ymax=ee(0,90)
-WW=1600; sc=WW/(2*xmax*1.04); HH=round(2*ymax*sc*1.06)
+LATN,LATS=80,-60
+def merc(lat): return math.log(math.tan(math.pi/4+math.radians(lat)/2))
+WW=1600; sc=WW/(2*math.pi); yN=merc(LATN); yS=merc(LATS); HH=round((yN-yS)*sc)
 def P(lon,lat,z=None):
-    x,y=ee(lon,lat); return (WW/2+x*sc, HH/2-y*sc)
+    lat=max(min(lat,LATN),LATS); return ((lon+180)/360*WW, (yN-merc(lat))*sc)
 def densify_ring(c):
     out=[]
     for (a,b),(c2,d) in zip(c,c[1:]):
@@ -106,18 +102,17 @@ def densify_ring(c):
         for i in range(n): out.append((a+(c2-a)*i/n,b+(d-b)*i/n))
     out.append(c[-1]); return out
 landw=unary_union([shape(f['geometry']) for f in json.load(open(D+'land.json'))['features']]).simplify(0.18)
-landw=landw.intersection(box(-180,-60,180,84))
+landw=landw.intersection(box(-180,-60,180,80))
 landp=transform(lambda x,y,z=None:P(x,y),landw).buffer(0)
 w=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WW} {HH}" class="engraved" aria-hidden="true" preserveAspectRatio="xMidYMid slice">']
 w.append('<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="e-hatch"/></pattern></defs>')
 # globe outline + graticule
-outline=[P(180,la) for la in range(-90,91,2)]+[P(-180,la) for la in range(90,-91,-2)]
-w.append('<path class="e-globe" d="M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in outline)+'Z"/>')
+w.append(f'<rect class="e-neat" x="2" y="2" width="{WW-4}" height="{HH-4}"/><rect class="e-neat2" x="9" y="9" width="{WW-18}" height="{HH-18}"/>')
 gr=[]
 for lo in range(-180,181,15):
-    pts=[P(lo,la) for la in range(-90,91,3)]; gr.append('M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in pts))
-for la in range(-75,76,15):
-    pts=[P(lo,la) for lo in range(-180,181,5)]; gr.append('M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in pts))
+    pts=[P(lo,la) for la in (LATS,LATN)]; gr.append('M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in pts))
+for la in range(-60,76,15):
+    pts=[P(lo,la) for lo in (-180,180)]; gr.append('M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in pts))
 w.append(f'<path class="e-grat" d="{"".join(gr)}"/>')
 eq=[P(lo,0) for lo in range(-180,181,5)]
 w.append('<path class="e-eq" d="M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in eq)+'"/>')
@@ -128,7 +123,9 @@ for i,dist in enumerate([3.5,8,13]):
 w.append(f'<path class="e-land" d="{d_of(landp)}" fill="url(#hatch)"/>')
 w.append(f'<path class="e-shore" d="{d_of(landp.boundary)}"/>')
 x,y=P(-88.54,44.02); w.append(f'<g class="e-home"><circle cx="{x:.1f}" cy="{y:.1f}" r="4"/><circle cx="{x:.1f}" cy="{y:.1f}" r="9" class="e-o"/></g>')
-w.append(rose(*P(-150,-35),60))
+w.append(rose(*P(-150,-40),70))
+for la in range(-45,76,15):
+    x,y=P(-180,la); w.append(f'<text class="e-town" x="{x+16:.1f}" y="{y-4:.1f}">{abs(la)}°{"N" if la>0 else ("S" if la<0 else "")}</text>')
 w.append('</svg>')
 open(OUT+'world-engraved.svg','w').write('\n'.join(w))
 print('world',WW,HH)
