@@ -72,7 +72,7 @@ arcs=''.join(arc(a,b) for a,b in zip(ORDER,ORDER[1:]))
 pins=''
 for i,(k,lo,la,lab,kind,items) in enumerate(places):
     x,y=pts[k]; li=''.join(f'<li><i>{yy}</i><b>{r}</b><span>{o}</span></li>' for yy,r,o in items)
-    side=' left' if k in ('az','wc') else ''
+    side=' left' if k in ('az','wc','wi') else ''
     pins+=f'<button class="pin {kind}{side}" style="left:{x:.2f}%;top:{y:.2f}%;--d:{600+i*140}ms" aria-label="{lab}"><span class="dot"></span><span class="pl">{lab}</span><span class="card"><b class="ct">{lab}</b><ul>{li}</ul></span></button>'
 il,it,iw,ih=-x0/cw*100,-y0/ch*100,WW/cw*100,HH/ch*100
 frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
