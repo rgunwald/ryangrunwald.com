@@ -1,0 +1,87 @@
+# Builds the experience map fragment (mockups/xmap-fragment.html) and splices it into the pages that use it.
+# Countries: Natural Earth 1:50m admin-0 (public domain), from
+#   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+# saved to /tmp/mapdata. Needs: pip install shapely
+import json, math, re
+from shapely.geometry import shape
+from shapely.ops import transform
+SRC='/tmp/mapdata/ne_50m_admin_0_countries.geojson'
+ROOT='/home/user/ryangrunwald.com/mockups/'
+WW=1600; LATN,LATS=80,-60
+merc=lambda lat: math.log(math.tan(math.pi/4+math.radians(lat)/2))
+sc=WW/(2*math.pi); yN=merc(LATN); yS=merc(LATS); HH=round((yN-yS)*sc)
+P=lambda lon,lat,z=None: ((lon+180)/360*WW,(yN-merc(max(min(lat,LATN),LATS)))*sc)
+x0,y0=P(-128,60); x1,y1=P(146,-14)          # crop: Pacific coast of the US to Indonesia
+cw,ch=x1-x0,y1-y0
+pc=lambda lon,lat:((P(lon,lat)[0]-x0)/cw*100,(P(lon,lat)[1]-y0)/ch*100)
+
+# Highlighted countries: category, label, tooltip lines
+C={
+ 'United States of America':('home',None,None),
+ 'Iraq':('svc','Iraq','Operation Inherent Resolve|Combat missions, EC-130H Compass Call'),
+ 'Syria':('svc','Syria','Operation Inherent Resolve|Combat missions, EC-130H Compass Call'),
+ 'Afghanistan':('svc','Afghanistan',"Operation Freedom's Sentinel|Combat missions, EC-130H Compass Call"),
+ 'Colombia':('adv','Colombia','Advising|Led an advisory team to the Colombian Air Force Weapons School'),
+ 'Germany':('adv','Germany','Advising|[Detail]'),
+ 'Israel':('hks','Israel','Harvard Kennedy School|Israel Trek (ITrek)'),
+ 'Indonesia':('hks','Indonesia','Harvard Kennedy School|[Trip detail]'),
+ 'Bhutan':('hks','Bhutan','Harvard Kennedy School|Institute of Happiness'),
+}
+paths=[]; labels=[]
+feats={f['properties']['ADMIN']:f for f in json.load(open(SRC))['features']}
+def d_of(g):
+    if g.geom_type=='Polygon': polys=[g]
+    else: polys=list(g.geoms)
+    out=''
+    for p in polys:
+        for r in [p.exterior,*p.interiors]:
+            c=list(r.coords); out+='M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in c)+'Z'
+    return out
+for name,(cat,lab,tip) in C.items():
+    g=shape(feats[name]['geometry']).simplify(0.05)
+    gp=transform(P,g)
+    t=''
+    if tip:
+        h,b=tip.split('|'); t=f' data-tip="&lt;b&gt;{lab}&lt;/b&gt;{h}&lt;i&gt;{b}&lt;/i&gt;"'.replace("'","&#39;")
+    paths.append(f'<path class="c-{cat}"{t} d="{d_of(gp)}"/>')
+    if lab:
+        pt=g.representative_point(); lx,ly=pc(pt.x,pt.y)
+        labels.append(f'<span class="clab c-{cat}" style="left:{lx:.2f}%;top:{ly:.2f}%">{lab}</span>')
+# US postings as pins with a route
+places=[('wi',-89.40,43.07,'Wisconsin','home',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
+ ('az',-110.97,32.22,'Tucson','base',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),
+ ('ma',-71.11,42.37,'Cambridge','base',[('2022&ndash;24','MPP &middot; Strategic Economics Scholar','Harvard Kennedy School &amp; AFIT')]),
+ ('dc',-77.04,38.90,'Washington','base',[('Summer 2023','Research Aide, Foreign &amp; Defense Policy','American Enterprise Institute')])]
+pts={k:pc(lo,la) for k,lo,la,*_ in places}
+asp=ch/cw*100
+def arc(a,b,bend=.2):
+    (ax,ay),(bx,by)=pts[a],pts[b]; mx,my=(ax+bx)/2,(ay+by)/2; dx,dy=bx-ax,by-ay
+    return f'<path class="r-main" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx-dy*bend:.2f} {(my-dx*bend)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
+arcs=''.join(arc(a,b) for a,b in zip(['wi','az','ma'],['az','ma','dc']))
+pins=''
+for i,(k,lo,la,lab,kind,items) in enumerate(places):
+    x,y=pts[k]; li=''.join(f'<li><i>{yy}</i><b>{r}</b><span>{o}</span></li>' for yy,r,o in items)
+    side=' left' if k in ('az',) else ''
+    pins+=f'<button class="pin {kind}{side}" style="left:{x:.2f}%;top:{y:.2f}%;--d:{600+i*140}ms" aria-label="{lab}"><span class="dot"></span><span class="pl">{lab}</span><span class="card"><b class="ct">{lab}</b><ul>{li}</ul></span></button>'
+il,it,iw,ih=-x0/cw*100,-y0/ch*100,WW/cw*100,HH/ch*100
+frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
+        <div class="xmap-bg" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" data-svg="/mockups/maps/world-engraved.svg"></div>
+        <svg class="xmap-c" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" viewBox="0 0 {WW} {HH}" preserveAspectRatio="none">{"".join(paths)}</svg>
+        <svg class="routes" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}</svg>
+        {"".join(labels)}
+        {pins}
+      </div>
+      <div class="key xkey"><span><i class="sw c-home"></i>Home &amp; postings</span><span><i class="sw c-svc"></i>Deployments (OIR, OFS, OSS)</span><span><i class="sw c-adv"></i>Advising</span><span><i class="sw c-hks"></i>Harvard Kennedy School travel</span></div>
+'''
+open(ROOT+'xmap-fragment.html','w').write(frag)
+import re as _re
+for page in ['timelines/index.html','atlas-plate/index.html']:
+    s=open(ROOT+page).read()
+    if '<!--XMAP-START-->' in s:
+        a=s.index('<!--XMAP-START-->'); b=s.index('<!--XMAP-END-->')+len('<!--XMAP-END-->')
+    else:
+        a=s.index('<div class="xmap"'); b=s.index('</button>\n      </div>',a)+len('</button>\n      </div>')
+    s=s[:a]+'<!--XMAP-START-->'+frag+'<!--XMAP-END-->'+s[b:]
+    s=_re.sub(r'\s*<div class="key" style="margin-top:14px"><span><i class="sh svc"></i>Home &amp; postings</span>.*?</div>','',s,count=1,flags=_re.S)
+    open(ROOT+page,'w').write(s)
+print('ok', len(frag))
