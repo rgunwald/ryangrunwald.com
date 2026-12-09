@@ -107,7 +107,18 @@
   }
 
   function inlineSvg(el) {
-    fetch(el.dataset.svg).then(function (r) { return r.text(); }).then(function (t) { el.innerHTML = t; });
+    fetch(el.dataset.svg).then(function (r) { return r.text(); }).then(function (t) {
+      el.innerHTML = t;
+      if (el.hasAttribute("data-draw")) {
+        // Let the engraving "draw itself" in: normalise every line so a dash animation can reveal it.
+        Array.prototype.forEach.call(el.querySelectorAll(".e-shore,.e-wl,.e-river,.e-road,.e-grat,.e-eq,.e-neat,.e-neat2"), function (p) { p.setAttribute("pathLength", "1"); });
+        if (el.getAttribute("data-draw") === "view" && "IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add("drawn"); io.disconnect(); } }, { threshold: 0.25 });
+          io.observe(el);
+        } else requestAnimationFrame(function () { el.classList.add("drawn"); });
+      }
+      el.dispatchEvent(new CustomEvent("svgready", { bubbles: true }));
+    });
   }
 
   function init() {

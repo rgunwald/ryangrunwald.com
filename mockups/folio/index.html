@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Mockup I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
+  <script src="/mockups/motion.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
+  <link rel="stylesheet" href="/mockups/motion.css" />
+  <style>
+    :root { --parch: #f6f1e6; --card: #fbf8f1; --ink: #2a2219; --muted: #6e6455; --rule: #d8cfbd; --navy: #1f3a5f; --red: #8e2a1f; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--parch); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .35; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .35  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .display { font-family: "Cormorant Garamond", serif; font-weight: 600; }
+
+    /* ---------- Hero: the map draws itself, name sits in a cartouche ---------- */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--ink); }
+    .hero .bgmap { --map-ink: #2a2219; --map-accent: #8e2a1f; --map-font: "Cormorant Garamond", serif; opacity: .55; }
+    .hero .inner { position: relative; z-index: 1; width: min(1180px, 92vw); margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .cartouche { position: relative; background: rgba(251,248,241,.92); border: 2px solid var(--ink); padding: 34px 40px 30px; max-width: 560px; box-shadow: 0 30px 60px -40px rgba(42,34,25,.6); }
+    .cartouche::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--ink); pointer-events: none; }
+    .cartouche::after { content: ""; position: absolute; inset: 11px; border: 1px dashed var(--rule); pointer-events: none; }
+    .cartouche .corner { position: absolute; width: 18px; height: 18px; border: 2px solid var(--ink); background: var(--parch); transform: rotate(45deg); }
+    .cartouche .c1 { top: -10px; left: -10px; } .cartouche .c2 { top: -10px; right: -10px; } .cartouche .c3 { bottom: -10px; left: -10px; } .cartouche .c4 { bottom: -10px; right: -10px; }
+    .cartouche .over { text-align: center; }
+    .cartouche h1 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(46px, 6.5vw, 78px); line-height: 1; text-align: center; margin-top: 10px; letter-spacing: .01em; }
+    .cartouche .orn { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--red); }
+    .cartouche .orn::before, .cartouche .orn::after { content: ""; flex: 1; height: 1px; background: var(--ink); }
+    .cartouche p { text-align: center; font-style: italic; font-size: 19px; line-height: 1.45; }
+    .cartouche .meta { display: flex; justify-content: space-between; margin-top: 18px; }
+    .portrait { width: 230px; aspect-ratio: 4/5; object-fit: cover; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; filter: sepia(.25) saturate(.85); transition: filter .6s; justify-self: end; }
+    .portrait:hover { filter: none; }
+    .readout { position: absolute; z-index: 2; right: 24px; bottom: 22px; background: rgba(251,248,241,.9); border: 1px solid var(--ink); padding: 8px 12px; min-width: 210px; }
+    .readout b { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 14px; color: var(--ink); letter-spacing: .02em; margin-top: 2px; }
+    .scroll { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); text-align: center; }
+    .scroll i { display: block; width: 1px; height: 34px; margin: 6px auto 0; background: var(--ink); transform-origin: top; animation: drop 2.2s ease-in-out infinite; }
+    @keyframes drop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    .wrap { width: min(1180px, 92vw); margin: 0 auto; padding-bottom: 120px; }
+    .plate-head { display: flex; align-items: baseline; gap: 18px; margin: 84px 0 26px; }
+    .plate-head .no { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 22px; color: var(--red); white-space: nowrap; }
+    .plate-head h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 40px; line-height: 1; white-space: nowrap; }
+    .plate-head .line { flex: 1; height: 1px; background: var(--ink); align-self: center; }
+
+    /* ---------- Index of plates: tiles that tilt toward the cursor ---------- */
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; perspective: 1200px; }
+    .tile { position: relative; display: flex; flex-direction: column; min-height: 220px; padding: 24px; background: var(--card); border: 1px solid var(--ink);
+            transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .3s ease; will-change: transform; }
+    .tile::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--rule); pointer-events: none; }
+    .tile:hover { box-shadow: 0 22px 40px -26px rgba(42,34,25,.7); }
+    .tile .pl { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--red); font-size: 18px; }
+    .tile h3 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 28px; line-height: 1.1; margin-top: 6px; }
+    .tile p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+    .tile .go { margin-top: auto; padding-top: 14px; }
+    .tile .go span { color: var(--red); }
+    .tile.wide { grid-column: span 2; }
+    .tile.big { grid-column: span 2; grid-row: span 2; }
+    .tile .num { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 64px; line-height: 1; color: var(--navy); margin-top: 6px; }
+    .about-text p { color: var(--ink); font-size: 17px; }
+    .about-text p + p { margin-top: 12px; }
+    .about-text p:first-child::first-letter { float: left; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 72px; line-height: .8; padding: 6px 8px 0 0; color: var(--red); }
+
+    .legend { list-style: none; margin-top: 10px; }
+    .legend li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 11px 0; border-top: 1px dashed var(--rule); }
+    .legend li:first-child { border-top: 1px solid var(--ink); }
+    .legend b { font-weight: 600; }
+    .legend .org { color: var(--muted); }
+
+    /* ---------- World plate with pins ---------- */
+    .worldplate { position: relative; border: 2px solid var(--ink); background: var(--card); padding: 12px; }
+    .worldplate .mapbox { position: relative; aspect-ratio: 1600 / 956; }
+    .worldplate .bgmap { --map-ink: #2a2219; --map-accent: #8e2a1f; --map-font: "Cormorant Garamond", serif; }
+    .pin { position: absolute; z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--red); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--red); cursor: pointer; }
+    .pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid var(--red); opacity: 0; animation: ping 2.4s ease-out infinite; }
+    @keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+    .pin .tip { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(4px); white-space: nowrap; background: var(--ink); color: var(--card); padding: 6px 10px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .04em; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .pin:hover .tip, .pin:focus .tip { opacity: 1; transform: translateX(-50%); }
+    .worldplate figcaption { display: flex; justify-content: space-between; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--ink); }
+
+    .contact { text-align: center; padding: 70px 20px; border: 2px solid var(--ink); position: relative; background: var(--card); margin-top: 84px; }
+    .contact::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--ink); pointer-events: none; }
+    .contact h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
+    .contact h2 em { color: var(--red); }
+    .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .contact .links a { padding: 10px 18px; border: 1px solid var(--ink); transition: background .2s, color .2s; }
+    .contact .links a:hover { background: var(--ink); color: var(--card); }
+
+    footer { margin-top: 36px; display: flex; justify-content: space-between; gap: 20px; }
+
+    @media (max-width: 920px) {
+      .hero .inner { grid-template-columns: 1fr; padding: 80px 0 120px; }
+      .portrait { justify-self: start; width: 180px; }
+      .readout { display: none; }
+      .tiles { grid-template-columns: repeat(2, 1fr); }
+      .tile.big, .tile.wide { grid-column: span 2; grid-row: auto; }
+      .plate-head h2 { font-size: 30px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="bgmap" id="heromap" data-svg="/mockups/maps/oshkosh-engraved.svg" data-draw></div>
+    <div class="inner">
+      <div class="cartouche" data-reveal data-delay="900">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <div class="over mono">A personal atlas of</div>
+        <h1>Ryan Grunwald</h1>
+        <div class="orn">&#10022;</div>
+        <p>Air Force officer and policy strategist, working where economics, technology, and national security meet.</p>
+        <div class="meta mono"><span>Plate I</span><span>Oshkosh, Wisconsin</span><span>Est. 2026</span></div>
+      </div>
+      <img class="portrait" src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" data-reveal data-delay="1300" />
+    </div>
+    <div class="readout mono" aria-hidden="true">Cursor position<b id="coord">44.0247&deg; N &nbsp;88.5426&deg; W</b></div>
+    <a class="scroll mono" href="#index">Open the atlas<i></i></a>
+  </header>
+
+  <main class="wrap">
+    <div class="plate-head" id="index" data-reveal><span class="no">Plates II&ndash;VII</span><h2>Index of plates</h2><div class="line"></div></div>
+    <div class="tiles">
+      <div class="tile big tilt" id="about" data-reveal>
+        <span class="pl">Plate II</span><h3>The traveler</h3>
+        <div class="about-text" style="margin-top:12px">
+          <p>I spent six years as an electronic warfare officer and mission crew commander on the EC-130H Compass Call, flying combat missions over Afghanistan, Syria, and Africa, and later training the crews who came after me.</p>
+          <p>The Air Force then sent me to the Harvard Kennedy School as a Strategic Economics Scholar, where I studied how industrial policy, trade, and talent shape geopolitical competition. I've also worked on defense budgets and the industrial base at the American Enterprise Institute.</p>
+          <p>On the side, I build small software tools.</p>
+        </div>
+      </div>
+      <div class="tile tilt" data-reveal data-delay="120"><span class="pl">Plate III</span><h3>Sorties</h3><div class="num">119</div><p>Combat missions over three continents</p></div>
+      <div class="tile tilt" data-reveal data-delay="240"><span class="pl">Plate IV</span><h3>Schooling</h3><div class="num">MPP</div><p>Harvard Kennedy School, 2024</p></div>
+      <a class="tile wide tilt" href="#writing" data-reveal data-delay="120"><span class="pl">Plate V</span><h3><span class="sweep">Selected writing</span></h3><p>The AEI China report, an AUKUS thesis, and an op-ed on Wisconsin's maps.</p><div class="go mono"><span>Turn to plate <span class="nudge">&rarr;</span></span></div></a>
+      <a class="tile tilt" href="/points" data-reveal data-delay="120"><span class="pl">Plate VI</span><h3><span class="sweep">GW</span></h3><p>A tracker for credit card points, airline miles, and hotel rewards.</p><div class="go mono"><span>Open <span class="nudge">&rarr;</span></span></div></a>
+      <a class="tile tilt" href="#contact" data-reveal data-delay="240"><span class="pl">Plate VII</span><h3><span class="sweep">Correspondence</span></h3><p>Email, LinkedIn and GitHub.</p><div class="go mono"><span>Write <span class="nudge">&rarr;</span></span></div></a>
+    </div>
+
+    <div class="plate-head" id="routes" data-reveal><span class="no">Plate VIII</span><h2>Routes &amp; service</h2><div class="line"></div></div>
+    <figure class="worldplate" data-reveal>
+      <div class="mapbox" id="worldbox">
+        <div class="bgmap" data-svg="/mockups/maps/world-engraved.svg" data-draw="view"></div>
+      </div>
+      <figcaption class="mono"><span>Mercator projection &middot; hover the pins</span><span>Natural Earth</span></figcaption>
+    </figure>
+
+    <div class="tiles" style="margin-top:20px">
+      <div class="tile wide tilt" id="experience" data-reveal>
+        <span class="pl">Legend</span><h3>Service &amp; work</h3>
+        <ul class="legend">
+          <li><span class="mono">[Now]</span><span><b>[Current role]</b> <span class="org">&middot; U.S. Air Force</span></span></li>
+          <li><span class="mono">2022&ndash;24</span><span><b>Strategic Economics Scholar</b> <span class="org">&middot; AFIT &amp; Harvard</span></span></li>
+          <li><span class="mono">2023</span><span><b>Research Aide</b> <span class="org">&middot; American Enterprise Institute</span></span></li>
+          <li><span class="mono">2016&ndash;22</span><span><b>Instructor EWO &amp; Mission Crew Commander</b> <span class="org">&middot; 55th ECG</span></span></li>
+        </ul>
+      </div>
+      <div class="tile wide tilt" id="writing" data-reveal data-delay="150">
+        <span class="pl">Plate V</span><h3>Selected writing</h3>
+        <ul class="legend">
+          <li><span class="mono">AEI</span><a href="#"><b class="sweep">10 Ways the US Is Falling Behind China in National Security</b></a></li>
+          <li><span class="mono">Thesis</span><a href="#"><b class="sweep">[AUKUS export controls and allied tech cooperation]</b></a></li>
+          <li><span class="mono">Op-ed</span><a href="#"><b class="sweep">Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</b></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="contact" id="contact" data-reveal>
+      <div class="mono">Plate VII &middot; Correspondence</div>
+      <h2 style="margin-top:12px">Send word by <em>post</em>, or something faster.</h2>
+      <div class="links mono">
+        <a href="mailto:hello@ryangrunwald.com">hello@ryangrunwald.com</a>
+        <a href="https://www.linkedin.com/in/ryan-grunwald/">LinkedIn</a>
+        <a href="https://github.com/rgunwald">GitHub</a>
+      </div>
+    </section>
+
+    <footer class="mono"><span>&copy; 2026 Ryan Grunwald</span><span>Views are my own and do not represent the U.S. Air Force or DoD.</span></footer>
+  </main>
+
+  <script>
+    // Live latitude/longitude under the cursor on the hero map (same projection the map was drawn with).
+    (function () {
+      var W = 1400, lon0 = -89.30, lon1 = -87.45, lat1 = 44.70, kx = Math.cos(44.1 * Math.PI / 180), k = W / ((lon1 - lon0) * kx);
+      var hero = document.getElementById("top"), out = document.getElementById("coord");
+      hero.addEventListener("mousemove", function (e) {
+        var svg = document.querySelector("#heromap svg"); if (!svg || !svg.getScreenCTM) return;
+        var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+        var lon = p.x / (kx * k) + lon0, lat = lat1 - p.y / k;
+        out.innerHTML = lat.toFixed(4) + "&deg; N &nbsp;" + Math.abs(lon).toFixed(4) + "&deg; W";
+      });
+    })();
+    // Tiles tilt gently toward the cursor.
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.querySelectorAll(".tilt").forEach(function (t) {
+        t.addEventListener("mousemove", function (e) {
+          var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          t.style.transform = "rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateZ(4px)";
+        });
+        t.addEventListener("mouseleave", function () { t.style.transform = ""; });
+      });
+    })();
+    // Pins on the Mercator plate.
+    (function () {
+      var LATN = 80, LATS = -60;
+      function merc(l) { return Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360)); }
+      var places = [
+        ["Oshkosh, WI", "Home", 44.02, -88.54], ["Tucson, AZ", "55th Electronic Combat Group", 32.22, -110.97],
+        ["Cambridge, MA", "Harvard Kennedy School", 42.37, -71.12], ["Washington, DC", "American Enterprise Institute", 38.90, -77.04],
+        ["Bogotá", "Advising the Colombian Air Force", 4.71, -74.07], ["Syria", "Combat missions", 35.0, 38.3], ["Afghanistan", "Combat missions", 34.5, 67.7]
+      ];
+      var box = document.getElementById("worldbox");
+      places.forEach(function (p) {
+        var x = (p[3] + 180) / 360 * 100, y = (merc(LATN) - merc(p[2])) / (merc(LATN) - merc(LATS)) * 100;
+        var a = document.createElement("span"); a.className = "pin"; a.tabIndex = 0;
+        a.style.left = x + "%"; a.style.top = y + "%";
+        a.innerHTML = '<span class="tip">' + p[0] + " &middot; " + p[1] + "</span>";
+        box.appendChild(a);
+      });
+    })();
+  </script>
+</body>
+</html>

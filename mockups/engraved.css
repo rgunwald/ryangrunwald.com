@@ -23,3 +23,17 @@
 .engraved .e-home circle { fill: var(--map-accent, var(--map-ink)); } .engraved .e-home .e-o { fill: none; stroke: var(--map-accent, var(--map-ink)); }
 .engraved .e-neat { fill: none; stroke: var(--map-ink); stroke-width: 2; } .engraved .e-neat2 { fill: none; stroke: var(--map-ink); stroke-width: .7; }
 .engraved .e-lat { font-size: 9px; font-style: normal; letter-spacing: .06em; opacity: .8; }
+
+/* Draw-in animation for [data-draw] maps */
+[data-draw] .e-shore, [data-draw] .e-wl, [data-draw] .e-river, [data-draw] .e-road, [data-draw] .e-grat, [data-draw] .e-eq, [data-draw] .e-neat, [data-draw] .e-neat2 { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-draw] text, [data-draw] .e-rose, [data-draw] .e-home, [data-draw] .e-town-dot, [data-draw] .e-land { opacity: 0; }
+[data-draw].drawn .e-grat, [data-draw].drawn .e-neat, [data-draw].drawn .e-neat2 { animation: e-draw 2.2s ease-out forwards; }
+[data-draw].drawn .e-shore { animation: e-draw 3.2s .3s ease-in-out forwards; }
+[data-draw].drawn .e-wl { animation: e-draw 3.6s .8s ease-in-out forwards; }
+[data-draw].drawn .e-river, [data-draw].drawn .e-road { animation: e-draw 2.6s 1.4s ease-out forwards; }
+[data-draw].drawn text, [data-draw].drawn .e-rose, [data-draw].drawn .e-home, [data-draw].drawn .e-town-dot, [data-draw].drawn .e-land { animation: e-fade 1.4s 2.6s ease forwards; }
+@keyframes e-draw { to { stroke-dashoffset: 0; } }
+@keyframes e-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-draw] * { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}

@@ -2,7 +2,8 @@
 (function () {
   var looks = [
     ["dark", "A"], ["light", "B"], ["bold", "C"],
-    ["journal", "D · Journal"], ["swiss", "E · Swiss grid"], ["atlas", "F · Atlas"]
+    ["journal", "D · Journal"], ["swiss", "E · Swiss grid"], ["atlas", "F · Atlas"],
+    ["journal-tiles", "G · Tiles"], ["broadsheet", "H · Broadsheet"], ["folio", "I · Folio"]
   ];
   var here = location.pathname.split("/").filter(Boolean).pop();
   var bar = document.createElement("nav");

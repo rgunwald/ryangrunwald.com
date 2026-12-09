@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Mockup G</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
+  <script src="/mockups/motion.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
+  <link rel="stylesheet" href="/mockups/motion.css" />
+  <style>
+    :root { --paper: #fdfcf9; --card: #fffefb; --ink: #14181f; --muted: #5d6470; --rule: #d9d6cf; --navy: #1f3a5f; --red: #a3312a; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; background: var(--paper); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .label { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px 120px; }
+
+    .masthead { padding: 26px 0 14px; display: flex; justify-content: space-between; align-items: baseline; position: relative; }
+    .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .masthead .name { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+    .masthead nav { display: flex; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .masthead nav a:hover { color: var(--red); }
+
+    .hero { position: relative; display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; padding: 72px 0 64px; }
+    .hero > :not(.bgmap) { position: relative; z-index: 1; }
+    .hero-map { --map-ink: #1f3a5f; --map-accent: #a3312a; --map-font: "Source Serif 4", serif; left: 50%; right: auto; width: 100vw; transform: translateX(-50%); opacity: .3;
+      -webkit-mask-image: radial-gradient(ellipse 60% 75% at 62% 50%, #000 35%, transparent 80%); mask-image: radial-gradient(ellipse 60% 75% at 62% 50%, #000 35%, transparent 80%); }
+    .kicker { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+    .hero h1 { font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; margin-top: 16px; }
+    .hero h1 em { color: var(--navy); }
+    .hero .dek { margin-top: 22px; font-size: 20px; color: var(--muted); max-width: 30em; }
+    .hero aside { align-self: end; }
+    .frame { position: relative; padding: 10px; background: var(--card); border: 1px solid var(--ink); }
+    .frame::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--rule); pointer-events: none; }
+    .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: saturate(.85) contrast(1.02); transition: filter .6s ease; }
+    .frame:hover .portrait { filter: none; }
+    .caption { margin-top: 10px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+    /* ---- Tiles ---- */
+    .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .tile { position: relative; background: var(--card); border: 1px solid var(--ink); padding: 26px 26px 24px; display: flex; flex-direction: column;
+            transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+    .tile::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--rule); pointer-events: none; transition: border-color .35s; }
+    .tile > * { position: relative; }
+    a.tile:hover, .tile.lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(20,24,31,.45); }
+    a.tile:hover::before { border-color: var(--red); }
+    .tile h3 { font-size: 22px; font-weight: 600; line-height: 1.25; margin-top: 10px; }
+    .tile p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+    .tile .go { margin-top: auto; padding-top: 18px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 500; color: var(--red); }
+    .tile .no { position: absolute; top: 18px; right: 22px; font-size: 13px; color: var(--rule); font-family: "IBM Plex Sans", sans-serif; font-weight: 600; letter-spacing: .1em; }
+
+    .about { grid-column: span 4; grid-row: span 2; }
+    .about .body { margin-top: 14px; }
+    .about .body p { color: var(--ink); font-size: 17px; }
+    .about .body p + p { margin-top: 14px; }
+    .about .body p:first-child::first-letter { float: left; font-size: 66px; line-height: .85; font-weight: 700; padding: 6px 10px 0 0; color: var(--navy); }
+    .stat { grid-column: span 2; justify-content: space-between; min-height: 170px; }
+    .stat .big { font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--navy); margin-top: 16px; font-variant-numeric: oldstyle-nums; }
+    .stat .big small { font-size: 22px; color: var(--red); }
+    .focus { grid-column: span 6; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 26px; }
+    .focus .label { margin-right: 10px; }
+    .focus span.c { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; padding: 4px 12px; border: 1px solid var(--rule); color: var(--navy); transition: background .2s, color .2s, border-color .2s; }
+    .focus span.c:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .piece { grid-column: span 2; min-height: 230px; }
+    .piece .type { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+
+    .exp { grid-column: span 4; }
+    .cv { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    .cv td { padding: 13px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+    .cv tr:first-child td { border-top: 1px solid var(--ink); }
+    .cv .yr { width: 130px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); padding-top: 16px; }
+    .cv b { font-weight: 600; }
+    .cv .org { color: var(--muted); }
+    .cv tr { transition: background .2s; }
+    .cv tr:hover { background: #f6f3ec; }
+
+    .gw { grid-column: span 2; }
+    .gw .mini { margin-top: 18px; display: grid; gap: 8px; }
+    .gw .mini div { display: flex; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--rule); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; }
+    .gw .mini b { color: var(--navy); font-variant-numeric: tabular-nums; }
+
+    .contact { grid-column: span 6; min-height: 320px; overflow: hidden; background: var(--navy); border-color: var(--navy); color: #fff; justify-content: center; }
+    .contact::before { border-color: rgba(255,255,255,.25); }
+    .contact .bgmap { --map-ink: #c9d8ec; --map-accent: #ffffff; opacity: .35; }
+    .contact .label { color: rgba(255,255,255,.7); }
+    .contact h2 { font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin-top: 10px; max-width: 18em; }
+    .contact h2 em { color: #f1c9a5; }
+    .contact .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .contact .links a { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; padding: 10px 18px; border: 1px solid rgba(255,255,255,.45); transition: background .2s, color .2s; }
+    .contact .links a:hover { background: #fff; color: var(--navy); }
+
+    section.block { padding: 40px 0 0; }
+    .block-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--ink); }
+
+    footer { margin-top: 48px; padding-top: 20px; border-top: 3px double var(--ink); display: flex; justify-content: space-between; gap: 24px; font-size: 12px; color: var(--muted); font-family: "IBM Plex Sans", sans-serif; }
+
+    @media (max-width: 900px) {
+      .masthead nav { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      .hero aside { max-width: 300px; }
+      .tiles { grid-template-columns: repeat(2, 1fr); }
+      .about, .exp, .focus, .contact { grid-column: span 2; }
+      .about { grid-row: auto; }
+      .stat, .piece, .gw { grid-column: span 2; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <a class="name" href="#">Ryan Grunwald</a>
+      <nav class="sans"><a href="#about">About</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <div class="hero">
+      <div class="bgmap hero-map" data-svg="/mockups/maps/oshkosh-engraved.svg" data-draw></div>
+      <div>
+        <div class="kicker" data-reveal data-delay="100">Strategy &middot; Economics &middot; National Security</div>
+        <h1 data-reveal data-delay="250">Air Force officer and policy strategist, working where <em>economics, technology, and national security</em> meet.</h1>
+        <p class="dek" data-reveal data-delay="450">Harvard Kennedy School graduate focused on strategic economics, the defense industrial base, and the technologies that will decide long-term competition.</p>
+      </div>
+      <aside data-reveal data-delay="600">
+        <div class="frame"><img class="portrait" src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" /></div>
+        <div class="caption">Washington, DC</div>
+      </aside>
+    </div>
+
+    <section class="block" id="about">
+      <div class="block-head"><span class="label">I. Profile</span><span class="label">Draft text from your résumé</span></div>
+      <div class="tiles">
+        <div class="tile about" data-reveal>
+          <span class="label">About</span>
+          <div class="body">
+            <p>I spent six years as an electronic warfare officer and mission crew commander on the EC-130H Compass Call, flying combat missions over Afghanistan, Syria, and Africa, and later training the crews who came after me.</p>
+            <p>The Air Force then sent me to the Harvard Kennedy School as a Strategic Economics Scholar, where I studied how industrial policy, trade, and talent shape geopolitical competition. I've also worked on defense budgets and the industrial base at the American Enterprise Institute.</p>
+            <p>I care about turning strategy into things that actually work, and in my spare time I build small software tools.</p>
+          </div>
+        </div>
+        <div class="tile stat lift" data-reveal data-delay="120"><span class="label">Combat missions</span><div class="big">119</div><p>Afghanistan, Syria &amp; Africa</p></div>
+        <div class="tile stat lift" data-reveal data-delay="240"><span class="label">Master in Public Policy</span><div class="big">HKS <small>&rsquo;24</small></div><p>Harvard Kennedy School</p></div>
+        <div class="tile focus" data-reveal><span class="label">Focus</span><span class="c">Strategic economics</span><span class="c">Defense industrial base</span><span class="c">U.S.&ndash;China competition</span><span class="c">Space &amp; spectrum</span><span class="c">Industrial policy</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="writing">
+      <div class="block-head"><span class="label">II. Selected writing</span><span class="label">Reports, memos &amp; op-eds</span></div>
+      <div class="tiles">
+        <a class="tile piece" href="#" data-reveal><span class="no">01</span><div class="type">Report &middot; AEI</div><h3><span class="sweep">10 Ways the US Is Falling Behind China in National Security</span></h3><p>Co-author. Cited in Congress.</p><div class="go">Read <span class="nudge">&rarr;</span></div></a>
+        <a class="tile piece" href="#" data-reveal data-delay="120"><span class="no">02</span><div class="type">Thesis &middot; HKS</div><h3><span class="sweep">[AUKUS export controls and allied tech cooperation]</span></h3><p>[One-line summary]</p><div class="go">Read <span class="nudge">&rarr;</span></div></a>
+        <a class="tile piece" href="#" data-reveal data-delay="240"><span class="no">03</span><div class="type">Op-ed</div><h3><span class="sweep">Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</span></h3><p>[Publication, year]</p><div class="go">Read <span class="nudge">&rarr;</span></div></a>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <div class="block-head"><span class="label">III. Service &amp; work</span><a class="label" href="#" style="color:var(--red)">Full résumé (PDF) <span class="nudge">&rarr;</span></a></div>
+      <div class="tiles">
+        <div class="tile exp" data-reveal>
+          <span class="label">Experience</span>
+          <table class="cv">
+            <tr><td class="yr">[Now]</td><td><b>[Current role]</b> <span class="org">&middot; U.S. Air Force</span></td></tr>
+            <tr><td class="yr">2022 &ndash; 24</td><td><b>Strategic Economics Scholar</b> <span class="org">&middot; AFIT &amp; Harvard Kennedy School</span></td></tr>
+            <tr><td class="yr">2023</td><td><b>Research Aide, Foreign &amp; Defense Policy</b> <span class="org">&middot; AEI</span></td></tr>
+            <tr><td class="yr">2016 &ndash; 22</td><td><b>Instructor EWO &amp; Mission Crew Commander</b> <span class="org">&middot; 55th Electronic Combat Group</span></td></tr>
+            <tr><td class="yr">Education</td><td><b>MPP, Harvard</b> <span class="org">&middot; BA Econ &amp; Poli Sci, UW&ndash;Madison</span></td></tr>
+          </table>
+        </div>
+        <a class="tile gw" href="/points" data-reveal data-delay="150">
+          <span class="label">Project</span><span class="no">GW</span>
+          <h3><span class="sweep">GW</span></h3>
+          <p>A personal tracker for credit card points, airline miles, and hotel rewards.</p>
+          <div class="mini" aria-hidden="true"><div>Card points <b>184,250</b></div><div>Airline miles <b>96,400</b></div></div>
+          <div class="go">Open GW <span class="nudge">&rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="tiles">
+        <div class="tile contact" data-reveal>
+          <div class="bgmap" data-svg="/mockups/maps/world-engraved.svg" data-draw="view"></div>
+          <span class="label">Correspondence</span>
+          <h2>Always glad to talk strategy, policy, or <em>side projects</em>.</h2>
+          <div class="links">
+            <a href="mailto:hello@ryangrunwald.com">hello@ryangrunwald.com</a>
+            <a href="https://www.linkedin.com/in/ryan-grunwald/">LinkedIn</a>
+            <a href="https://github.com/rgunwald">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>&copy; 2026 Ryan Grunwald</span><span>Views are my own and do not represent the U.S. Air Force or Department of Defense.</span></footer>
+  </div>
+</body>
+</html>
