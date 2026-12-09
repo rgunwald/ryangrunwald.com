@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
   <script src="/mockups/motion.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
   <link rel="stylesheet" href="/mockups/motion.css" />
   <style>
     :root { --paper: #ffffff; --tint: #f4f5f7; --ink: #111827; --muted: #5b6472; --rule: #dde1e7; --navy: #14284b; --red: #b4332b;
@@ -193,6 +195,54 @@
     .flag:hover .tl-tip, .flag:focus-visible .tl-tip { opacity: 1; transform: none; }
     .ol-axis { position: relative; height: 34px; margin-top: 14px; border-top: 1px solid var(--rule); }
     .ol-axis span { position: absolute; top: 6px; transform: translateX(-50%); font-family: "IBM Plex Sans", sans-serif; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    /* New idea A: experience map */
+    .xmap { position: relative; overflow: hidden; border: 1px solid var(--ink); background: #fbfbfa; --map-ink: #2b4f8e; --map-accent: #b4332b; --map-font: "Source Serif 4", serif; }
+    .xmap-bg { position: absolute; opacity: .55; pointer-events: none; }
+    .xmap-bg svg { width: 100%; height: 100%; display: block; }
+    .routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .routes path { fill: none; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .routes .r-main { stroke: var(--ink); stroke-width: 2; }
+    .routes .r-op { stroke: var(--red); stroke-width: 1.3; opacity: .8; }
+    .xmap.in .routes path { animation: draw 1.8s cubic-bezier(.3,.6,.3,1) .3s forwards; }
+    .xmap.in .routes .r-op { animation-delay: 1.4s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .pin { position: absolute; width: 0; height: 0; border: 0; padding: 0; background: none; font: inherit; cursor: default; z-index: 2; }
+    .pin .dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--svc); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--svc); transform: scale(0); }
+    .pin.home .dot { background: var(--red); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--red); }
+    .pin.op .dot { width: 10px; height: 10px; left: -5px; top: -5px; background: #fff; box-shadow: 0 0 0 2px var(--red); border-radius: 0; transform: rotate(45deg) scale(0); }
+    .xmap.in .pin .dot { animation: pin .4s cubic-bezier(.3,1.6,.5,1) var(--d) forwards; }
+    .xmap.in .pin.op .dot { animation-name: pinop; animation-delay: calc(var(--d) + 900ms); }
+    @keyframes pin { to { transform: scale(1); } } @keyframes pinop { to { transform: rotate(45deg) scale(1); } }
+    .pin .pl { position: absolute; left: 12px; top: -9px; white-space: nowrap; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; font-weight: 600; color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+    .pin.left .pl { left: auto; right: 12px; }
+    .pin .card { position: absolute; left: 14px; top: 14px; width: 260px; padding: 12px 14px; background: var(--ink); color: #fff; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; text-align: left; }
+    .pin.left .card { left: auto; right: 14px; }
+    .pin:hover, .pin:focus-visible { z-index: 5; outline: none; }
+    .pin:hover .card, .pin:focus-visible .card { opacity: 1; transform: none; }
+    .pin .ct { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+    .pin ul { list-style: none; }
+    .pin li + li { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15); }
+    .pin li i { font-style: normal; opacity: .65; display: block; font-size: 11px; }
+    .pin li b { display: block; font-size: 13px; font-weight: 600; }
+    .pin li span { opacity: .8; }
+    .sh.op { width: 10px; height: 10px; border: 2px solid var(--red); transform: rotate(45deg); }
+    /* New idea B: threads matrix */
+    .mx { --th: 190px; overflow-x: auto; }
+    .mx-row { display: grid; grid-template-columns: var(--th) repeat(8, minmax(74px, 1fr)); align-items: center; border-bottom: 1px solid var(--rule); }
+    .mx-head { align-items: end; border-bottom: 1px solid var(--ink); }
+    .mx-col { padding: 0 4px 10px; text-align: center; font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+    .mx-col .yr { display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+    .mx-col b { display: block; font-family: "Source Serif 4", serif; font-size: 15px; color: var(--ink); font-weight: 600; }
+    .mx-th { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 500; padding: 12px 0; }
+    .mx-c { display: flex; justify-content: center; padding: 12px 0; transition: background .2s; }
+    .mx-row:not(.mx-head):hover { background: var(--tint); }
+    .mx-d { display: inline-block; border-radius: 50%; transform: scale(0); }
+    .mx.in .mx-d { animation: pin .35s cubic-bezier(.3,1.6,.5,1) var(--d) forwards; }
+    .mx-d.v2 { width: 14px; height: 14px; background: var(--svc); }
+    .mx-d.v1 { width: 12px; height: 12px; border: 2px solid var(--svc); }
+    .mx-d.v0 { width: 4px; height: 4px; background: var(--rule); }
+    .mx-d.static { transform: none; }
+    @media (prefers-reduced-motion: reduce) { .routes path { stroke-dashoffset: 0; } .pin .dot, .mx-d { transform: none; } .pin.op .dot { transform: rotate(45deg); } }
   </style>
 </head>
 <body>
@@ -200,8 +250,23 @@
     <header>
       <span class="label">Experience section</span>
       <h1>Ways to show the timeline</h1>
-      <p>Newest first: compact, to-scale bars with no visible breaks (7&ndash;8). Earlier ideas (1&ndash;6) are further down. The current version, with bars to scale, is on <a href="/mockups/institute/#experience" style="color:var(--red)">Institute</a>. Any of these can drop into Institute, Hybrid or Tiles.</p>
+      <p>Newest first: two new ways to show your experience (A, B), then compact to-scale bars (7&ndash;8). Earlier ideas (1&ndash;6) are further down. The current version, with bars to scale, is on <a href="/mockups/institute/#experience" style="color:var(--red)">Institute</a>. Any of these can drop into Institute, Hybrid or Tiles.</p>
     </header>
+
+    <section class="opt" id="new-ideas">
+      <div class="opt-head"><div><span class="label">New idea A</span><h2>Experience map</h2></div><p>Where the work happened. A route links home, Tucson, Cambridge and Washington, with dashed lines out to where you flew and advised. Hover a place for the roles there.</p></div>
+      <div class="xmap" data-reveal style="aspect-ratio:916/354">
+        <div class="xmap-bg" style="left:-25.24%;top:-85.45%;width:174.76%;height:270.23%" data-svg="/mockups/maps/world-engraved.svg"></div>
+        <svg class="routes" viewBox="0 0 100 38.64" preserveAspectRatio="none"><path class="r-main" pathLength="1" d="M18.74 11.53 Q10.39 15.60 8.27 18.21"/><path class="r-main" pathLength="1" d="M8.27 18.21 Q20.84 13.76 27.62 12.00"/><path class="r-main" pathLength="1" d="M27.62 12.00 Q25.14 13.31 24.74 14.22"/><path class="r-op" pathLength="1" d="M8.27 18.21 Q12.80 24.50 26.18 32.45"/><path class="r-op" pathLength="1" d="M8.27 18.21 Q44.93 14.04 80.58 16.59"/><path class="r-op" pathLength="1" d="M8.27 18.21 Q51.94 13.70 95.00 17.23"/></svg>
+        <button class="pin home" style="left:18.74%;top:29.85%;--d:600ms" aria-label="Wisconsin"><span class="dot"></span><span class="pl">Wisconsin</span><span class="card"><b class="ct">Wisconsin</b><ul><li><i>2011&ndash;15</i><b>BA, Economics &amp; Political Science</b><span>UW&ndash;Madison</span></li><li><i>2014</i><b>Congressional Intern</b><span>Office of Rep. Paul Ryan</span></li><li><i>Jan 2023</i><b>Legislative Fellow</b><span>Wisconsin State Legislature</span></li></ul></span></button><button class="pin base" style="left:8.27%;top:47.12%;--d:740ms" aria-label="Tucson"><span class="dot"></span><span class="pl">Tucson</span><span class="card"><b class="ct">Tucson</b><ul><li><i>2016&ndash;22</i><b>Mission Crew Commander &amp; Instructor EWO</b><span>55th Electronic Combat Group</span></li></ul></span></button><button class="pin base" style="left:27.62%;top:31.04%;--d:880ms" aria-label="Cambridge"><span class="dot"></span><span class="pl">Cambridge</span><span class="card"><b class="ct">Cambridge</b><ul><li><i>2022&ndash;24</i><b>MPP &middot; Strategic Economics Scholar</b><span>Harvard Kennedy School &amp; AFIT</span></li></ul></span></button><button class="pin base" style="left:24.74%;top:36.79%;--d:1020ms" aria-label="Washington"><span class="dot"></span><span class="pl">Washington</span><span class="card"><b class="ct">Washington</b><ul><li><i>Summer 2023</i><b>Research Aide, Foreign &amp; Defense Policy</b><span>American Enterprise Institute</span></li></ul></span></button><button class="pin op" style="left:26.18%;top:83.99%;--d:1160ms" aria-label="Bogot&aacute;"><span class="dot"></span><span class="pl">Bogot&aacute;</span><span class="card"><b class="ct">Bogot&aacute;</b><ul><li><i>2020&ndash;22</i><b>Advisory team lead</b><span>Colombian Air Force Weapons School</span></li></ul></span></button><button class="pin op left" style="left:80.58%;top:42.92%;--d:1300ms" aria-label="Syria"><span class="dot"></span><span class="pl">Syria</span><span class="card"><b class="ct">Syria</b><ul><li><i>2016&ndash;22</i><b>Combat missions</b><span>EC-130H Compass Call</span></li></ul></span></button><button class="pin op left" style="left:95.00%;top:44.60%;--d:1440ms" aria-label="Afghanistan"><span class="dot"></span><span class="pl">Afghanistan</span><span class="card"><b class="ct">Afghanistan</b><ul><li><i>2016&ndash;22</i><b>Combat missions</b><span>EC-130H Compass Call</span></li></ul></span></button>
+      </div>
+      <div class="key" style="margin-top:14px"><span><i class="sh svc"></i>Home &amp; postings</span><span><i class="sh op"></i>Operations &amp; advising</span></div>
+    </section>
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">New idea B</span><h2>Threads</h2></div><p>Instead of dates, it shows the themes that run through every role. Each role is a column and each theme a row, so the short stints show what they added. The weightings are my rough guesses for you to adjust.</p></div>
+      <div class="mx" data-reveal><div class="mx-row mx-head"><div class="mx-th"></div><div class="mx-col"><span class="yr">2011&ndash;15</span><b>BA</b><span>UW&ndash;Madison</span></div><div class="mx-col"><span class="yr">2014</span><b>Intern</b><span>Rep. Paul Ryan</span></div><div class="mx-col"><span class="yr">2016&ndash;22</span><b>Crew Cmdr</b><span>EC-130H</span></div><div class="mx-col"><span class="yr">2020&ndash;22</span><b>Instructor</b><span>55th ECG</span></div><div class="mx-col"><span class="yr">2022&ndash;24</span><b>MPP</b><span>Harvard</span></div><div class="mx-col"><span class="yr">Jan 2023</span><b>Fellow</b><span>WI Legislature</span></div><div class="mx-col"><span class="yr">2023</span><b>Research</b><span>AEI</span></div><div class="mx-col"><span class="yr">2024&ndash;</span><b>[Now]</b><span>USAF</span></div></div><div class="mx-row"><div class="mx-th">Economics</div><div class="mx-c"><span class="mx-d v2" style="--d:0ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:35ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:70ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:105ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:140ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:175ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:210ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:245ms"></span></div></div><div class="mx-row"><div class="mx-th">Defense &amp; security</div><div class="mx-c"><span class="mx-d v0" style="--d:280ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:315ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:350ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:385ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:420ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:455ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:490ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:525ms"></span></div></div><div class="mx-row"><div class="mx-th">Technology &amp; spectrum</div><div class="mx-c"><span class="mx-d v0" style="--d:560ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:595ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:630ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:665ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:700ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:735ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:770ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:805ms"></span></div></div><div class="mx-row"><div class="mx-th">Government &amp; legislation</div><div class="mx-c"><span class="mx-d v1" style="--d:840ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:875ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:910ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:945ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:980ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:1015ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:1050ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:1085ms"></span></div></div><div class="mx-row"><div class="mx-th">Leadership &amp; teaching</div><div class="mx-c"><span class="mx-d v0" style="--d:1120ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:1155ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:1190ms"></span></div><div class="mx-c"><span class="mx-d v2" style="--d:1225ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:1260ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:1295ms"></span></div><div class="mx-c"><span class="mx-d v0" style="--d:1330ms"></span></div><div class="mx-c"><span class="mx-d v1" style="--d:1365ms"></span></div></div></div>
+      <div class="key" style="margin-top:14px"><span><i class="mx-d v2 static"></i>Central</span><span><i class="mx-d v1 static"></i>Part of it</span></div>
+    </section>
 
     <section class="opt" id="compact">
       <div class="opt-head"><div><span class="label">New &middot; compact</span><h2>Stretched, without the breaks</h2></div><p>The 2022&ndash;24 period widens gradually, so there are no breaks or shaded bands. Your six years in one role read as one continuous bar.</p></div>
