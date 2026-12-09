@@ -1,0 +1,41 @@
+# Generates the scrollable timeline HTML fragment (mockups/tlscroll-fragment.html). Edit ROLES, then run.
+PX=230          # pixels per year
+Y0,YEND=2011,2024.5   # "Present" segment starts at YEND
+NOW_W=300       # width of the Present segment
+ROLES=[ # start, end (None = present), lane, label, title, org, years
+ (2011.65,2015.4,'edu','BA &middot; UW&ndash;Madison','BA, Economics &amp; Political Science','University of Wisconsin&ndash;Madison','2011&ndash;2015'),
+ (2014.42,2014.66,'pol','Congressional Intern','Congressional Intern','Office of Rep. Paul Ryan','Summer 2014'),
+ (2016.95,2022.55,'svc','Mission Crew Commander &middot; Instructor EWO','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group &middot; 119 combat missions','2016&ndash;2022'),
+ (2022.55,2024.45,'svc','AFIT Strategic Economics Scholar','Strategic Economics Scholar','Air Force Institute of Technology','2022&ndash;2024'),
+ (2022.65,2024.4,'edu','MPP &middot; Harvard Kennedy School','Master in Public Policy','Harvard Kennedy School','2022&ndash;2024'),
+ (2023.0,2023.09,'pol','WI Legislative Fellow','Legislative Fellow','Wisconsin State Legislature','January 2023','lft'),
+ (2023.37,2023.66,'pol','AEI','Research Aide, Foreign &amp; Defense Policy','American Enterprise Institute','Summer 2023'),
+ (2024.5,None,'svc','[Current role]','[Current role]','U.S. Air Force','2024&ndash;present'),
+]
+W=(YEND-Y0)*PX+NOW_W
+x=lambda y: W if y is None else (y-Y0)*PX
+def frag():
+    rows=[]
+    for lane in ('svc','edu','pol'):
+        bars=''
+        for i,r in enumerate(ROLES):
+            a,z,l,lab,t,o,yrs=r[:7]; extra=r[7] if len(r)>7 else ''
+            if l!=lane: continue
+            L=x(a); Wd=max(x(z)-L,8)
+            if z is None: Wd-=28
+            short=' short' if Wd<len(lab.replace('&middot;','.').replace('&ndash;','-'))*6.6+20 else ''
+            now=' now' if z is None else ''
+            tipt=f'<b>{t}</b>{o}<i>{yrs}</i>'.replace('"','&quot;')
+            bars+=f'<button class="tls-bar {l}{short}{now} {extra}" style="left:{L:.0f}px;width:{Wd:.0f}px;animation-delay:{i*90}ms" data-tip="{tipt}" aria-label="{t}, {o}, {yrs}"><span class="lab">{lab}</span></button>'
+        rows.append(f'<div class="tls-row">{bars}</div>')
+    years=list(range(2012,2025))
+    grid=''.join(f'<i style="left:{x(y):.0f}px"></i>' for y in years)+f'<i style="left:{x(YEND):.0f}px"></i>'
+    axis=''.join(f'<span style="left:{x(y):.0f}px">{y}</span>' for y in years)+f'<span class="now" style="left:{x(YEND)+NOW_W/2:.0f}px">Present</span>'
+    return f'''<div class="tls">
+  <div class="tls-lanes"><div>Service</div><div>Education</div><div>Policy</div><div></div></div>
+  <div class="tls-view" tabindex="0" aria-label="Experience timeline, scroll for earlier years"><div class="tls-in" style="width:{W:.0f}px"><div class="tls-grid">{grid}</div>{"".join(rows)}<div class="tls-axis">{axis}</div></div></div>
+  <div class="tls-fade"></div>
+  <div class="tls-hint"><button class="back" type="button">&larr; Earlier years</button><button class="fwd" type="button">Back to present &rarr;</button></div>
+</div>'''
+open('/home/user/ryangrunwald.com/mockups/tlscroll-fragment.html','w').write(frag())
+print('width',W)

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Mockup M</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
+  <script src="/mockups/motion.js"></script>
+  <script src="/mockups/tlscroll.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
+  <link rel="stylesheet" href="/mockups/motion.css" />
+  <link rel="stylesheet" href="/mockups/tlscroll.css" />
+  <style>
+    :root { --paper: #f7f6f1; --card: #fdfcf8; --ink: #1c2230; --muted: #5e6573; --rule: #d8d5cc; --blue: #2b4f8e; --water: #5f8fb4; --red: #b0362c;
+            --svc: #2b4f8e; --edu: #3f97d0; --pol: #b4332b; --tint: #efede6; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .cap { font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+    /* Top bar like an atlas running head */
+    .run { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: 14px; }
+    .run .name { font-size: 18px; letter-spacing: .24em; }
+    .run nav { display: flex; gap: 26px; font-size: 13px; color: var(--muted); }
+    .run nav a { position: relative; transition: color .2s; }
+    .run nav a span { color: var(--red); margin-right: 6px; }
+    .run nav a:hover { color: var(--ink); }
+
+    /* Plate frame with a graduated border */
+    .plate { position: relative; border: 1px solid var(--ink); padding: 14px; background: var(--card); }
+    .plate::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--ink); pointer-events: none; }
+    .plate-in { position: relative; overflow: hidden; border: 1px solid var(--ink); }
+    .ticks { position: absolute; inset: 7px; pointer-events: none; z-index: 3;
+      background:
+        repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 40px) top / 100% 5px no-repeat,
+        repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 40px) bottom / 100% 5px no-repeat,
+        repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 40px) left / 5px 100% no-repeat,
+        repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 40px) right / 5px 100% no-repeat; opacity: .55; }
+    .coord { position: absolute; z-index: 4; font-family: "Barlow Condensed", sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; color: var(--muted); background: var(--card); padding: 0 4px; }
+
+    /* Hero plate */
+    .hero { height: min(78vh, 720px); min-height: 520px; }
+    .hero .bgmap { --map-ink: #2b4f8e; --map-accent: #b0362c; --map-font: "Source Serif 4", serif; opacity: .75; }
+    .titleblock { position: absolute; left: 28px; bottom: 28px; z-index: 5; width: min(560px, calc(100% - 56px)); background: rgba(253,252,248,.94); border: 1px solid var(--ink); padding: 26px 28px 22px; box-shadow: 0 0 0 4px rgba(253,252,248,.94), 0 0 0 5px var(--ink); }
+    .titleblock .k { font-size: 12px; color: var(--red); }
+    .titleblock h1 { font-weight: 600; font-size: clamp(34px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.01em; margin-top: 6px; }
+    .titleblock p { margin-top: 12px; font-size: 18px; line-height: 1.45; }
+    .titleblock p em { color: var(--blue); }
+    .tb-foot { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--rule); }
+    .scalebar { font-family: "Barlow Condensed", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+    .scalebar .bar { display: flex; height: 6px; border: 1px solid var(--ink); margin: 4px 0 3px; }
+    .scalebar .bar i { flex: 1; } .scalebar .bar i:nth-child(odd) { background: var(--ink); }
+    .scalebar .lbl { display: flex; justify-content: space-between; }
+    .tb-foot .src { font-size: 11px; color: var(--muted); text-align: right; }
+    .inset { position: absolute; right: 28px; top: 28px; z-index: 5; width: 210px; background: var(--card); border: 1px solid var(--ink); padding: 6px; box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--ink); }
+    .inset img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: saturate(.85); transition: filter .5s; }
+    .inset:hover img { filter: none; }
+    .inset .cap { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 2px 0; color: var(--muted); letter-spacing: .1em; }
+
+    /* Section heads: plate numbers */
+    section.s { padding-top: 76px; }
+    .sh { display: flex; align-items: baseline; gap: 18px; margin-bottom: 26px; }
+    .sh .no { font-size: 13px; color: var(--red); white-space: nowrap; }
+    .sh h2 { font-weight: 600; font-size: 30px; letter-spacing: -0.01em; white-space: nowrap; }
+    .sh .line { flex: 1; height: 1px; background: var(--ink); }
+    .sh a { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--red); white-space: nowrap; }
+
+    /* Profile with a legend box */
+    .profile { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: start; }
+    .profile .body p + p { margin-top: 16px; }
+    .legend { border: 1px solid var(--ink); background: var(--card); padding: 18px 20px; }
+    .legend h3 { font-size: 13px; margin-bottom: 10px; }
+    .legend dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: baseline; }
+    .legend dt { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 30px; line-height: 1; color: var(--blue); }
+    .legend dd { font-size: 14px; color: var(--muted); font-family: "IBM Plex Sans", sans-serif; }
+    .legend .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .legend .chips span { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; padding: 3px 9px; border: 1px solid var(--rule); color: var(--blue); transition: background .2s, color .2s, border-color .2s; }
+    .legend .chips span:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* Experience plate */
+    .xp .plate-in { border: 0; overflow: visible; }
+    .xp .cap.sub { display: block; font-size: 12px; color: var(--muted); margin: 26px 0 12px; }
+    .tls { --t-bg: var(--card); --t-rule: var(--rule); --t-ink: var(--ink); --t-muted: var(--muted); }
+
+    /* Writing as a gazetteer */
+    .gaz { list-style: none; border-top: 1px solid var(--ink); }
+    .gaz li a { display: grid; grid-template-columns: 120px 1fr auto; gap: 18px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--rule); transition: background .2s; }
+    .gaz li a:hover { background: var(--tint); }
+    .gaz .t { font-size: 12.5px; color: var(--red); }
+    .gaz b { font-weight: 600; font-size: 19px; line-height: 1.3; }
+    .gaz small { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .gaz .ref { font-family: "Barlow Condensed", sans-serif; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+
+    /* Projects + contact */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .card { position: relative; border: 1px solid var(--ink); background: var(--card); padding: 24px 26px; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+    a.card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(28,34,48,.5); }
+    .card .cap { font-size: 12px; color: var(--muted); }
+    .card h3 { font-size: 24px; font-weight: 600; margin-top: 4px; }
+    .card p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+    .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-family: "IBM Plex Sans", sans-serif; font-size: 14px; }
+    .links a { display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 2px; transition: border-color .2s, color .2s; }
+    .links a:hover { border-color: var(--red); color: var(--red); }
+    .ico { width: 15px; height: 15px; flex: none; opacity: .8; }
+
+    footer { margin-top: 76px; border-top: 3px double var(--ink); padding: 18px 0 110px; display: flex; justify-content: space-between; gap: 24px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .run nav { display: none; }
+      .hero { height: auto; min-height: 0; } .hero .plate-in { min-height: 640px; }
+      .inset { width: 130px; right: 18px; top: 18px; }
+      .titleblock { left: 14px; bottom: 14px; width: calc(100% - 28px); }
+      .profile, .two { grid-template-columns: 1fr; gap: 28px; }
+      .gaz li a { grid-template-columns: 1fr; gap: 2px; } .gaz .ref { display: none; }
+      footer { flex-direction: column; }
+    }
+        /* New idea A: experience map */
+    .xmap { position: relative; overflow: hidden; border: 1px solid var(--ink); background: #fbfbfa; --map-ink: #2b4f8e; --map-accent: #b4332b; --map-font: "Source Serif 4", serif; }
+    .xmap-bg { position: absolute; opacity: .55; pointer-events: none; }
+    .xmap-bg svg { width: 100%; height: 100%; display: block; }
+    .routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .routes path { fill: none; vector-effect: non-scaling-stroke; opacity: 0; }
+    .routes .r-main { stroke: var(--ink); stroke-width: 2; }
+    .routes .r-op { stroke: var(--red); stroke-width: 1.2; }
+    .xmap.in .routes .r-main { animation: rfade .9s ease .3s forwards; }
+    .xmap.in .routes .r-op { animation: rfade2 .9s ease 1.3s forwards; }
+    @keyframes rfade { to { opacity: .85; } } @keyframes rfade2 { to { opacity: .55; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .pin { position: absolute; width: 0; height: 0; border: 0; padding: 0; background: none; font: inherit; cursor: default; z-index: 2; }
+    .pin .dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--svc); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--svc); transform: scale(0); }
+    .pin.home .dot { background: var(--red); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--red); }
+    .pin.op .dot { width: 10px; height: 10px; left: -5px; top: -5px; background: #fff; box-shadow: 0 0 0 2px var(--red); border-radius: 0; transform: rotate(45deg) scale(0); }
+    .xmap.in .pin .dot { animation: pin .4s cubic-bezier(.3,1.6,.5,1) var(--d) forwards; }
+    .xmap.in .pin.op .dot { animation-name: pinop; animation-delay: calc(var(--d) + 900ms); }
+    @keyframes pin { to { transform: scale(1); } } @keyframes pinop { to { transform: rotate(45deg) scale(1); } }
+    .pin .pl { position: absolute; left: 12px; top: -9px; white-space: nowrap; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; font-weight: 600; color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+    .pin.left .pl { left: auto; right: 12px; }
+    .pin .card { position: absolute; left: 14px; top: 14px; width: 260px; padding: 12px 14px; background: var(--ink); color: #fff; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; text-align: left; }
+    .pin.left .card { left: auto; right: 14px; }
+    .pin:hover, .pin:focus-visible { z-index: 5; outline: none; }
+    .pin:hover .card, .pin:focus-visible .card { opacity: 1; transform: none; }
+    .pin .ct { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+    .pin ul { list-style: none; }
+    .pin li + li { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15); }
+    .pin li i { font-style: normal; opacity: .65; display: block; font-size: 11px; }
+    .pin li b { display: block; font-size: 13px; font-weight: 600; }
+    .pin li span { opacity: .8; }
+    .sh.op { width: 10px; height: 10px; border: 2px solid var(--red); transform: rotate(45deg); }
+
+    .xmap { background: var(--card); } .sh.op { width: 10px; height: 10px; border: 2px solid var(--red); transform: rotate(45deg); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="run">
+      <a class="name cap" href="#">Ryan Grunwald</a>
+      <nav class="cap"><a href="#profile"><span>II</span>Profile</a><a href="#experience"><span>III</span>Experience</a><a href="#writing"><span>IV</span>Writing</a><a href="#contact"><span>V</span>Contact</a></nav>
+    </header>
+
+    <div class="plate hero" data-reveal>
+      <div class="plate-in" id="heroMap" style="height:100%">
+        <div class="bgmap" data-svg="/mockups/maps/oshkosh-streets.svg" data-draw></div>
+      </div>
+      <div class="ticks"></div>
+      <div class="inset" data-reveal data-delay="700"><img src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" /><div class="cap"><span>Inset</span><span>Washington, DC</span></div></div>
+      <div class="titleblock" data-reveal data-delay="300">
+        <div class="k cap">Plate I &middot; Oshkosh, Wisconsin</div>
+        <h1>Ryan Grunwald</h1>
+        <p>Air Force officer and policy strategist, working where <em>economics, technology, and national security</em> meet.</p>
+        <div class="tb-foot">
+          <div class="scalebar"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="lbl"><span>0</span><span id="sbl">1 mile</span></div></div>
+          <div class="src">Harvard Kennedy School, MPP 2024<br />Streets: U.S. Census TIGER/Line</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="s" id="profile">
+      <div class="sh" data-reveal><span class="no cap">Plate II</span><h2>Profile</h2><span class="line"></span></div>
+      <div class="profile">
+        <div class="body" data-reveal>
+          <p>I spent six years as an electronic warfare officer and mission crew commander on the EC-130H Compass Call, flying combat missions over Afghanistan, Syria, and Africa, and later training the crews who came after me.</p>
+          <p>The Air Force then sent me to the Harvard Kennedy School as a Strategic Economics Scholar, where I studied how industrial policy, trade, and talent shape geopolitical competition. Along the way I worked on defense budgets and the industrial base at the American Enterprise Institute, and on redistricting for the Wisconsin State Legislature.</p>
+          <p>I care about turning strategy into things that actually work.</p>
+        </div>
+        <aside class="legend" data-reveal data-delay="150">
+          <h3 class="cap">Legend</h3>
+          <dl>
+            <dt>119</dt><dd>Combat missions, Afghanistan, Syria &amp; Africa</dd>
+            <dt>167</dt><dd>New crew commanders trained</dd>
+            <dt>MPP</dt><dd>Harvard Kennedy School, 2024</dd>
+          </dl>
+          <div class="chips"><span>Strategic economics</span><span>Defense industrial base</span><span>U.S.&ndash;China</span><span>Space &amp; spectrum</span><span>Redistricting</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="s xp" id="experience">
+      <div class="sh" data-reveal><span class="no cap">Plate III</span><h2>Experience</h2><span class="line"></span><a href="#">Full résumé &rarr;</a></div>
+      <div data-reveal>
+        <div class="xmap" data-reveal style="aspect-ratio:916/354">
+        <div class="xmap-bg" style="left:-25.24%;top:-85.45%;width:174.76%;height:270.23%" data-svg="/mockups/maps/world-engraved.svg"></div>
+        <svg class="routes" viewBox="0 0 100 38.64" preserveAspectRatio="none"><path class="r-main" d="M18.74 11.53 Q10.39 15.60 8.27 18.21"/><path class="r-main" d="M8.27 18.21 Q20.84 13.76 27.62 12.00"/><path class="r-main" d="M27.62 12.00 Q25.14 13.31 24.74 14.22"/><path class="r-op" d="M8.27 18.21 Q12.80 24.50 26.18 32.45"/><path class="r-op" d="M8.27 18.21 Q44.93 14.04 80.58 16.59"/><path class="r-op" d="M8.27 18.21 Q51.94 13.70 95.00 17.23"/></svg>
+        <button class="pin home" style="left:18.74%;top:29.85%;--d:600ms" aria-label="Wisconsin"><span class="dot"></span><span class="pl">Wisconsin</span><span class="card"><b class="ct">Wisconsin</b><ul><li><i>2011&ndash;15</i><b>BA, Economics &amp; Political Science</b><span>UW&ndash;Madison</span></li><li><i>2014</i><b>Congressional Intern</b><span>Office of Rep. Paul Ryan</span></li><li><i>Jan 2023</i><b>Legislative Fellow</b><span>Wisconsin State Legislature</span></li></ul></span></button><button class="pin base" style="left:8.27%;top:47.12%;--d:740ms" aria-label="Tucson"><span class="dot"></span><span class="pl">Tucson</span><span class="card"><b class="ct">Tucson</b><ul><li><i>2016&ndash;22</i><b>Mission Crew Commander &amp; Instructor EWO</b><span>55th Electronic Combat Group</span></li></ul></span></button><button class="pin base" style="left:27.62%;top:31.04%;--d:880ms" aria-label="Cambridge"><span class="dot"></span><span class="pl">Cambridge</span><span class="card"><b class="ct">Cambridge</b><ul><li><i>2022&ndash;24</i><b>MPP &middot; Strategic Economics Scholar</b><span>Harvard Kennedy School &amp; AFIT</span></li></ul></span></button><button class="pin base" style="left:24.74%;top:36.79%;--d:1020ms" aria-label="Washington"><span class="dot"></span><span class="pl">Washington</span><span class="card"><b class="ct">Washington</b><ul><li><i>Summer 2023</i><b>Research Aide, Foreign &amp; Defense Policy</b><span>American Enterprise Institute</span></li></ul></span></button><button class="pin op" style="left:26.18%;top:83.99%;--d:1160ms" aria-label="Bogot&aacute;"><span class="dot"></span><span class="pl">Bogot&aacute;</span><span class="card"><b class="ct">Bogot&aacute;</b><ul><li><i>2020&ndash;22</i><b>Advisory team lead</b><span>Colombian Air Force Weapons School</span></li></ul></span></button><button class="pin op left" style="left:80.58%;top:42.92%;--d:1300ms" aria-label="Syria"><span class="dot"></span><span class="pl">Syria</span><span class="card"><b class="ct">Syria</b><ul><li><i>2016&ndash;22</i><b>Combat missions</b><span>EC-130H Compass Call</span></li></ul></span></button><button class="pin op left" style="left:95.00%;top:44.60%;--d:1440ms" aria-label="Afghanistan"><span class="dot"></span><span class="pl">Afghanistan</span><span class="card"><b class="ct">Afghanistan</b><ul><li><i>2016&ndash;22</i><b>Combat missions</b><span>EC-130H Compass Call</span></li></ul></span></button>
+      </div>
+      
+      </div>
+      <span class="cap sub">Timeline &middot; scroll back for earlier years</span>
+      <div style="margin-bottom:30px"><div class="tls">
+  <div class="tls-lanes"><div>Service</div><div>Education</div><div>Policy</div><div></div></div>
+  <div class="tls-view" tabindex="0" aria-label="Experience timeline, scroll for earlier years"><div class="tls-in" style="width:3405px"><div class="tls-grid"><i style="left:230px"></i><i style="left:460px"></i><i style="left:690px"></i><i style="left:920px"></i><i style="left:1150px"></i><i style="left:1380px"></i><i style="left:1610px"></i><i style="left:1840px"></i><i style="left:2070px"></i><i style="left:2300px"></i><i style="left:2530px"></i><i style="left:2760px"></i><i style="left:2990px"></i><i style="left:3105px"></i></div><div class="tls-row"><button class="tls-bar svc " style="left:1369px;width:1288px;animation-delay:180ms" data-tip="<b>Mission Crew Commander &amp; Instructor EWO</b>55th Electronic Combat Group &middot; 119 combat missions<i>2016&ndash;2022</i>" aria-label="Mission Crew Commander &amp; Instructor EWO, 55th Electronic Combat Group &middot; 119 combat missions, 2016&ndash;2022"><span class="lab">Mission Crew Commander &middot; Instructor EWO</span></button><button class="tls-bar svc " style="left:2656px;width:437px;animation-delay:270ms" data-tip="<b>Strategic Economics Scholar</b>Air Force Institute of Technology<i>2022&ndash;2024</i>" aria-label="Strategic Economics Scholar, Air Force Institute of Technology, 2022&ndash;2024"><span class="lab">AFIT Strategic Economics Scholar</span></button><button class="tls-bar svc now " style="left:3105px;width:272px;animation-delay:630ms" data-tip="<b>[Current role]</b>U.S. Air Force<i>2024&ndash;present</i>" aria-label="[Current role], U.S. Air Force, 2024&ndash;present"><span class="lab">[Current role]</span></button></div><div class="tls-row"><button class="tls-bar edu " style="left:150px;width:862px;animation-delay:0ms" data-tip="<b>BA, Economics &amp; Political Science</b>University of Wisconsin&ndash;Madison<i>2011&ndash;2015</i>" aria-label="BA, Economics &amp; Political Science, University of Wisconsin&ndash;Madison, 2011&ndash;2015"><span class="lab">BA &middot; UW&ndash;Madison</span></button><button class="tls-bar edu " style="left:2680px;width:402px;animation-delay:360ms" data-tip="<b>Master in Public Policy</b>Harvard Kennedy School<i>2022&ndash;2024</i>" aria-label="Master in Public Policy, Harvard Kennedy School, 2022&ndash;2024"><span class="lab">MPP &middot; Harvard Kennedy School</span></button></div><div class="tls-row"><button class="tls-bar pol short " style="left:787px;width:55px;animation-delay:90ms" data-tip="<b>Congressional Intern</b>Office of Rep. Paul Ryan<i>Summer 2014</i>" aria-label="Congressional Intern, Office of Rep. Paul Ryan, Summer 2014"><span class="lab">Congressional Intern</span></button><button class="tls-bar pol short lft" style="left:2760px;width:21px;animation-delay:450ms" data-tip="<b>Legislative Fellow</b>Wisconsin State Legislature<i>January 2023</i>" aria-label="Legislative Fellow, Wisconsin State Legislature, January 2023"><span class="lab">WI Legislative Fellow</span></button><button class="tls-bar pol " style="left:2845px;width:67px;animation-delay:540ms" data-tip="<b>Research Aide, Foreign &amp; Defense Policy</b>American Enterprise Institute<i>Summer 2023</i>" aria-label="Research Aide, Foreign &amp; Defense Policy, American Enterprise Institute, Summer 2023"><span class="lab">AEI</span></button></div><div class="tls-axis"><span style="left:230px">2012</span><span style="left:460px">2013</span><span style="left:690px">2014</span><span style="left:920px">2015</span><span style="left:1150px">2016</span><span style="left:1380px">2017</span><span style="left:1610px">2018</span><span style="left:1840px">2019</span><span style="left:2070px">2020</span><span style="left:2300px">2021</span><span style="left:2530px">2022</span><span style="left:2760px">2023</span><span style="left:2990px">2024</span><span class="now" style="left:3255px">Present</span></div></div></div>
+  <div class="tls-fade"></div>
+  <div class="tls-hint"><button class="back" type="button">&larr; Earlier years</button><button class="fwd" type="button">Back to present &rarr;</button></div>
+</div></div>
+    </section>
+
+    <section class="s" id="writing">
+      <div class="sh" data-reveal><span class="no cap">Plate IV</span><h2>Selected writing</h2><span class="line"></span></div>
+      <ul class="gaz">
+        <li data-reveal><a href="#"><span class="t cap">Report &middot; AEI</span><span><b>10 Ways the US Is Falling Behind China in National Security</b><small>Co-author. Cited in Congress.</small></span><span class="ref">Washington &middot; 2023</span></a></li>
+        <li data-reveal data-delay="100"><a href="#"><span class="t cap">Capstone &middot; HKS</span><span><b>Principled Redistricting: Communities of Interest in Wisconsin</b><small>Policy analysis prepared for the Wisconsin State Legislature.</small></span><span class="ref">Cambridge &middot; 2024</span></a></li>
+        <li data-reveal data-delay="200"><a href="#"><span class="t cap">Op-ed</span><span><b>Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</b><small>[Publication, year]</small></span><span class="ref">Wisconsin</span></a></li>
+      </ul>
+    </section>
+
+    <section class="s" id="contact">
+      <div class="sh" data-reveal><span class="no cap">Plate V</span><h2>Projects &amp; correspondence</h2><span class="line"></span></div>
+      <div class="two">
+        <a class="card" href="/points" data-reveal><span class="cap">Project</span><h3>GW</h3><p>A personal tracker for credit card points, airline miles, and hotel rewards.</p><p style="color:var(--red);font-family:'IBM Plex Sans',sans-serif;font-size:14px;margin-top:14px">Open GW <span class="nudge">&rarr;</span></p></a>
+        <div class="card" data-reveal data-delay="120"><span class="cap">Correspondence</span><h3>Always glad to talk strategy, policy, or side projects.</h3>
+          <div class="links">
+            <a href="mailto:hello@ryangrunwald.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>hello@ryangrunwald.com</a>
+            <a href="https://www.linkedin.com/in/ryan-grunwald/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V17M8 7.3v.2M12 17v-6.5M12 13.3c0-1.7 1.1-2.8 2.5-2.8s2.5 1.1 2.5 2.8V17"/></svg>LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>&copy; 2026 Ryan Grunwald</span><span>Views are my own and do not represent the U.S. Air Force or Department of Defense.</span></footer>
+  </div>
+  <script>
+    // Coordinate labels on the hero plate border and a true scale bar, from the street map's bounds.
+    (function () {
+      var LON0 = -88.640, LON1 = -88.470, LAT0 = 43.962, LAT1 = 44.078, SW = 1400, SH = 1328;
+      var box = document.getElementById("heroMap"), plate = box.parentNode;
+      function dm(v, h) { var a = Math.abs(v), d = Math.floor(a), m = Math.round((a - d) * 60); if (m === 60) { d++; m = 0; } return d + "°" + (m < 10 ? "0" : "") + m + "′" + h; }
+      function draw() {
+        plate.querySelectorAll(".coord").forEach(function (n) { n.remove(); });
+        var w = box.clientWidth, h = box.clientHeight, s = Math.max(w / SW, h / SH);
+        var ox = (w - SW * s) / 2, oy = (h - SH * s) / 2;
+        var lonAt = function (px) { return LON0 + ((px - ox) / s) / SW * (LON1 - LON0); };
+        var latAt = function (py) { return LAT1 - ((py - oy) / s) / SH * (LAT1 - LAT0); };
+        var pxLon = function (lon) { return ox + (lon - LON0) / (LON1 - LON0) * SW * s; };
+        var pyLat = function (lat) { return oy + (LAT1 - lat) / (LAT1 - LAT0) * SH * s; };
+        var off = box.offsetLeft, offT = box.offsetTop;
+        for (var lon = Math.ceil(lonAt(0) * 60 / 2) * 2 / 60; lon < lonAt(w); lon += 2 / 60) {
+          var x = pxLon(lon); if (x < 40 || x > w - 40) continue;
+          ["top", "bottom"].forEach(function (side) { var c = document.createElement("span"); c.className = "coord"; c.textContent = dm(lon, "W"); c.style.left = (off + x) + "px"; c.style.transform = "translateX(-50%)"; c.style[side] = "1px"; plate.appendChild(c); });
+        }
+        for (var lat = Math.ceil(latAt(h) * 60 / 2) * 2 / 60; lat < latAt(0); lat += 2 / 60) {
+          var y = pyLat(lat); if (y < 30 || y > h - 30) continue;
+          ["left", "right"].forEach(function (side) { var c = document.createElement("span"); c.className = "coord"; c.textContent = dm(lat, "N"); c.style.top = (offT + y) + "px"; c.style[side] = "-2px"; c.style.transform = "translateY(-50%) rotate(" + (side === "left" ? -90 : 90) + "deg)"; plate.appendChild(c); });
+        }
+        // scale bar: 4 segments = whole miles that fit ~140px
+        var pxPerMile = (SW * s) / ((LON1 - LON0) * 69.17 * Math.cos(44.02 * Math.PI / 180));
+        var miles = Math.max(0.5, Math.round(140 / pxPerMile * 2) / 2);
+        var bar = document.querySelector(".scalebar .bar"); bar.style.width = (miles * pxPerMile) + "px";
+        document.getElementById("sbl").textContent = miles + (miles === 1 ? " mile" : " miles");
+      }
+      window.addEventListener("resize", draw); window.addEventListener("load", draw); draw();
+    })();
+  </script>
+</body>
+</html>

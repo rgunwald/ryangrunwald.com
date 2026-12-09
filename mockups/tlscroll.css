@@ -1,0 +1,38 @@
+/* Scrollable experience timeline: opens on 2022-present, scroll or drag back for earlier years. */
+.tls { --lane: 120px; --c-svc: #2b4f8e; --c-edu: #3f97d0; --c-pol: #b4332b; --t-ink: #111827; --t-muted: #5b6472; --t-rule: #dde1e7; --t-bg: #fff;
+  position: relative; display: grid; grid-template-columns: var(--lane) 1fr; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.tls-lanes { position: relative; z-index: 2; background: var(--t-bg); border-right: 1px solid var(--t-rule); }
+.tls-lanes div { height: 40px; display: flex; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--t-muted); border-bottom: 1px solid var(--t-rule); }
+.tls-lanes div:last-child { border-bottom: 0; height: 30px; }
+.tls-view { position: relative; overflow-x: auto; overflow-y: visible; scrollbar-width: thin; cursor: grab; scroll-behavior: auto; padding-top: 0; }
+.tls-view.drag { cursor: grabbing; user-select: none; }
+.tls-view::-webkit-scrollbar { height: 6px; } .tls-view::-webkit-scrollbar-thumb { background: var(--t-rule); border-radius: 3px; }
+.tls-in { position: relative; }
+.tls-row { position: relative; height: 40px; border-bottom: 1px solid var(--t-rule); }
+.tls-grid { position: absolute; inset: 0 0 30px 0; pointer-events: none; }
+.tls-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--t-rule); opacity: .7; }
+.tls-axis { position: relative; height: 30px; }
+.tls-axis span { position: absolute; top: 7px; transform: translateX(-50%); font-size: 11px; color: var(--t-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tls-axis span.now { font-weight: 600; color: var(--t-ink); letter-spacing: .08em; text-transform: uppercase; }
+.tls-bar { position: absolute; top: 9px; height: 22px; padding: 0 10px; border: 0; border-radius: 0 4px 4px 0; color: #fff; font: 500 12px/22px "IBM Plex Sans", sans-serif; text-align: left; white-space: nowrap; overflow: visible; cursor: inherit; transition: box-shadow .2s; }
+.tls-bar.svc { background: var(--c-svc); } .tls-bar.edu { background: var(--c-edu); } .tls-bar.pol { background: var(--c-pol); }
+.tls-bar.now { border-radius: 0; }
+.tls-bar.now::after { content: ""; position: absolute; right: -28px; top: 0; bottom: 0; width: 28px; background: linear-gradient(90deg, var(--c-svc), transparent); }
+.tls-bar .lab { display: block; overflow: hidden; text-overflow: ellipsis; }
+.tls-bar.short .lab { position: absolute; left: calc(100% + 7px); top: 0; color: var(--t-ink); font-weight: 600; overflow: visible; }
+.tls-bar.short.lft .lab { left: auto; right: calc(100% + 7px); }
+.tls-bar:hover, .tls-bar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--t-bg), 0 0 0 3px var(--t-ink); }
+.tls-tip { position: fixed; z-index: 50; max-width: 260px; padding: 10px 12px; background: var(--t-ink); color: #fff; font-size: 12px; line-height: 1.45; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.tls-tip b { display: block; font-size: 13px; } .tls-tip i { display: block; font-style: normal; opacity: .7; margin-top: 2px; }
+.tls-tip.on { opacity: 1; }
+.tls-fade { position: absolute; top: 0; bottom: 30px; left: var(--lane); width: 56px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--t-bg), transparent); transition: opacity .3s; }
+.tls.at-start .tls-fade { opacity: 0; }
+.tls-hint { position: absolute; left: calc(var(--lane) + 10px); bottom: -24px; font-size: 11.5px; color: var(--t-muted); display: flex; gap: 6px; align-items: center; transition: opacity .3s; }
+.tls-hint button { border: 1px solid var(--t-rule); background: var(--t-bg); color: var(--t-ink); font: 500 11.5px "IBM Plex Sans", sans-serif; padding: 3px 9px; cursor: pointer; transition: border-color .2s, color .2s; }
+.tls-hint button:hover { border-color: var(--c-pol); color: var(--c-pol); }
+.tls.at-start .tls-hint .back { display: none; } .tls:not(.at-start) .tls-hint .fwd { display: none; }
+.tls-bar { transform-origin: left; }
+.tls.in .tls-bar { animation: tls-grow .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes tls-grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 700px) { .tls { --lane: 84px; } }
+@media (prefers-reduced-motion: reduce) { .tls.in .tls-bar { animation: none; } }
