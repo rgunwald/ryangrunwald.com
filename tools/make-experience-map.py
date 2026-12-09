@@ -28,6 +28,8 @@ C={
  'Bhutan':('hks','Bhutan','Harvard Kennedy School|Institute of Happiness'),
 }
 paths=[]; labels=[]
+OFF={'Syria':(-1.2,-3.2),'Iraq':(2.2,2.6),'Israel':(-3.6,1.6),'Bhutan':(0,-3.2)}
+DOTS={'Bhutan','Israel'}
 feats={f['properties']['ADMIN']:f for f in json.load(open(SRC))['features']}
 def d_of(g):
     if g.geom_type=='Polygon': polys=[g]
@@ -46,7 +48,9 @@ for name,(cat,lab,tip) in C.items():
     paths.append(f'<path class="c-{cat}"{t} d="{d_of(gp)}"/>')
     if lab:
         pt=g.representative_point(); lx,ly=pc(pt.x,pt.y)
-        labels.append(f'<span class="clab c-{cat}" style="left:{lx:.2f}%;top:{ly:.2f}%">{lab}</span>')
+        if name in DOTS: labels.append(f'<span class="cdot c-{cat}" style="left:{lx:.2f}%;top:{ly:.2f}%"></span>')
+        dx,dy=OFF.get(name,(0,0))
+        labels.append(f'<span class="clab c-{cat}" style="left:{lx+dx:.2f}%;top:{ly+dy:.2f}%">{lab}</span>')
 # US postings as pins with a route
 places=[('wi',-89.40,43.07,'Wisconsin','home',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
  ('az',-110.97,32.22,'Tucson','base',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),

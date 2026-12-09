@@ -14,3 +14,5 @@
 .xtip { position: fixed; z-index: 60; max-width: 260px; padding: 10px 12px; background: #111827; color: #fff; font: 12px/1.45 "IBM Plex Sans", sans-serif; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .xtip b { display: block; font-size: 13px; } .xtip i { display: block; font-style: normal; opacity: .75; margin-top: 2px; }
 .xtip.on { opacity: 1; }
+.cdot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #3f97d0; background: rgba(63,151,208,.25); pointer-events: none; opacity: 0; transition: opacity .6s .6s; }
+.xmap.in .cdot { opacity: 1; }
