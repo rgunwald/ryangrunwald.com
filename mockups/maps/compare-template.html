@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ryan Grunwald · Experience map options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/switcher.js"></script>
+  <script src="/mockups/map.js"></script>
+  <script src="/mockups/motion.js"></script>
+  <script src="/mockups/xmap.js"></script>
+  <link rel="stylesheet" href="/mockups/engraved.css" />
+  <link rel="stylesheet" href="/mockups/motion.css" />
+  <link rel="stylesheet" href="/mockups/xmap.css" />
+  <style>
+    :root { --paper: #fff; --ink: #111827; --muted: #5b6472; --rule: #dde1e7; --red: #b4332b; --svc: #2b4f8e; --edu: #3f97d0; --tint: #f4f5f7; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    .label { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 32px 140px; }
+    header h1 { font-weight: 600; font-size: 34px; }
+    header p { color: var(--muted); margin-top: 6px; max-width: 46em; }
+    .opt { margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--ink); }
+    .opt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 24px; }
+    .opt-head h2 { font-weight: 600; font-size: 26px; }
+    .opt-head p { color: var(--muted); font-size: 15px; max-width: 36em; text-align: right; }
+
+    /* shared map pieces (pins, US route) */
+    .xmap { position: relative; overflow: hidden; border: 1px solid var(--ink); background: #fbfbfa; --map-ink: #2b4f8e; --map-accent: #b4332b; --map-font: "Source Serif 4", serif; }
+    .xmap-bg { position: absolute; opacity: .55; pointer-events: none; }
+    .xmap-bg svg { width: 100%; height: 100%; display: block; }
+    .routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .routes path { fill: none; vector-effect: non-scaling-stroke; }
+    .routes .r-main { stroke: var(--ink); stroke-width: 1.6; opacity: .7; }
+    .pin { position: absolute; width: 0; height: 0; border: 0; padding: 0; background: none; font: inherit; cursor: default; z-index: 4; }
+    .pin .dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--svc); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--svc); }
+    .pin.home .dot { background: var(--red); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--red); }
+    .pin .pl { position: absolute; left: 11px; top: -9px; white-space: nowrap; font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; font-weight: 600; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+    .pin.left .pl { left: auto; right: 11px; }
+    .pin .card { position: absolute; left: 14px; top: 14px; width: 250px; padding: 12px 14px; background: var(--ink); color: #fff; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; text-align: left; }
+    .pin.left .card { left: auto; right: 14px; }
+    .pin:hover { z-index: 6; } .pin:hover .card { opacity: 1; }
+    .pin .ct { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+    .pin ul { list-style: none; } .pin li + li { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15); }
+    .pin li i { font-style: normal; opacity: .65; display: block; font-size: 11px; } .pin li b { display: block; font-size: 13px; }
+
+    /* B: numbered markers + legend list. Countries stay hidden until a marker or list item is hovered. */
+    .mapB { display: grid; grid-template-columns: 1fr 260px; gap: 22px; align-items: start; }
+    .xmap.quiet.in .xmap-c path:not(.c-home) { opacity: 0; }
+    .xmap.quiet.in .xmap-c path.on { opacity: .85; }
+    .gm { position: absolute; z-index: 5; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid #fff; color: #fff; font: 600 11px/18px "IBM Plex Sans", sans-serif; text-align: center; cursor: default; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .2s; }
+    .gm.c-svc { background: var(--svc); } .gm.c-adv { background: var(--red); } .gm.c-hks { background: var(--edu); }
+    .gm:hover, .gm.on { transform: scale(1.18); }
+    .mlist h4 { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+    .mlist h4:first-child { margin-top: 0; }
+    .mlist ol { list-style: none; border-top: 1px solid var(--rule); }
+    .mlist li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 4px; border-bottom: 1px solid var(--rule); cursor: default; transition: background .2s; }
+    .mlist li:hover, .mlist li.on { background: var(--tint); }
+    .mlist .n { width: 20px; height: 20px; border-radius: 50%; color: #fff; font: 600 11px/20px "IBM Plex Sans", sans-serif; text-align: center; margin-top: 2px; }
+    .mlist .n.c-svc { background: var(--svc); } .mlist .n.c-adv { background: var(--red); } .mlist .n.c-hks { background: var(--edu); }
+    .mlist b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .mlist small { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: var(--muted); }
+
+    /* C: flight lines from the base each trip started from */
+    .fls .fl { stroke-width: 1.4; opacity: .35; transition: opacity .2s, stroke-width .2s; }
+    .fls .fl.c-svc { stroke: var(--svc); } .fls .fl.c-adv { stroke: var(--red); } .fls .fl.c-hks { stroke: var(--edu); }
+    .fls .fl.on { opacity: 1; stroke-width: 2.4; }
+    .ge { position: absolute; z-index: 5; width: 0; height: 0; border: 0; padding: 0; background: none; cursor: default; font: inherit; }
+    .ge i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid currentColor; }
+    .ge.c-svc { color: var(--svc); } .ge.c-adv { color: var(--red); } .ge.c-hks { color: var(--edu); }
+    .ge span { position: absolute; left: 9px; top: -8px; font: 600 10.5px "IBM Plex Sans", sans-serif; letter-spacing: .06em; color: var(--ink); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+    .ge.on i { background: currentColor; }
+    .flights .clab { display: none; }
+
+    @media (max-width: 900px) { .mapB { grid-template-columns: 1fr; } .opt-head { flex-direction: column; } .opt-head p { text-align: left; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="label">Experience map</span>
+      <h1>Three ways to draw the map</h1>
+      <p>Same places and groupings in each. Hovering a country, marker, line or list item lights everything that belongs to the same operation or trip.</p>
+    </header>
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">Option 1</span><h2>Shaded countries</h2></div><p>Countries carry a soft tint by type and come forward on hover. The most map-like of the three.</p></div>
+      <!--A-->
+    </section>
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">Option 2</span><h2>Numbered key</h2></div><p>A clean map with numbered markers and an atlas-style key beside it. Countries only shade when you hover a marker or a line in the key.</p></div>
+      <!--B-->
+    </section>
+    <section class="opt">
+      <div class="opt-head"><div><span class="label">Option 3</span><h2>Flight lines</h2></div><p>Lines run from where each trip started (Tucson for deployments and advising, Cambridge for HKS travel), like an airline route map.</p></div>
+      <!--C-->
+    </section>
+  </div>
+</body>
+</html>

@@ -28,13 +28,13 @@ G={ # group: category, tooltip title, detail
 }
 C={ # Natural Earth name: (group or None for home, label)
  'United States of America':(None,None),
- 'Iraq':('oir','Iraq'),'Syria':('oir','Syria'),
+ 'Iraq':('oir','Iraq'),'Syria':('oir','Syria'),'Kuwait':('oir','Kuwait'),
  'Afghanistan':('ofs','Afghanistan'),'Yemen':('ofs','Yemen'),'Djibouti':('ofs','Djibouti'),'Somalia':('ofs','Somalia'),'Somaliland':('ofs',None),
  'United Arab Emirates':('oss','UAE'),'Qatar':('oss','Qatar'),'Saudi Arabia':('oss','Saudi Arabia'),
  'Colombia':('co','Colombia'),'Germany':('de','Germany'),
  'Israel':('il','Israel'),'Indonesia':('id','Indonesia'),'Bhutan':('bt','Bhutan'),
 }
-OFF={'Syria':(-1.0,-2.4),'Iraq':(1.4,1.6),'Israel':(-2.6,0.8),'Qatar':(0.6,-1.6),'UAE':(1.8,0.4),'Djibouti':(-2.4,0.2),'Yemen':(0,0.6)}
+OFF={'Kuwait':(1.2,-0.6),'Syria':(-1.0,-2.4),'Iraq':(1.4,1.6),'Israel':(-2.6,0.8),'Qatar':(0.6,-1.6),'UAE':(1.8,0.4),'Djibouti':(-2.4,0.2),'Yemen':(0,0.6)}
 paths=[]; labels=[]
 feats={f['properties']['ADMIN']:f for f in json.load(open(SRC))['features']}
 def d_of(g):
@@ -96,3 +96,38 @@ for page in ['timelines/index.html','atlas-plate/index.html']:
     s=_re.sub(r'\s*<div class="key" style="margin-top:14px"><span><i class="sh svc"></i>Home &amp; postings</span>.*?</div>','',s,count=1,flags=_re.S)
     open(ROOT+page,'w').write(s)
 print('ok', len(frag))
+
+# ---------------- Three treatments for comparison: /mockups/maps/ ----------------
+MEMBERS={}
+for name,(grp,lab) in C.items():
+    if grp and lab: MEMBERS.setdefault(grp,[]).append(lab)
+ANCHOR={'oir':'Iraq','ofs':'Afghanistan','oss':'Saudi Arabia','co':'Colombia','de':'Germany','il':'Israel','id':'Indonesia','bt':'Bhutan'}
+SHORT={'oir':'OIR','ofs':'OFS','oss':'OSS','co':'Colombia','de':'Germany','il':'Israel','id':'Indonesia','bt':'Bhutan'}
+apt={}
+for grp,cn in ANCHOR.items():
+    q=shape(feats[cn]['geometry']).representative_point(); apt[grp]=pc(q.x,q.y)
+base_bg=f'<div class="xmap-bg" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" data-svg="/mockups/maps/world-engraved.svg"></div>'
+csvg=f'<svg class="xmap-c" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" viewBox="0 0 {WW} {HH}" preserveAspectRatio="none">{"".join(paths)}</svg>'
+usroute=f'<svg class="routes" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}</svg>'
+# B: numbered markers + legend list
+order=['oir','ofs','oss','co','de','il','id','bt']
+marks=''.join(f'<button class="gm c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><span>{i+1}</span></button>' for i,g in enumerate(order))
+lis=''
+for cat,title in [('svc','Deployments'),('adv','Advising'),('hks','HKS travel')]:
+    items=''.join(f'<li data-g="{g}"><span class="n c-{cat}">{order.index(g)+1}</span><span><b>{G[g][1].replace("HKS &middot; ","").replace("Advising &middot; ","")}</b><small>{", ".join(MEMBERS[g])}</small></span></li>' for g in order if G[g][0]==cat)
+    lis+=f'<h4>{title}</h4><ol>{items}</ol>'
+B=f'''<div class="mapB"><div class="xmap quiet" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}{usroute}{"".join(labels)}{marks}{pins}</div><aside class="mlist">{lis}</aside></div>'''
+# C: flight lines from the base each trip started from
+ORIG={'oir':'az','ofs':'az','oss':'az','co':'az','de':'az','il':'ma','id':'ma','bt':'ma'}
+def garc(o,g):
+    (ax,ay)=pts[o]; (bx,by)=apt[g]; mx,my=(ax+bx)/2,(ay+by)/2; dx=bx-ax
+    lift=min(18,abs(dx)*.22)
+    return f'<path class="fl c-{G[g][0]}" data-g="{g}" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx:.2f} {(my-lift)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
+flines=''.join(garc(ORIG[g],g) for g in order)
+ends=''.join(f'<button class="ge c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
+Cv=f'''<div class="xmap quiet flights" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
+key=frag[frag.index('<div class="key xkey">'):]
+page=open(ROOT+'maps/compare-template.html').read()
+page=page.replace('<!--A-->',frag).replace('<!--B-->',B+key).replace('<!--C-->',Cv+key)
+open(ROOT+'maps/index.html','w').write(page)
+print('compare page ok')
