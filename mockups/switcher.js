@@ -4,7 +4,7 @@
     ["dark", "A"], ["light", "B"], ["bold", "C"],
     ["journal", "D · Journal"], ["swiss", "E · Swiss grid"], ["atlas", "F · Atlas"],
     ["journal-tiles", "G · Tiles"], ["journal-tiles-full", "G · Before"], ["broadsheet", "H · Broadsheet"], ["folio", "I · Folio"],
-    ["journal-pinned", "J · Pinned"], ["institute", "K · Institute"]
+    ["journal-pinned", "J · Pinned"], ["institute", "K · Institute"], ["hybrid", "L · Hybrid"]
   ];
   var here = location.pathname.split("/").filter(Boolean).pop();
   var bar = document.createElement("nav");
