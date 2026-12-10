@@ -1,0 +1,14 @@
+/* Horizontal card slider for Selected writing: 3 visible, arrows reveal the rest */
+.slider { display: grid !important; grid-auto-flow: column; grid-template-columns: none !important;
+  grid-auto-columns: calc((100% - 2 * var(--sgap, 20px)) / 3); gap: var(--sgap, 20px);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  padding: 8px 2px 26px; margin: -8px -2px -26px; }
+.slider::-webkit-scrollbar { display: none; }
+.slider > * { scroll-snap-align: start; grid-column: auto !important; }
+@media (max-width: 900px) { .slider { grid-auto-columns: 85%; } }
+.sh-r { display: inline-flex; align-items: center; gap: 18px; }
+.slide-ctl { display: inline-flex; gap: 6px; }
+.slide-ctl button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid currentColor; background: transparent; color: inherit;
+  font: 500 15px/1 "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; opacity: .75; transition: opacity .2s, background .2s, color .2s; }
+.slide-ctl button:hover:not(:disabled) { opacity: 1; background: var(--ink, #111); color: var(--paper, #fff); border-color: var(--ink, #111); }
+.slide-ctl button:disabled { opacity: .22; cursor: default; }

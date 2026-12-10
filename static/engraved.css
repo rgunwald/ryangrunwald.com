@@ -1,0 +1,49 @@
+/* Engraved vintage map backgrounds. Set --map-ink and --map-accent on the container. */
+.bgmap { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bgmap svg.engraved { width: 100%; height: 100%; display: block; }
+.engraved .e-grat { fill: none; stroke: var(--map-ink); stroke-opacity: .16; stroke-width: .8; }
+.engraved .e-eq { fill: none; stroke: var(--map-ink); stroke-opacity: .3; stroke-width: 1; stroke-dasharray: 6 4; }
+.engraved .e-globe { fill: none; stroke: var(--map-ink); stroke-width: 1.6; }
+.engraved .e-wl { fill: none; stroke: var(--map-ink); stroke-width: .7; }
+.engraved .e-wl0 { stroke-opacity: .55; } .engraved .e-wl1 { stroke-opacity: .42; } .engraved .e-wl2 { stroke-opacity: .32; }
+.engraved .e-wl3 { stroke-opacity: .24; } .engraved .e-wl4 { stroke-opacity: .17; } .engraved .e-wl5 { stroke-opacity: .12; } .engraved .e-wl6 { stroke-opacity: .08; }
+.engraved .e-shore { fill: none; stroke: var(--map-ink); stroke-width: 1.4; }
+.engraved .e-river { fill: none; stroke: var(--map-ink); stroke-width: 1; stroke-opacity: .7; }
+.engraved .e-road { fill: none; stroke: var(--map-ink); stroke-width: .8; stroke-opacity: .35; stroke-dasharray: 5 3; }
+.engraved .e-hatch { stroke: var(--map-ink); stroke-width: .6; stroke-opacity: .45; }
+.engraved .e-land { stroke: none; }
+.engraved .e-rose circle, .engraved .e-rose line { fill: none; stroke: var(--map-ink); stroke-width: .8; }
+.engraved .e-pt { fill: var(--map-ink); } .engraved .e-pt2 { fill: none; stroke: var(--map-ink); stroke-width: .8; }
+.engraved text { font-family: var(--map-font, Georgia, serif); font-style: italic; fill: var(--map-ink); }
+.engraved .e-n { font-size: 20px; }
+.engraved .e-lake { font-size: 26px; letter-spacing: .28em; }
+.engraved .e-lake-s { font-size: 18px; letter-spacing: .1em; }
+.engraved .e-city { font-size: 30px; }
+.engraved .e-town { font-size: 15px; } .engraved .e-town-dot { fill: var(--map-ink); }
+.engraved .e-home circle { fill: var(--map-accent, var(--map-ink)); } .engraved .e-home .e-o { fill: none; stroke: var(--map-accent, var(--map-ink)); }
+.engraved .e-neat { fill: none; stroke: var(--map-ink); stroke-width: 2; } .engraved .e-neat2 { fill: none; stroke: var(--map-ink); stroke-width: .7; }
+.engraved .e-lat { font-size: 9px; font-style: normal; letter-spacing: .06em; opacity: .8; }
+
+/* Draw-in animation for [data-draw] maps */
+[data-draw] .e-shore, [data-draw] .e-wl, [data-draw] .e-river, [data-draw] .e-road, [data-draw] .e-grat, [data-draw] .e-eq, [data-draw] .e-neat, [data-draw] .e-neat2 { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-draw] text, [data-draw] .e-rose, [data-draw] .e-home, [data-draw] .e-town-dot, [data-draw] .e-land { opacity: 0; }
+[data-draw].drawn .e-grat, [data-draw].drawn .e-neat, [data-draw].drawn .e-neat2 { animation: e-draw 2.2s ease-out forwards; }
+[data-draw].drawn .e-shore { animation: e-draw 3.2s .3s ease-in-out forwards; }
+[data-draw].drawn .e-wl { animation: e-draw 3.6s .8s ease-in-out forwards; }
+[data-draw].drawn .e-river, [data-draw].drawn .e-road { animation: e-draw 2.6s 1.4s ease-out forwards; }
+[data-draw].drawn text, [data-draw].drawn .e-rose, [data-draw].drawn .e-home, [data-draw].drawn .e-town-dot, [data-draw].drawn .e-land { animation: e-fade 1.4s 2.6s ease forwards; }
+@keyframes e-draw { to { stroke-dashoffset: 0; } }
+@keyframes e-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-draw] * { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
+
+/* Street plan layers (oshkosh-streets.svg) */
+.engraved .e-street { fill: none; stroke: var(--map-ink); stroke-width: .55; stroke-opacity: .45; }
+.engraved .e-art { fill: none; stroke: var(--map-ink); stroke-width: 1.3; stroke-opacity: .7; }
+.engraved .e-hwy { fill: none; stroke: var(--map-ink); stroke-width: 2.4; stroke-opacity: .75; }
+.engraved .e-spaced { letter-spacing: .5em; font-style: normal; }
+[data-draw] .e-street, [data-draw] .e-art, [data-draw] .e-hwy { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-draw].drawn .e-street { animation: e-draw 3.4s .6s ease-out forwards; }
+[data-draw].drawn .e-art, [data-draw].drawn .e-hwy { animation: e-draw 2.4s 1.2s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { [data-draw] .e-street, [data-draw] .e-art, [data-draw] .e-hwy { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; } }

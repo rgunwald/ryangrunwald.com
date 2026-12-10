@@ -1,0 +1,11 @@
+/* Points tracker tile: faint guilloché (banknote / card security pattern) behind the content. */
+.gw-bg { position: relative; overflow: hidden; isolation: isolate; }
+.gw-bg::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/static/gw-bg.svg) right center / cover no-repeat; opacity: .3;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  transition: opacity .4s ease, transform .8s cubic-bezier(.2,.7,.2,1); transform-origin: 80% 50%; }
+.gw-bg:hover::after { opacity: .48; transform: scale(1.04) rotate(-1deg); }
+@media (prefers-reduced-motion: reduce) { .gw-bg:hover::after { transform: none; } }
+/* Tall tiles (Tiles layout): pattern sits along the bottom. */
+.tile.gw-bg::after { background-size: 100% 60%; background-position: center bottom;
+  -webkit-mask-image: linear-gradient(180deg, transparent 35%, #000 85%); mask-image: linear-gradient(180deg, transparent 35%, #000 85%); transform-origin: 50% 80%; }
+.gw-bg .mini div { background: rgba(255,255,255,.85); }
