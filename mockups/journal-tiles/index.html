@@ -64,7 +64,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chips span { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; padding: 3px 10px; border: 1px solid var(--rule); color: var(--navy); transition: background .2s, color .2s, border-color .2s; }
     .chips span:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .work { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start; }
+    .work { display: grid; grid-template-columns: minmax(0, 420px); gap: 40px; align-items: start; margin-top: 8px; } .work .gw { grid-column: auto; }
     .contact-plain { position: relative; padding: 90px 0 80px; margin-top: 40px; text-align: center; }
     .contact-plain .bgmap { --map-ink: #1f3a5f; --map-accent: #a3312a; --map-font: "Source Serif 4", serif; opacity: .28;
       -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 78%); }
@@ -205,15 +205,6 @@
       <div class="key xkey"><span><i class="sw c-home"></i>Home &amp; postings</span><span><i class="sw c-svc"></i>Deployments (OIR, OFS, OSS)</span><span><i class="sw c-adv"></i>Advising</span><span><i class="sw c-hks"></i>Harvard Kennedy School travel</span></div>
 <!--XMAP-END--></div>
       <div class="work">
-        <div data-reveal>
-          <table class="cv" style="margin-top:0">
-            <tr><td class="yr">Now</td><td><b>Flight Test EWO</b> <span class="org">&middot; U.S. Air Force</span></td></tr>
-            <tr><td class="yr">2022 &ndash; 24</td><td><b>Strategic Economics Scholar</b> <span class="org">&middot; AFIT &amp; Harvard Kennedy School</span></td></tr>
-            <tr><td class="yr">2023</td><td><b>Research Aide, Foreign &amp; Defense Policy</b> <span class="org">&middot; AEI</span></td></tr>
-            <tr><td class="yr">2016 &ndash; 22</td><td><b>Instructor EWO &amp; Mission Crew Commander</b> <span class="org">&middot; 55th Electronic Combat Group</span></td></tr>
-            <tr><td class="yr">Education</td><td><b>MPP, Harvard</b> <span class="org">&middot; BA Econ &amp; Poli Sci, UW&ndash;Madison</span></td></tr>
-          </table>
-        </div>
         <a class="tile gw" href="/points" data-reveal data-delay="150">
           <span class="label">Project</span><span class="no">GW</span>
           <h3><span class="sweep">GW</span></h3>
