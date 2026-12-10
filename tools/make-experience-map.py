@@ -84,18 +84,7 @@ frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
       </div>
       <div class="key xkey"><span><i class="sw c-home"></i>Home &amp; postings</span><span><i class="sw c-svc"></i>Deployments (OIR, OFS, OSS)</span><span><i class="sw c-adv"></i>Advising</span><span><i class="sw c-hks"></i>Harvard Kennedy School travel</span></div>
 '''
-open(ROOT+'xmap-fragment.html','w').write(frag)
-import re as _re
-for page in ['timelines/index.html','atlas-plate/index.html']:
-    s=open(ROOT+page).read()
-    if '<!--XMAP-START-->' in s:
-        a=s.index('<!--XMAP-START-->'); b=s.index('<!--XMAP-END-->')+len('<!--XMAP-END-->')
-    else:
-        a=s.index('<div class="xmap"'); b=s.index('</button>\n      </div>',a)+len('</button>\n      </div>')
-    s=s[:a]+'<!--XMAP-START-->'+frag+'<!--XMAP-END-->'+s[b:]
-    s=_re.sub(r'\s*<div class="key" style="margin-top:14px"><span><i class="sh svc"></i>Home &amp; postings</span>.*?</div>','',s,count=1,flags=_re.S)
-    open(ROOT+page,'w').write(s)
-print('ok', len(frag))
+
 
 # ---------------- Three treatments for comparison: /mockups/maps/ ----------------
 MEMBERS={}
@@ -122,7 +111,7 @@ ORIG={'oir':'az','ofs':'az','oss':'az','co':'az','de':'az','il':'ma','id':'ma','
 def garc(o,g):
     (ax,ay)=pts[o]; (bx,by)=apt[g]; mx,my=(ax+bx)/2,(ay+by)/2; dx=bx-ax
     lift=min(18,abs(dx)*.22)
-    return f'<path class="fl c-{G[g][0]}" data-g="{g}" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx:.2f} {(my-lift)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
+    return f'<path class="fl c-{G[g][0]}" data-g="{g}" pathLength="1" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx:.2f} {(my-lift)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
 flines=''.join(garc(ORIG[g],g) for g in order)
 ends=''.join(f'<button class="ge c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
 Cv=f'''<div class="xmap quiet flights" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
@@ -142,3 +131,28 @@ page=open(ROOT+'maps/compare-template.html').read()
 page=page.replace('<!--A-->',frag).replace('<!--B-->',B+key).replace('<!--C-->',Cv+key).replace('<!--D-->',Dv+key).replace('<!--E-->',Ev+key)
 open(ROOT+'maps/index.html','w').write(page)
 print('compare page ok')
+
+# ---------------- Chosen map (shading with routes) -> fragment, spliced into pages ----------------
+final=Dv+"\n      "+key
+open(ROOT+'xmap-fragment.html','w').write(final)
+tls=open(ROOT+'tlscroll-fragment.html').read()
+def put(s,tag,body):
+    A,B=f'<!--{tag}-START-->',f'<!--{tag}-END-->'
+    a=s.index(A); b=s.index(B)+len(B)
+    return s[:a]+A+body+B+s[b:]
+for page in ['timelines/index.html','atlas-plate/index.html','institute/index.html','hybrid/index.html','journal-tiles/index.html']:
+    s=open(ROOT+page).read()
+    if page in ('institute/index.html','hybrid/index.html') and '<!--TLS-START-->' not in s:
+        a=s.index('<div class="tl" data-reveal>'); b=s.index('<table class="cv"',a)
+        s=s[:a]+'<div class="xp-tl" data-reveal><!--TLS-START--><!--TLS-END--></div>\n      <div class="xp-map" data-reveal><!--XMAP-START--><!--XMAP-END--></div>\n      '+s[b:]
+    if page=='journal-tiles/index.html' and '<!--TLS-START-->' not in s:
+        a=s.index('<div class="work">')
+        s=s[:a]+'<div class="xp-tl" data-reveal><!--TLS-START--><!--TLS-END--></div>\n      <div class="xp-map" data-reveal><!--XMAP-START--><!--XMAP-END--></div>\n      '+s[a:]
+    if '<!--TLS-START-->' in s: s=put(s,'TLS',tls)
+    s=put(s,'XMAP',final)
+    for inc in ['<link rel="stylesheet" href="/mockups/tlscroll.css" />','<link rel="stylesheet" href="/mockups/xmap.css" />','<script src="/mockups/xmap.js"></script>','<script src="/mockups/tlscroll.js"></script>']:
+        if inc not in s: s=s.replace('</head>','  '+inc+'\n</head>',1)
+    if '.xp-tl' not in s.split('</style>')[0] and 'xp-tl' in s:
+        s=s.replace('</style>','  .xp-tl { margin: 8px 0 34px; } .xp-map { margin: 0 0 40px; }\n  </style>',1)
+    open(ROOT+page,'w').write(s)
+print('final map ok')

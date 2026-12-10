@@ -15,3 +15,39 @@
 .xtip { position: fixed; z-index: 60; max-width: 260px; padding: 10px 12px; background: #111827; color: #fff; font: 12px/1.45 "IBM Plex Sans", sans-serif; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .xtip b { display: block; font-size: 13px; }
 .xtip.on { opacity: 1; }
+
+/* Shared map frame, pins and US route (pages may override). */
+:where(.xmap) { position: relative; overflow: hidden; border: 1px solid #111827; background: #fbfbfa; --map-ink: #2b4f8e; --map-accent: #b4332b; --map-font: "Source Serif 4", serif; }
+:where(.xmap-bg) { position: absolute; opacity: .55; pointer-events: none; }
+:where(.xmap-bg) svg { width: 100%; height: 100%; display: block; }
+:where(.xmap .routes) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+:where(.xmap .routes path) { fill: none; vector-effect: non-scaling-stroke; }
+:where(.xmap .routes .r-main) { stroke: #111827; stroke-width: 1.6; opacity: .7; }
+:where(.xmap .pin) { position: absolute; width: 0; height: 0; border: 0; padding: 0; background: none; font: inherit; cursor: default; z-index: 4; }
+:where(.xmap .pin .dot) { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #2b4f8e; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #2b4f8e; }
+:where(.xmap .pin.home .dot) { background: #b4332b; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #b4332b; }
+:where(.xmap .pin .pl) { position: absolute; left: 11px; top: -9px; white-space: nowrap; font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; font-weight: 600; color: #111827; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+:where(.xmap .pin.left .pl) { left: auto; right: 11px; }
+:where(.xmap .pin .card) { position: absolute; left: 14px; top: 14px; width: 250px; padding: 12px 14px; background: #111827; color: #fff; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; line-height: 1.45; opacity: 0; transition: opacity .2s; pointer-events: none; text-align: left; }
+:where(.xmap .pin.left .card) { left: auto; right: 14px; }
+.xmap .pin:hover { z-index: 6; } .xmap .pin:hover .card { opacity: 1; }
+:where(.xmap .pin .ct) { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+:where(.xmap .pin ul) { list-style: none; margin: 0; padding: 0; } :where(.xmap .pin li + li) { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15); }
+:where(.xmap .pin li i) { font-style: normal; opacity: .65; display: block; font-size: 11px; } :where(.xmap .pin li b) { display: block; font-size: 13px; }
+
+/* Shading with routes: faint routes at rest; hovering a country or route end draws its route in from the origin. */
+.xmap .fls .fl { fill: none; vector-effect: none; stroke-width: .13; stroke-linecap: round; opacity: .3; transition: opacity .25s, stroke-width .25s; }
+.xmap .fls .fl.c-svc { stroke: #2b4f8e; } .xmap .fls .fl.c-adv { stroke: #b4332b; } .xmap .fls .fl.c-hks { stroke: #3f97d0; }
+.xmap.hov .fls .fl:not(.on) { opacity: .08; }
+.xmap .fls .fl.on { opacity: 1; stroke-width: .2; stroke-dasharray: 1 1; animation: fl-draw .9s cubic-bezier(.45,.05,.25,1) both; }
+@keyframes fl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.xmap .ge { position: absolute; z-index: 5; width: 0; height: 0; border: 0; padding: 0; background: none; cursor: default; font: inherit; }
+.xmap .ge i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid currentColor; box-sizing: border-box; transition: background .2s; }
+.xmap .ge i::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; }
+.xmap .ge.c-svc { color: #2b4f8e; } .xmap .ge.c-adv { color: #b4332b; } .xmap .ge.c-hks { color: #3f97d0; }
+.xmap .ge span { position: absolute; left: 9px; top: -8px; font: 600 10.5px "IBM Plex Sans", sans-serif; letter-spacing: .06em; color: #111827; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.xmap .ge.on i { background: currentColor; transition-delay: .75s; }
+.xmap .ge.on i::after { animation: ge-ping .9s ease-out .8s; }
+@keyframes ge-ping { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.8); } }
+.xmap.flights .clab { display: none; }
+@media (prefers-reduced-motion: reduce) { .xmap .fls .fl.on { animation: none; stroke-dasharray: none; } .xmap .ge.on i::after { animation: none; } }
