@@ -92,7 +92,7 @@
     .focus span.c { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; padding: 4px 12px; border: 1px solid var(--rule); color: var(--navy); transition: background .2s, color .2s, border-color .2s; }
     .focus span.c:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .piece { grid-column: span 3; min-height: 200px; }
+    .piece { grid-column: span 2; min-height: 230px; }
     .piece .type { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 
     .exp { grid-column: span 4; }
@@ -141,6 +141,8 @@
     .links a { display: inline-flex; align-items: center; gap: 8px; }
     .links a:hover .ico { opacity: 1; transform: translateY(-1px); }
   </style>
+  <link rel="stylesheet" href="/mockups/slider.css" />
+  <script src="/mockups/slider.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -177,8 +179,8 @@
     </section>
 
     <section class="block" id="writing">
-      <div class="block-head"><span class="label">II. Selected writing</span><span class="label">Op-eds, reports &amp; research</span></div>
-      <div class="tiles">
+      <div class="block-head"><span class="label">II. Selected writing</span><span class="sh-r"><span class="slide-ctl" data-slider="writing-slider"><button type="button" aria-label="Previous">&larr;</button><button type="button" aria-label="Next">&rarr;</button></span><a class="label" href="/mockups/writing/" style="color:var(--red)">All writing <span class="nudge">&rarr;</span></a></span></div>
+      <div class="tiles slider" id="writing-slider" style="--sgap:18px">
         <a class="tile piece" href="https://www.jsonline.com/story/opinion/2025/01/06/wisconsin-elections-gerrymander-legislative-maps-evers/76896664007/" data-reveal><span class="no">01</span><div class="type">Op-ed &middot; Milwaukee Journal Sentinel</div><h3><span class="sweep">Wisconsin's New Legislative Maps Don't Fix the Worst Part of Gerrymandering</span></h3><p>January 2025</p><div class="go">Read <span class="nudge">&rarr;</span></div></a>
         <a class="tile piece" href="/mockups/writing/principled-redistricting/" data-delay="120" data-reveal><span class="no">02</span><div class="type">Capstone &middot; HKS</div><h3><span class="sweep">Principled Redistricting: Communities of Interest in Wisconsin</span></h3><p>Policy analysis prepared for the Wisconsin State Legislature, 2024.</p><div class="go">Read <span class="nudge">&rarr;</span></div></a>
         <a class="tile piece" href="https://www.aei.org/research-products/report/10-ways-the-us-is-falling-behind-china-in-national-security/" data-delay="240" data-reveal><span class="no">03</span><div class="type">Research support &middot; AEI</div><h3><span class="sweep">10 Ways the US Is Falling Behind China in National Security</span></h3><p>Research and drafting support for Mackenzie Eaglen&rsquo;s report on the eroding U.S. military edge over China.</p><div class="go">Read <span class="nudge">&rarr;</span></div></a>
