@@ -21,9 +21,9 @@ G={ # group: category, tooltip title, detail
  'ofs':('svc',"Operation Freedom's Sentinel",'Combat missions, EC-130H Compass Call'),
  'oss':('svc','Operation Spartan Shield','Deployment, EC-130H Compass Call'),
  'co':('adv','Advising &middot; Colombia','Led an advisory team to the Colombian Air Force Weapons School'),
- 'de':('adv','Advising &middot; Germany','[Detail]'),
+ 'de':('adv','Advising &middot; Germany',''),
  'il':('hks','HKS &middot; Israel Trek','ITrek'),
- 'id':('hks','HKS &middot; Indonesia','[Trip detail]'),
+ 'id':('hks','HKS &middot; Indonesia',''),
  'bt':('hks','HKS &middot; Bhutan','Institute of Happiness'),
 }
 C={ # Natural Earth name: (group or None for home, label)
@@ -57,8 +57,8 @@ for name,(grp,lab) in C.items():
         labels.append(f'<span class="clab" data-g="{grp}" style="left:{lx+dx:.2f}%;top:{ly+dy:.2f}%">{lab}</span>')
 # US postings as pins with a route
 places=[('wi',-89.40,43.07,'Wisconsin','home',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
- ('pn',-87.22,30.42,'Pensacola','base',[('[Years]','[Role]','[Unit or school]')]),
- ('wc',-97.15,31.55,'Waco','base',[('[Years]','[Role]','[Unit or school]')]),
+ ('pn',-87.22,30.42,'Pensacola','base',[]),
+ ('wc',-97.15,31.55,'Waco','base',[]),
  ('az',-110.97,32.22,'Tucson','base',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),
  ('ma',-71.11,42.37,'Cambridge','base',[('2022&ndash;24','MPP &middot; Strategic Economics Scholar','Harvard Kennedy School &amp; AFIT')]),
  ('dc',-77.04,38.90,'Washington','base',[('Summer 2023','Research Aide, Foreign &amp; Defense Policy','American Enterprise Institute')])]
@@ -73,7 +73,7 @@ pins=''
 for i,(k,lo,la,lab,kind,items) in enumerate(places):
     x,y=pts[k]; li=''.join(f'<li><i>{yy}</i><b>{r}</b><span>{o}</span></li>' for yy,r,o in items)
     side=' left' if k in ('az','wc','wi') else ''
-    pins+=f'<button class="pin {kind}{side}" style="left:{x:.2f}%;top:{y:.2f}%;--d:{600+i*140}ms" aria-label="{lab}"><span class="dot"></span><span class="pl">{lab}</span><span class="card"><b class="ct">{lab}</b><ul>{li}</ul></span></button>'
+    pins+=f'<button class="pin {kind}{side}" style="left:{x:.2f}%;top:{y:.2f}%;--d:{600+i*140}ms" aria-label="{lab}"><span class="dot"></span><span class="pl">{lab}</span>{f'<span class="card"><b class="ct">{lab}</b><ul>{li}</ul></span>' if li else ''}</button>'
 il,it,iw,ih=-x0/cw*100,-y0/ch*100,WW/cw*100,HH/ch*100
 frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
         <div class="xmap-bg" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" data-svg="/mockups/maps/world-engraved.svg"></div>
