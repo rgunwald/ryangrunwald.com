@@ -22,8 +22,8 @@
 .tls-bar.short .lab { position: absolute; left: calc(100% + 7px); top: 0; color: var(--t-ink); font-weight: 600; overflow: visible; }
 .tls-bar.short.lft .lab { left: auto; right: calc(100% + 7px); }
 .tls-bar:hover, .tls-bar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--t-bg), 0 0 0 3px var(--t-ink); }
-.tls-tip { position: fixed; z-index: 50; max-width: 260px; padding: 10px 12px; background: var(--t-ink); color: #fff; font-size: 12px; line-height: 1.45; pointer-events: none; opacity: 0; transition: opacity .15s; }
-.tls-tip b { display: block; font-size: 13px; } .tls-tip i { display: block; font-style: normal; opacity: .7; margin-top: 2px; }
+.tls-tip { position: fixed; z-index: 200; max-width: 260px; padding: 10px 12px; background: var(--t-ink, #111827); color: #fff; font: 12px/1.45 "IBM Plex Sans", system-ui, sans-serif; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.tls-tip b { display: block; font-size: 13px; color: #fff; } .tls-tip i { display: block; font-style: normal; opacity: .7; margin-top: 2px; }
 .tls-tip.on { opacity: 1; }
 .tls-fade { position: absolute; top: 0; bottom: 30px; left: var(--lane); width: 56px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--t-bg), transparent); transition: opacity .3s; }
 .tls.at-start .tls-fade { opacity: 0; }
