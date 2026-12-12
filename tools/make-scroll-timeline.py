@@ -5,12 +5,13 @@ NOW_W=300       # width of the Present segment
 ROLES=[ # start, end (None = present), lane, label, title, org, years
  (2011.65,2015.4,'edu','BA &middot; UW&ndash;Madison','BA, Economics &amp; Political Science','University of Wisconsin&ndash;Madison','2011&ndash;2015'),
  (2014.42,2014.66,'pol','Congressional Intern','Congressional Intern','Office of Rep. Paul Ryan','Summer 2014'),
- (2016.95,2022.55,'svc','Mission Crew Commander &middot; Instructor EWO','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group &middot; 119 combat missions','2016&ndash;2022'),
- (2022.55,2024.45,'svc','AFIT Strategic Economics Scholar','Strategic Economics Scholar','Air Force Institute of Technology','2022&ndash;2024'),
+ (2015.5,2016.97,'svc','Undergraduate Flight Training','Undergraduate Flight Training','479th Flying Training Group &middot; NAS Pensacola','July 2015&ndash;December 2016'),
+ (2017.0,2022.55,'svc','Mission Crew Commander &middot; Instructor EWO','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group &middot; 119 combat missions','2016&ndash;2022'),
+ (2022.55,2024.5,'svc','AFIT Strategic Economics Scholar','Strategic Economics Scholar','Air Force Institute of Technology','2022&ndash;July 2024'),
  (2022.65,2024.4,'edu','MPP &middot; Harvard Kennedy School','Master in Public Policy','Harvard Kennedy School','2022&ndash;2024'),
  (2023.0,2023.09,'pol','WI Legislative Fellow','Legislative Fellow','Wisconsin State Legislature','January 2023','lft'),
  (2023.37,2023.66,'pol','AEI','Research Aide, Foreign &amp; Defense Policy','American Enterprise Institute','Summer 2023'),
- (2024.5,None,'svc','[Current role]','[Current role]','U.S. Air Force','2024&ndash;present'),
+ (2024.5,None,'svc','Flight Test EWO','Flight Test EWO','U.S. Air Force','July 2024&ndash;present'),
 ]
 W=(YEND-Y0)*PX+NOW_W
 x=lambda y: W if y is None else (y-Y0)*PX
@@ -22,6 +23,7 @@ def frag():
             a,z,l,lab,t,o,yrs=r[:7]; extra=r[7] if len(r)>7 else ''
             if l!=lane: continue
             L=x(a); Wd=max(x(z)-L,8)
+            if l=='svc': L+=3; Wd-=6   # small gaps between Air Force assignments
             if z is None: Wd-=28
             short=' short' if Wd<len(lab.replace('&middot;','.').replace('&ndash;','-'))*6.6+20 else ''
             now=' now' if z is None else ''

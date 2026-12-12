@@ -56,19 +56,25 @@ for name,(grp,lab) in C.items():
         pt=g.representative_point(); lx,ly=pc(pt.x,pt.y); dx,dy=OFF.get(lab,(0,0))
         labels.append(f'<span class="clab" data-g="{grp}" style="left:{lx+dx:.2f}%;top:{ly+dy:.2f}%">{lab}</span>')
 # US postings as pins with a route
-places=[('wi',-89.40,43.07,'Wisconsin','home',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
- ('pn',-87.22,30.42,'Pensacola','base',[]),
- ('wc',-97.15,31.55,'Waco','base',[]),
- ('az',-110.97,32.22,'Tucson','base',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),
- ('ma',-71.11,42.37,'Cambridge','base',[('2022&ndash;24','MPP &middot; Strategic Economics Scholar','Harvard Kennedy School &amp; AFIT')]),
- ('dc',-77.04,38.90,'Washington','base',[('Summer 2023','Research Aide, Foreign &amp; Defense Policy','American Enterprise Institute')])]
+places=[('wi',-89.40,43.07,'Wisconsin','k-pol',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
+ ('pn',-87.22,30.42,'Pensacola','k-svc',[('2015&ndash;16','Undergraduate Flight Training','479th Flying Training Group')]),
+ ('wc',-97.15,31.55,'Waco','k-svc',[('2024&ndash;','Flight Test EWO','U.S. Air Force')]),
+ ('az',-110.97,32.22,'Tucson','k-svc',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),
+ ('ma',-71.11,42.37,'Cambridge','k-edu',[('2022&ndash;24','MPP &middot; Strategic Economics Scholar','Harvard Kennedy School &amp; AFIT')]),
+ ('dc',-77.04,38.90,'Washington','k-pol',[('Summer 2023','Research Aide, Foreign &amp; Defense Policy','American Enterprise Institute')])]
 pts={k:pc(lo,la) for k,lo,la,*_ in places}
 asp=ch/cw*100
 def arc(a,b,bend=.2):
     (ax,ay),(bx,by)=pts[a],pts[b]; mx,my=(ax+bx)/2,(ay+by)/2; dx,dy=bx-ax,by-ay
     return f'<path class="r-main" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx-dy*bend:.2f} {(my-dx*bend)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
 ORDER=['wi','pn','wc','az','ma','dc']
-arcs=''.join(arc(a,b) for a,b in zip(ORDER,ORDER[1:]))
+# Domestic order: Madison-DC-Madison-Pensacola-Tucson-Cambridge-DC-Cambridge-Waco; each city pair drawn once
+TRAIL=['wi','dc','wi','pn','az','ma','dc','ma','wc']
+EDGES=[]
+for a,b in zip(TRAIL,TRAIL[1:]):
+    if (a,b) not in EDGES and (b,a) not in EDGES: EDGES.append((a,b))
+BEND={('pn','az'):.75,('ma','wc'):.12,('wi','pn'):-.18}
+arcs=''.join(arc(a,b,BEND.get((a,b),.2)) for a,b in EDGES)
 pins=''
 for i,(k,lo,la,lab,kind,items) in enumerate(places):
     x,y=pts[k]; li=''.join(f'<li><i>{yy}</i><b>{r}</b><span>{o}</span></li>' for yy,r,o in items)
@@ -82,7 +88,7 @@ frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
         {"".join(labels)}
         {pins}
       </div>
-      <div class="key xkey"><span><i class="sw c-home"></i>Home &amp; postings</span><span><i class="sw c-svc"></i>Deployments (OIR, OFS, OSS)</span><span><i class="sw c-adv"></i>Advising</span><span><i class="sw c-hks"></i>Harvard Kennedy School travel</span></div>
+      <div class="key xkey"><span><i class="sw c-svc"></i>Deployments</span><span><i class="sw c-adv"></i>Advisory work</span><span><i class="sw c-hks"></i>Academic travel</span></div>
 '''
 
 
@@ -113,7 +119,7 @@ def garc(o,g):
     lift=min(18,abs(dx)*.22)
     return f'<path class="fl c-{G[g][0]}" data-g="{g}" pathLength="1" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx:.2f} {(my-lift)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
 flines=''.join(garc(ORIG[g],g) for g in order)
-ends=''.join(f'<button class="ge c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
+ends=''.join(f'<button class="ge c-{G[g][0]}{' left' if g=='il' else ''}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
 Cv=f'''<div class="xmap quiet flights" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
 # D: shading + flight lines to each group's anchor, always visible
 Dv=f'''<div class="xmap flights combo" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
