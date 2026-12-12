@@ -32,7 +32,7 @@ def frag():
     grid=''.join(f'<i style="left:{x(y):.0f}px"></i>' for y in years)+f'<i style="left:{x(YEND):.0f}px"></i>'
     axis=''.join(f'<span style="left:{x(y):.0f}px">{y}</span>' for y in years)+f'<span class="now" style="left:{x(YEND)+NOW_W/2:.0f}px">Present</span>'
     return f'''<div class="tls">
-  <div class="tls-lanes"><div>Service</div><div>Education</div><div>Policy</div><div></div></div>
+  <div class="tls-lanes"><div>Air Force Service</div><div>Education</div><div>Research and Policy</div><div></div></div>
   <div class="tls-view" tabindex="0" aria-label="Experience timeline, scroll for earlier years"><div class="tls-in" style="width:{W:.0f}px"><div class="tls-grid">{grid}</div>{"".join(rows)}<div class="tls-axis">{axis}</div></div></div>
   <div class="tls-fade"></div>
   <div class="tls-hint"><button class="back" type="button">&larr; Earlier years</button><button class="fwd" type="button">Back to present &rarr;</button></div>
