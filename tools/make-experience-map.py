@@ -21,7 +21,7 @@ G={ # group: category, tooltip title, detail
  'ofs':('svc',"Operation Freedom's Sentinel",'Combat missions, EC-130H Compass Call'),
  'oss':('svc','Operation Spartan Shield','Deployment, EC-130H Compass Call'),
  'co':('adv','Advising &middot; Colombia','Led an advisory team to the Colombian Air Force Weapons School'),
- 'de':('adv','Advising &middot; Germany',''),
+ 'de':('adv','Exercise &middot; Germany','Coordinated an exercise'),
  'il':('hks','HKS &middot; Israel Trek','ITrek'),
  'id':('hks','HKS &middot; Indonesia',''),
  'bt':('hks','HKS &middot; Bhutan','Institute of Happiness'),
@@ -56,7 +56,7 @@ for name,(grp,lab) in C.items():
         pt=g.representative_point(); lx,ly=pc(pt.x,pt.y); dx,dy=OFF.get(lab,(0,0))
         labels.append(f'<span class="clab" data-g="{grp}" style="left:{lx+dx:.2f}%;top:{ly+dy:.2f}%">{lab}</span>')
 # US postings as pins with a route
-places=[('wi',-89.40,43.07,'Wisconsin','k-pol',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
+places=[('wi',-89.40,43.07,'Wisconsin','k-split',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('College','Research Interviewer','UW&ndash;Madison Survey Center'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
  ('pn',-87.22,30.42,'Pensacola','k-svc',[('2015&ndash;16','Undergraduate Flight Training','479th Flying Training Group')]),
  ('wc',-97.15,31.55,'Waco','k-svc',[('2024&ndash;','Flight Test EWO','U.S. Air Force')]),
  ('az',-110.97,32.22,'Tucson','k-svc',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),
@@ -70,10 +70,12 @@ def arc(a,b,bend=.2):
 ORDER=['wi','pn','wc','az','ma','dc']
 # Domestic order: Madison-DC-Madison-Pensacola-Tucson-Cambridge-DC-Cambridge-Waco; each city pair drawn once
 TRAIL=['wi','dc','wi','pn','az','ma','dc','ma','wc']
+EXTRA=[('ma','wi')]   # Cambridge-Wisconsin trip
 EDGES=[]
 for a,b in zip(TRAIL,TRAIL[1:]):
     if (a,b) not in EDGES and (b,a) not in EDGES: EDGES.append((a,b))
-BEND={('pn','az'):.75,('ma','wc'):.12,('wi','pn'):-.18}
+EDGES+=[e for e in EXTRA if e not in EDGES and e[::-1] not in EDGES]
+BEND={('ma','wi'):.28,('pn','az'):.75,('ma','wc'):.12,('wi','pn'):-.18}
 arcs=''.join(arc(a,b,BEND.get((a,b),.2)) for a,b in EDGES)
 pins=''
 for i,(k,lo,la,lab,kind,items) in enumerate(places):
@@ -88,7 +90,7 @@ frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
         {"".join(labels)}
         {pins}
       </div>
-      <div class="key xkey"><span><i class="sw c-svc"></i>Deployments</span><span><i class="sw c-adv"></i>Advisory work</span><span><i class="sw c-hks"></i>Academic travel</span></div>
+      <div class="key xkey"><span><i class="sw c-svc"></i>Deployments</span><span><i class="sw c-adv"></i>Partner engagement</span><span><i class="sw c-hks"></i>Academic travel</span></div>
 '''
 
 
