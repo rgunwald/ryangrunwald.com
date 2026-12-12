@@ -39,15 +39,21 @@
 .xmap .fls .fl { fill: none; vector-effect: none; stroke-width: .13; stroke-linecap: round; opacity: .3; transition: opacity .25s, stroke-width .25s; }
 .xmap .fls .fl.c-svc { stroke: #2b4f8e; } .xmap .fls .fl.c-adv { stroke: #b4332b; } .xmap .fls .fl.c-hks { stroke: #3f97d0; }
 .xmap.hov .fls .fl:not(.on) { opacity: .08; }
-.xmap .fls .fl.on { opacity: 1; stroke-width: .2; stroke-dasharray: 1 1; animation: fl-draw .9s cubic-bezier(.45,.05,.25,1) both; }
+.xmap .fls .fl.on { opacity: 1; stroke-width: .2; stroke-dasharray: 1 1; animation: fl-draw .6s cubic-bezier(.45,.05,.25,1) both; }
 @keyframes fl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .xmap .ge { position: absolute; z-index: 5; width: 0; height: 0; border: 0; padding: 0; background: none; cursor: default; font: inherit; }
 .xmap .ge i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid currentColor; box-sizing: border-box; transition: background .2s; }
 .xmap .ge i::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; }
 .xmap .ge.c-svc { color: #2b4f8e; } .xmap .ge.c-adv { color: #b4332b; } .xmap .ge.c-hks { color: #3f97d0; }
 .xmap .ge span { position: absolute; left: 9px; top: -8px; font: 600 10.5px "IBM Plex Sans", sans-serif; letter-spacing: .06em; color: #111827; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
-.xmap .ge.on i { background: currentColor; transition-delay: .75s; }
-.xmap .ge.on i::after { animation: ge-ping .9s ease-out .8s; }
+.xmap .ge.on i { background: currentColor; transition-delay: .5s; }
+.xmap .ge.on i::after { animation: ge-ping .8s ease-out .55s; }
 @keyframes ge-ping { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.8); } }
 .xmap.flights .clab { display: none; }
 @media (prefers-reduced-motion: reduce) { .xmap .fls .fl.on { animation: none; stroke-dasharray: none; } .xmap .ge.on i::after { animation: none; } }
+
+.xmap .ge.left span { left: auto; right: 9px; }
+/* Pins take the timeline colour of what predominated in each city */
+.xmap .pin.k-svc .dot { background: #2b4f8e; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #2b4f8e; }
+.xmap .pin.k-pol .dot { background: #b4332b; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #b4332b; }
+.xmap .pin.k-edu .dot { background: #3f97d0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #3f97d0; }
