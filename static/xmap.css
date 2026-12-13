@@ -14,6 +14,7 @@
 .xkey .c-home { background: rgba(43,79,142,.14); border: 1px solid rgba(43,79,142,.5); } .xkey .c-svc { background: #2b4f8e; } .xkey .c-adv { background: var(--adv, #3f7f68); } .xkey .c-hks { background: #3f97d0; }
 .xtip { position: fixed; z-index: 60; max-width: 260px; padding: 10px 12px; background: #111827; color: #fff; font: 12px/1.45 "IBM Plex Sans", sans-serif; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .xtip b { display: block; font-size: 13px; }
+.xtip img { display: block; width: 236px; height: 152px; object-fit: cover; margin: 0 0 8px; }
 .xtip.on { opacity: 1; }
 
 /* Shared map frame, pins and US route (pages may override). */
