@@ -4,7 +4,9 @@
     var view = root.querySelector(".tls-view");
     var tip = document.createElement("div"); tip.className = "tls-tip"; document.body.appendChild(tip);
     function edge() { root.classList.toggle("at-start", view.scrollLeft < 8); }
-    function toEnd() { view.scrollLeft = view.scrollWidth; edge(); }
+    function toEnd() { var now = root.querySelector(".tls-axis .now"), w = view.clientWidth;
+      // Narrow screens: end just past the start of "Present" so the latest bars show, not an empty stretch.
+      view.scrollLeft = (now && w < 420) ? now.offsetLeft - 90 - w : view.scrollWidth; edge(); }
     toEnd(); window.addEventListener("load", toEnd); window.addEventListener("resize", edge);
     view.addEventListener("scroll", edge, { passive: true });
     // vertical wheel scrolls the timeline sideways only while it can move
