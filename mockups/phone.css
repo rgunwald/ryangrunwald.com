@@ -1,0 +1,90 @@
+/* Phone-tailored layout for the Hybrid page (under 700px). Desktop is untouched. */
+.mbar, .dots { display: none; }
+@media (max-width: 700px) {
+  body { font-size: 16.5px; }
+  /* Header: name, then section chips */
+  .top { padding: 16px 0 12px; }
+  .top .name { font-size: 20px; }
+  .top nav, .mbar nav { gap: 8px; overflow-x: auto; scrollbar-width: none; letter-spacing: .06em; font-size: 11.5px; }
+  .top nav::-webkit-scrollbar, .mbar nav::-webkit-scrollbar { display: none; }
+  .top nav a, .mbar nav a { flex: none; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); }
+  .top nav a::after, .mbar nav a::after { display: none; }
+  .mbar nav a.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* Condensed bar that slides in once the header scrolls away */
+  .mbar { display: flex; flex-direction: column; gap: 8px; position: fixed; z-index: 300; left: 0; right: 0; top: 0; padding: 10px 20px 10px;
+    background: color-mix(in srgb, var(--paper) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule); transform: translateY(-110%); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .mbar.on { transform: none; box-shadow: 0 8px 20px -16px rgba(17,24,39,.5); }
+  .mbar .name { font: 700 16px/1.2 "Source Serif 4", serif; }
+  .mbar nav { display: flex; font-family: "IBM Plex Sans", sans-serif; font-weight: 500; text-transform: uppercase; color: var(--muted); }
+  section { scroll-margin-top: 92px; }
+
+  /* Hero: framed photo beside the stacked kicker, then headline and two equal buttons */
+  .hero { display: grid; grid-template-columns: 104px 1fr; grid-template-areas: "card kick" "h1 h1" "dek dek" "cta cta"; column-gap: 18px; row-gap: 0; padding: 28px 0 36px; align-items: end; }
+  .hero > div:first-child { display: contents; }
+  .hero .card { grid-area: card; max-width: none; padding: 5px 5px 6px; }
+  .hero .card::before { inset: 2px; }
+  .hero .kicker { grid-area: kick; align-self: end; padding: 0 0 4px; border-top: 0; font-size: 11.5px; line-height: 1.75; letter-spacing: .16em; }
+  .hero .kicker .sep { display: none; }
+  .hero .kicker span:not(.sep) { display: block; }
+  .hero .kicker::before { content: ""; display: block; width: 28px; height: 2px; background: var(--red); margin-bottom: 10px; }
+  .hero h1 { grid-area: h1; margin-top: 24px; font-size: 29px; line-height: 1.16; }
+  .hero .dek { grid-area: dek; margin-top: 14px; font-size: 16.5px; line-height: 1.55; }
+  .hero .cta { grid-area: cta; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .hero .cta a { text-align: center; padding: 13px 10px; }
+
+  /* Focus areas as a 2x2 grid */
+  .strip .wrap { grid-template-columns: 1fr 1fr; padding: 0; }
+  .strip a, .strip a + a { padding: 16px 16px 15px 20px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .strip a:nth-child(2n) { border-right: 0; padding-left: 16px; padding-right: 20px; }
+  .strip a:nth-child(n+3) { border-bottom: 0; }
+  .strip .label { display: none; }
+  .strip h3 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .strip p { font-size: 12.5px; line-height: 1.4; margin-top: 4px; }
+
+  /* About: label sits on the rule above the text */
+  section { padding-top: 48px; }
+  .about { display: block; }
+  .about .label { display: block; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: 12px; color: var(--ink); }
+
+  /* Section headers */
+  .sh { margin-bottom: 18px; padding-bottom: 8px; flex-wrap: nowrap; }
+  .sh h2 { font-size: 22px; }
+  .sh a { font-size: 13px; white-space: nowrap; }
+  .slide-ctl { display: none !important; }
+
+  /* Writing: swipeable cards with page dots */
+  .slider { grid-auto-columns: 84% !important; --sgap: 12px; padding: 4px 20px 16px !important; margin: -4px -20px -16px !important; scroll-padding-left: 20px; }
+  .pub { padding: 20px 18px 18px; }
+  .pub h3 { font-size: 18.5px; }
+  .pub p { font-size: 14px; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: var(--rule); transition: width .25s, background .25s; }
+  .dots button.on { width: 20px; background: var(--ink); }
+
+  /* Experience */
+  .xp-tl { margin: 4px 0 8px; }
+  .xmap-h { font-size: 18px; margin-top: 26px; }
+
+  /* Contact first, as a list of tappable rows; GW as a slim card under it */
+  .split { display: flex; flex-direction: column; gap: 14px; }
+  .contact { order: -1; padding: 24px 20px 10px; }
+  .contact h3 { font-size: 24px; }
+  .contact .links { flex-direction: column; gap: 0; margin-top: 14px; font-size: 15px; }
+  .contact .links a { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .contact .links a:last-child { border-bottom: 0; }
+  .contact .links a::after { content: "\203A"; margin-left: auto; font-size: 20px; line-height: 1; color: var(--muted); }
+  .contact .links .ico { width: 18px; height: 18px; }
+  .gw { padding: 18px 20px; }
+  .gw h3 { font-size: 19px; }
+  .gw p { font-size: 14px; }
+
+  footer { margin-top: 48px; padding-bottom: 40px; }
+  footer .wrap { gap: 6px; font-size: 11.5px; line-height: 1.5; }
+}
+@media (max-width: 700px) {
+  .top nav a, .mbar nav a { padding: 6px 10px; letter-spacing: .04em; }
+  .xp-map { margin-bottom: 0; }
+  .xkey { margin-bottom: 0; }
+}

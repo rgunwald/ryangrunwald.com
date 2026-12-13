@@ -39,6 +39,17 @@ def frag():
   <div class="tls-view" tabindex="0" aria-label="Experience timeline, scroll for earlier years"><div class="tls-in" style="width:{W:.0f}px"><div class="tls-grid">{grid}</div>{"".join(rows)}<div class="tls-axis">{axis}</div></div></div>
   <div class="tls-fade"></div>
   <div class="tls-hint"><button class="back" type="button">&larr; Earlier years</button><button class="fwd" type="button">Back to present &rarr;</button></div>
-</div>'''
+</div>'''+tlv()
+def tlv():
+    # Phone layout: a vertical list, newest first, colored by lane (shown under 700px instead of the scroller)
+    LN={'svc':'Air Force Service','edu':'Education','pol':'Research and Policy'}
+    items=''
+    for r in sorted(ROLES,key=lambda r:-r[0]):
+        a,z,l,lab,t,o,yrs=r[:7]
+        s0=int(a); s1='Present' if z is None else int(z-0.01)
+        span=f'{s0}' if s1==s0 else f'{s0}&ndash;{s1}'
+        items+=f'<li class="{l}"><span class="y">{span}</span><div><b>{t}</b><span class="o">{o}</span></div></li>'
+    key=''.join(f'<span class="{k}"><i></i>{v}</span>' for k,v in LN.items())
+    return f'\n<div class="tlv"><div class="tlv-key">{key}</div><ol>{items}</ol></div>'
 open('/home/user/ryangrunwald.com/mockups/tlscroll-fragment.html','w').write(frag())
 print('width',W)
