@@ -50,6 +50,8 @@ def tlv():
         span=f'{s0}' if s1==s0 else f'{s0}&ndash;{s1}'
         items+=f'<li class="{l}"><span class="y">{span}</span><div><b>{t}</b><span class="o">{o}</span></div></li>'
     key=''.join(f'<span class="{k}"><i></i>{v}</span>' for k,v in LN.items())
-    return f'\n<div class="tlv"><div class="tlv-key">{key}</div><ol>{items}</ol></div>'
+    more=len(ROLES)-5
+    btn=f'<button class="tlv-more" type="button" aria-expanded="false" onclick="var t=this.parentNode;t.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',t.classList.contains(\'open\'))"><span class="a">Show {more} earlier roles</span><span class="b">Show fewer</span></button>'
+    return f'\n<div class="tlv"><div class="tlv-key">{key}</div><ol>{items}</ol>{btn}</div>'
 open('/home/user/ryangrunwald.com/mockups/tlscroll-fragment.html','w').write(frag())
 print('width',W)
