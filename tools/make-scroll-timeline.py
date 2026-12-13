@@ -4,6 +4,7 @@ Y0,YEND=2011,2024.5   # "Present" segment starts at YEND
 NOW_W=300       # width of the Present segment
 ROLES=[ # start, end (None = present), lane, label, title, org, years
  (2011.65,2015.4,'edu','BA &middot; UW&ndash;Madison','BA, Economics &amp; Political Science','University of Wisconsin&ndash;Madison','2011&ndash;2015'),
+ (2013.25,2013.62,'pol','Survey Center','Research Interviewer','UW&ndash;Madison Survey Center','April&ndash;August 2013'),
  (2014.42,2014.66,'pol','Congressional Intern','Congressional Intern','Office of Rep. Paul Ryan','Summer 2014'),
  (2015.5,2016.97,'svc','Undergraduate Flight Training','Undergraduate Flight Training','479th Flying Training Group &middot; NAS Pensacola','July 2015&ndash;December 2016'),
  (2017.0,2022.55,'svc','Mission Crew Commander &middot; Instructor EWO','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group &middot; 119 combat missions','2016&ndash;2022'),

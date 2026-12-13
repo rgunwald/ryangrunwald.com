@@ -22,16 +22,18 @@ G={ # group: category, tooltip title, detail
  'oss':('svc','Operation Spartan Shield','Deployment, EC-130H Compass Call'),
  'co':('adv','Advising &middot; Colombia','Led an advisory team to the Colombian Air Force Weapons School'),
  'de':('adv','Exercise &middot; Germany','Coordinated an exercise'),
+ 'it':('adv','Foreign Military Sales &middot; Italy',''),
  'il':('hks','HKS &middot; Israel Trek','ITrek'),
  'id':('hks','HKS &middot; Indonesia',''),
  'bt':('hks','HKS &middot; Bhutan','Institute of Happiness'),
+ 'cn':('hks','Student Ambassadors &middot; China','People to People Student Ambassadors, 2008'),
 }
 C={ # Natural Earth name: (group or None for home, label)
  'United States of America':(None,None),
  'Iraq':('oir','Iraq'),'Syria':('oir','Syria'),'Kuwait':('oir','Kuwait'),
  'Afghanistan':('ofs','Afghanistan'),'Yemen':('ofs','Yemen'),'Djibouti':('ofs','Djibouti'),'Somalia':('ofs','Somalia'),'Somaliland':('ofs',None),
  'United Arab Emirates':('oss','UAE'),'Qatar':('oss','Qatar'),'Saudi Arabia':('oss','Saudi Arabia'),
- 'Colombia':('co','Colombia'),'Germany':('de','Germany'),
+ 'Colombia':('co','Colombia'),'Germany':('de','Germany'),'Italy':('it','Italy'),'China':('cn','China'),
  'Israel':('il','Israel'),'Indonesia':('id','Indonesia'),'Bhutan':('bt','Bhutan'),
 }
 OFF={'Kuwait':(1.2,-0.6),'Syria':(-1.0,-2.4),'Iraq':(1.4,1.6),'Israel':(-2.6,0.8),'Qatar':(0.6,-1.6),'UAE':(1.8,0.4),'Djibouti':(-2.4,0.2),'Yemen':(0,0.6)}
@@ -56,7 +58,7 @@ for name,(grp,lab) in C.items():
         pt=g.representative_point(); lx,ly=pc(pt.x,pt.y); dx,dy=OFF.get(lab,(0,0))
         labels.append(f'<span class="clab" data-g="{grp}" style="left:{lx+dx:.2f}%;top:{ly+dy:.2f}%">{lab}</span>')
 # US postings as pins with a route
-places=[('wi',-89.40,43.07,'Wisconsin','k-split',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('College','Research Interviewer','UW&ndash;Madison Survey Center'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
+places=[('wi',-89.40,43.07,'Wisconsin','k-split',[('2011&ndash;15','BA, Economics &amp; Political Science','UW&ndash;Madison'),('2013','Research Interviewer','UW&ndash;Madison Survey Center'),('2014','Congressional Intern','Office of Rep. Paul Ryan'),('Jan 2023','Legislative Fellow','Wisconsin State Legislature')]),
  ('pn',-87.22,30.42,'Pensacola','k-svc',[('2015&ndash;16','Undergraduate Flight Training','479th Flying Training Group')]),
  ('wc',-97.15,31.55,'Waco','k-svc',[('2024&ndash;','Flight Test EWO','U.S. Air Force')]),
  ('az',-110.97,32.22,'Tucson','k-svc',[('2016&ndash;22','Mission Crew Commander &amp; Instructor EWO','55th Electronic Combat Group')]),
@@ -83,14 +85,15 @@ for i,(k,lo,la,lab,kind,items) in enumerate(places):
     side=' left' if k in ('az','wc','wi') else ''
     pins+=f'<button class="pin {kind}{side}" style="left:{x:.2f}%;top:{y:.2f}%;--d:{600+i*140}ms" aria-label="{lab}"><span class="dot"></span><span class="pl">{lab}</span>{f'<span class="card"><b class="ct">{lab}</b><ul>{li}</ul></span>' if li else ''}</button>'
 il,it,iw,ih=-x0/cw*100,-y0/ch*100,WW/cw*100,HH/ch*100
-frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
+frag=f'''<h3 class="xmap-h">Worldwide Perspectives</h3>
+      <div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
         <div class="xmap-bg" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" data-svg="/mockups/maps/world-engraved.svg"></div>
         <svg class="xmap-c" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" viewBox="0 0 {WW} {HH}" preserveAspectRatio="none">{"".join(paths)}</svg>
         <svg class="routes" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}</svg>
         {"".join(labels)}
         {pins}
       </div>
-      <div class="key xkey"><span><i class="sw c-svc"></i>Deployments</span><span><i class="sw c-adv"></i>Partner engagement</span><span><i class="sw c-hks"></i>Academic travel</span></div>
+      <div class="key xkey"><span><i class="sw c-svc"></i>Deployments</span><span><i class="sw c-adv"></i>Partner engagement</span><span><i class="sw c-hks"></i>Academic exchanges</span></div>
 '''
 
 
@@ -98,8 +101,8 @@ frag=f'''<div class="xmap" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">
 MEMBERS={}
 for name,(grp,lab) in C.items():
     if grp and lab: MEMBERS.setdefault(grp,[]).append(lab)
-ANCHOR={'oir':'Iraq','ofs':'Afghanistan','oss':'Saudi Arabia','co':'Colombia','de':'Germany','il':'Israel','id':'Indonesia','bt':'Bhutan'}
-SHORT={'oir':'OIR','ofs':'OFS','oss':'OSS','co':'Colombia','de':'Germany','il':'Israel','id':'Indonesia','bt':'Bhutan'}
+ANCHOR={'oir':'Iraq','ofs':'Afghanistan','oss':'Saudi Arabia','co':'Colombia','de':'Germany','il':'Israel','id':'Indonesia','bt':'Bhutan','it':'Italy','cn':'China'}
+SHORT={'oir':'OIR','ofs':'OFS','oss':'OSS','co':'Colombia','de':'Germany','il':'Israel','id':'Indonesia','bt':'Bhutan','it':'Italy','cn':'China'}
 apt={}
 for grp,cn in ANCHOR.items():
     q=shape(feats[cn]['geometry']).representative_point(); apt[grp]=pc(q.x,q.y)
@@ -107,7 +110,7 @@ base_bg=f'<div class="xmap-bg" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f
 csvg=f'<svg class="xmap-c" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;height:{ih:.2f}%" viewBox="0 0 {WW} {HH}" preserveAspectRatio="none">{"".join(paths)}</svg>'
 usroute=f'<svg class="routes" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}</svg>'
 # B: numbered markers + legend list
-order=['oir','ofs','oss','co','de','il','id','bt']
+order=['oir','ofs','oss','co','de','it','il','id','bt','cn']
 marks=''.join(f'<button class="gm c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><span>{i+1}</span></button>' for i,g in enumerate(order))
 lis=''
 for cat,title in [('svc','Deployments'),('adv','Advising'),('hks','HKS travel')]:
@@ -115,7 +118,7 @@ for cat,title in [('svc','Deployments'),('adv','Advising'),('hks','HKS travel')]
     lis+=f'<div><h4>{title}</h4><ol>{items}</ol></div>'
 B=f'''<div class="mapB"><div class="xmap quiet" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}{usroute}{"".join(labels)}{marks}{pins}</div><aside class="mlist">{lis}</aside></div>'''
 # C: flight lines from the base each trip started from
-ORIG={'oir':'az','ofs':'az','oss':'az','co':'az','de':'az','il':'ma','id':'ma','bt':'ma'}
+ORIG={'oir':'az','ofs':'az','oss':'az','co':'az','de':'az','it':'wc','cn':'wi','il':'ma','id':'ma','bt':'ma'}
 def garc(o,g):
     (ax,ay)=pts[o]; (bx,by)=apt[g]; mx,my=(ax+bx)/2,(ay+by)/2; dx=bx-ax
     lift=min(18,abs(dx)*.22)
@@ -141,7 +144,7 @@ open(ROOT+'maps/index.html','w').write(page)
 print('compare page ok')
 
 # ---------------- Chosen map (shading with routes) -> fragment, spliced into pages ----------------
-final=Dv+"\n      "+key
+final='<h3 class="xmap-h">Worldwide Perspectives</h3>\n      '+Dv+"\n      "+key
 open(ROOT+'xmap-fragment.html','w').write(final)
 tls=open(ROOT+'tlscroll-fragment.html').read()
 def put(s,tag,body):

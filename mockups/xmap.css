@@ -58,3 +58,4 @@
 .xmap .pin.k-pol .dot { background: #b4332b; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #b4332b; }
 .xmap .pin.k-edu .dot { background: #3f97d0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #3f97d0; }
 .xmap .pin.k-split .dot { background: linear-gradient(90deg, #b4332b 50%, #3f97d0 50%); box-shadow: 0 0 0 2px #fff, -1px 0 0 3px #b4332b, 1px 0 0 3px #3f97d0; }
+.xmap-h { font-size: 19px; font-weight: 600; line-height: 1.3; margin: 0 0 14px; }
