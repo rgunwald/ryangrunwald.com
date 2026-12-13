@@ -16,9 +16,12 @@ cw,ch=x1-x0,y1-y0
 pc=lambda lon,lat:((P(lon,lat)[0]-x0)/cw*100,(P(lon,lat)[1]-y0)/ch*100)
 
 IMG={'oss':'oss','id':'id','bt':'bt','co':'co'}  # tooltip photos in mockups/img/xmap/
+KICK={'svc':'Deployment','adv':'Partner engagement','hks':'Academic exchange'}
 def TIP(g):
-    img=f'&lt;img src=&quot;/mockups/img/xmap/{IMG[g]}.jpg&quot; alt=&quot;&quot;&gt;' if g in IMG else ''
-    return (img+f'&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}').replace("'",'&#39;')
+    cat,title,det=G[g]
+    fig=f'<figure><img src="/mockups/img/xmap/{IMG[g]}.jpg" alt=""></figure>' if g in IMG else ''
+    h=f'<div class="xt c-{cat}">{fig}<div class="tx"><span class="k">{KICK[cat]}</span><b>{title}</b>'+(f'<span class="d">{det}</span>' if det else '')+'</div></div>'
+    return h.replace('<','&lt;').replace('>','&gt;').replace('"','&quot;').replace("'",'&#39;')
 # Highlighted countries grouped by what they were part of. Hovering one lights the whole group.
 G={ # group: category, tooltip title, detail
  'oir':('svc','Operation Inherent Resolve','Combat missions, EC-130H Compass Call'),
