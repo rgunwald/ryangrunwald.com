@@ -88,3 +88,7 @@
   .xp-map { margin-bottom: 0; }
   .xkey { margin-bottom: 0; }
 }
+@media (max-width: 700px) {
+  .hero .dek { font-size: 17px; }
+  .about .body { font-size: 16px; line-height: 1.6; }
+}
