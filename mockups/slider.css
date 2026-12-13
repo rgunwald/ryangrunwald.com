@@ -12,3 +12,7 @@
   font: 500 15px/1 "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; opacity: .75; transition: opacity .2s, background .2s, color .2s; }
 .slide-ctl button:hover:not(:disabled) { opacity: 1; background: var(--ink, #111); color: var(--paper, #fff); border-color: var(--ink, #111); }
 .slide-ctl button:disabled { opacity: .22; cursor: default; }
+@media (max-width: 560px) {
+  .sh:has(.sh-r) { flex-wrap: wrap; row-gap: 10px; }
+  .sh-r { gap: 14px; }
+}

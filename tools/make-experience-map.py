@@ -148,7 +148,7 @@ open(ROOT+'maps/index.html','w').write(page)
 print('compare page ok')
 
 # ---------------- Chosen map (shading with routes) -> fragment, spliced into pages ----------------
-final='<h3 class="xmap-h">Worldwide Perspectives</h3>\n      '+Dv+"\n      "+key
+final='<h3 class="xmap-h">Worldwide Perspectives</h3>\n      <div class="xmap-sc">'+Dv+'</div>\n      <p class="xmap-hint">Swipe to see the rest of the map &rarr;</p>\n      '+key
 open(ROOT+'xmap-fragment.html','w').write(final)
 tls=open(ROOT+'tlscroll-fragment.html').read()
 def put(s,tag,body):

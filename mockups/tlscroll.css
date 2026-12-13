@@ -37,3 +37,7 @@
 @keyframes tls-grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (max-width: 700px) { .tls { --lane: 84px; } }
 @media (prefers-reduced-motion: reduce) { .tls-bar, .tls.in .tls-bar { clip-path: none; animation: none; } }
+@media (max-width: 560px) {
+  .tls { --lane: 74px; }
+  .tls-lanes div { font-size: 9.5px; letter-spacing: .08em; padding-right: 6px; }
+}

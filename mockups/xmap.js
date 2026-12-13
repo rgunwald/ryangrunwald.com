@@ -10,9 +10,16 @@
         var g = el.getAttribute("data-g");
         el.addEventListener("mouseenter", function () { set(g, true); var t = el.getAttribute("data-tip"); if (t) { tip.innerHTML = t; tip.classList.add("on"); } });
         el.addEventListener("mousemove", function (e) { tip.style.left = Math.min(e.clientX + 14, innerWidth - 272) + "px"; var y = e.clientY - tip.offsetHeight - 12; tip.style.top = (y < 8 ? e.clientY + 18 : y) + "px"; });
-        el.addEventListener("mouseleave", function () { set(g, false); tip.classList.remove("on"); });
+        el.addEventListener("mouseleave", function () { if (tip.pinned) return; set(g, false); tip.classList.remove("on"); });
+        // Touch screens: a tap shows the tooltip at the tap point; tapping elsewhere hides it.
+        el.addEventListener("click", function (e) { if (e.pointerType === "mouse") return;
+          e.stopPropagation(); tip.pinned = true; document.querySelectorAll(".xmap .on").forEach(function (n) { n.classList.remove("on"); }); set(g, true);
+          var t = el.getAttribute("data-tip"); if (!t) return; tip.innerHTML = t; tip.classList.add("on");
+          tip.style.left = Math.max(8, Math.min(e.clientX - 130, innerWidth - 268)) + "px";
+          var y = e.clientY - tip.offsetHeight - 14; tip.style.top = (y < 8 ? e.clientY + 18 : y) + "px"; });
       });
     });
   }
+  document.addEventListener("click", function () { var t = document.querySelector(".xtip.on"); if (t) { t.pinned = false; t.classList.remove("on"); document.querySelectorAll(".xmap.hov").forEach(function (m) { m.classList.remove("hov"); m.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); }); }); } });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

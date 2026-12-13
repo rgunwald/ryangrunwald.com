@@ -60,3 +60,12 @@
 .xmap .pin.k-edu .dot { background: #3f97d0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #3f97d0; }
 .xmap .pin.k-split .dot { background: linear-gradient(90deg, #b4332b 50%, #3f97d0 50%); box-shadow: 0 0 0 2px #fff, -1px 0 0 3px #b4332b, 1px 0 0 3px #3f97d0; }
 .xmap-h { font-size: 19px; font-weight: 600; line-height: 1.3; margin: 48px 0 14px; }
+/* Phones: the map keeps a readable size and scrolls sideways inside its frame. */
+.xmap-hint { display: none; }
+@media (max-width: 700px) {
+  .xmap-sc { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; border: 1px solid #111827; }
+  .xmap-sc .xmap { width: 860px; border: 0; }
+  .xkey { row-gap: 8px; }
+  .xmap-hint { display: block; margin: 8px 0 0; font: 500 12px "IBM Plex Sans", sans-serif; color: #5b6472; }
+  .xmap-h { margin-top: 40px; }
+}
