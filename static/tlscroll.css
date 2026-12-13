@@ -2,7 +2,7 @@
 .tls { --lane: 120px; --c-svc: #2b4f8e; --c-edu: #3f97d0; --c-pol: #b4332b; --t-ink: #111827; --t-muted: #5b6472; --t-rule: #dde1e7; --t-bg: #fff;
   position: relative; display: grid; grid-template-columns: var(--lane) 1fr; font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .tls-lanes { position: relative; z-index: 2; background: var(--t-bg); border-right: 1px solid var(--t-rule); }
-.tls-lanes div { height: 40px; display: flex; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--t-muted); border-bottom: 1px solid var(--t-rule); }
+.tls-lanes div { height: 40px; display: flex; align-items: center; line-height: 1.25; padding-right: 10px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--t-muted); border-bottom: 1px solid var(--t-rule); }
 .tls-lanes div:last-child { border-bottom: 0; height: 30px; }
 .tls-view { position: relative; overflow-x: auto; overflow-y: visible; scrollbar-width: thin; cursor: grab; scroll-behavior: auto; padding-top: 0; }
 .tls-view.drag { cursor: grabbing; user-select: none; }
@@ -22,8 +22,8 @@
 .tls-bar.short .lab { position: absolute; left: calc(100% + 7px); top: 0; color: var(--t-ink); font-weight: 600; overflow: visible; }
 .tls-bar.short.lft .lab { left: auto; right: calc(100% + 7px); }
 .tls-bar:hover, .tls-bar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--t-bg), 0 0 0 3px var(--t-ink); }
-.tls-tip { position: fixed; z-index: 50; max-width: 260px; padding: 10px 12px; background: var(--t-ink); color: #fff; font-size: 12px; line-height: 1.45; pointer-events: none; opacity: 0; transition: opacity .15s; }
-.tls-tip b { display: block; font-size: 13px; } .tls-tip i { display: block; font-style: normal; opacity: .7; margin-top: 2px; }
+.tls-tip { position: fixed; z-index: 200; max-width: 260px; padding: 10px 12px; background: var(--t-ink, #111827); color: #fff; font: 12px/1.45 "IBM Plex Sans", system-ui, sans-serif; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.tls-tip b { display: block; font-size: 13px; color: #fff; } .tls-tip i { display: block; font-style: normal; opacity: .7; margin-top: 2px; }
 .tls-tip.on { opacity: 1; }
 .tls-fade { position: absolute; top: 0; bottom: 30px; left: var(--lane); width: 56px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--t-bg), transparent); transition: opacity .3s; }
 .tls.at-start .tls-fade { opacity: 0; }
