@@ -15,6 +15,10 @@ x0,y0=P(-128,60); x1,y1=P(146,-14)          # crop: Pacific coast of the US to I
 cw,ch=x1-x0,y1-y0
 pc=lambda lon,lat:((P(lon,lat)[0]-x0)/cw*100,(P(lon,lat)[1]-y0)/ch*100)
 
+IMG={'oss':'oss','id':'id','bt':'bt','co':'co'}  # tooltip photos in mockups/img/xmap/
+def TIP(g):
+    img=f'&lt;img src=&quot;/mockups/img/xmap/{IMG[g]}.jpg&quot; alt=&quot;&quot;&gt;' if g in IMG else ''
+    return (img+f'&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}').replace("'",'&#39;')
 # Highlighted countries grouped by what they were part of. Hovering one lights the whole group.
 G={ # group: category, tooltip title, detail
  'oir':('svc','Operation Inherent Resolve','Combat missions, EC-130H Compass Call'),
@@ -52,7 +56,7 @@ for name,(grp,lab) in C.items():
     if grp is None:
         paths.append(f'<path class="c-home" d="{d_of(gp)}"/>'); continue
     cat,tt,det=G[grp]
-    tip=f'&lt;b&gt;{tt}&lt;/b&gt;{det}'.replace("'","&#39;")
+    tip=TIP(grp)
     paths.append(f'<path class="c-{cat}" data-g="{grp}" data-tip="{tip}" d="{d_of(gp)}"/>')
     if lab:
         pt=g.representative_point(); lx,ly=pc(pt.x,pt.y); dx,dy=OFF.get(lab,(0,0))
@@ -111,7 +115,7 @@ csvg=f'<svg class="xmap-c" style="left:{il:.2f}%;top:{it:.2f}%;width:{iw:.2f}%;h
 usroute=f'<svg class="routes" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}</svg>'
 # B: numbered markers + legend list
 order=['oir','ofs','oss','co','de','it','il','id','bt','cn']
-marks=''.join(f'<button class="gm c-{G[g][0]}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><span>{i+1}</span></button>' for i,g in enumerate(order))
+marks=''.join(f'<button class="gm c-{G[g][0]}" data-g="{g}" data-tip="{TIP(g)}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><span>{i+1}</span></button>' for i,g in enumerate(order))
 lis=''
 for cat,title in [('svc','Deployments'),('adv','Advising'),('hks','HKS travel')]:
     items=''.join(f'<li data-g="{g}"><span class="n c-{cat}">{order.index(g)+1}</span><span><b>{G[g][1].replace("HKS &middot; ","").replace("Advising &middot; ","")}</b>{"" if len(MEMBERS[g])<2 else "<small>"+", ".join(MEMBERS[g])+"</small>"}</span></li>' for g in order if G[g][0]==cat)
@@ -124,7 +128,7 @@ def garc(o,g):
     lift=min(18,abs(dx)*.22)
     return f'<path class="fl c-{G[g][0]}" data-g="{g}" pathLength="1" d="M{ax:.2f} {ay*asp/100:.2f} Q{mx:.2f} {(my-lift)*asp/100:.2f} {bx:.2f} {by*asp/100:.2f}"/>'
 flines=''.join(garc(ORIG[g],g) for g in order)
-ends=''.join(f'<button class="ge c-{G[g][0]}{' left' if g=='il' else ''}" data-g="{g}" data-tip="&lt;b&gt;{G[g][1]}&lt;/b&gt;{G[g][2]}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
+ends=''.join(f'<button class="ge c-{G[g][0]}{' left' if g=='il' else ''}" data-g="{g}" data-tip="{TIP(g)}" style="left:{apt[g][0]:.2f}%;top:{apt[g][1]:.2f}%"><i></i><span>{SHORT[g]}</span></button>' for g in order)
 Cv=f'''<div class="xmap quiet flights" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
 # D: shading + flight lines to each group's anchor, always visible
 Dv=f'''<div class="xmap flights combo" data-reveal style="aspect-ratio:{cw:.0f}/{ch:.0f}">{base_bg}{csvg}<svg class="routes fls" viewBox="0 0 100 {asp:.2f}" preserveAspectRatio="none">{arcs}{flines}</svg>{"".join(labels)}{ends}{pins}</div>'''
