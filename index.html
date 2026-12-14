@@ -188,6 +188,12 @@
     .glance div { padding: 12px 0; border-bottom: 1px solid var(--rule); }
     .glance dt { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
     .glance dd { margin-top: 3px; font-family: "Source Serif 4", serif; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+    .strip { counter-reset: area; }
+    .strip .strip-h { grid-column: 1 / -1; padding: 14px 0 0; color: var(--ink); }
+    .strip a { counter-increment: area; }
+    .strip a .label { display: flex; align-items: center; gap: 8px; font-size: 0; letter-spacing: 0; }
+    .strip a .label::before { content: counter(area, decimal-leading-zero); font: 600 11px/1 "IBM Plex Sans", sans-serif; letter-spacing: .08em; color: var(--red); }
+    .strip a .label::after { content: ""; height: 1px; width: 28px; background: color-mix(in srgb, var(--red) 35%, transparent); }
   </style>
   <link rel="stylesheet" href="/static/slider.css" />
   <script src="/static/slider.js"></script>
@@ -224,6 +230,7 @@
 
   <div class="strip">
     <div class="wrap">
+      <span class="label strip-h">Focus areas</span>
       <a href="#research" data-reveal><span class="label">Area</span><h3>Defense budgets</h3><p>Spending, readiness, and what China really spends</p></a>
       <a href="#research" data-reveal data-delay="100"><span class="label">Area</span><h3>Industrial policy</h3><p>Manufacturing, supply chains, trade, and talent</p></a>
       <a href="#research" data-reveal data-delay="200"><span class="label">Area</span><h3>Emerging tech</h3><p>Electronic warfare, space, and chips</p></a>
