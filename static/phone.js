@@ -1,20 +1,17 @@
-// Phone extras: condensed header bar with the current section, and page dots under sliders.
+// Phone extras: fixed header with the current section marked, and page dots under sliders.
 document.addEventListener('DOMContentLoaded', () => {
   const head = document.querySelector('header.band'), top = head && head.querySelector('.top');
   if (top) {
-    const bar = document.createElement('div'); bar.className = 'mbar'; bar.setAttribute('aria-hidden', 'true');
-    bar.innerHTML = top.querySelector('.name').outerHTML + top.querySelector('nav').outerHTML;
-    bar.querySelectorAll('a').forEach((a) => a.tabIndex = -1);
-    document.body.appendChild(bar);
-    const links = [...bar.querySelectorAll('nav a')];
+    // On phones the header is fixed (phone.css); reserve its height and mark the section in view.
+    const links = [...top.querySelectorAll('nav a')];
     const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+    const size = () => document.documentElement.style.setProperty('--toph', top.offsetHeight + 'px');
     const tick = () => {
-      bar.classList.toggle('on', head.getBoundingClientRect().bottom < 0);
-      let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+      top.classList.toggle('stuck', scrollY > 4);
+      let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < top.offsetHeight + 40) cur = i; });
       links.forEach((a, i) => a.classList.toggle('on', i === cur));
-      const on = links[cur], nav = on && on.parentNode; if (on && (on.offsetLeft < nav.scrollLeft || on.offsetLeft + on.offsetWidth > nav.scrollLeft + nav.clientWidth)) nav.scrollLeft = on.offsetLeft - 20;
     };
-    addEventListener('scroll', tick, { passive: true }); tick();
+    size(); addEventListener('resize', size); addEventListener('scroll', tick, { passive: true }); tick();
   }
   document.querySelectorAll('.slider').forEach((s) => {
     const n = s.children.length; if (n < 2) return;
