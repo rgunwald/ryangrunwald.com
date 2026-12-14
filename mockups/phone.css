@@ -1,23 +1,19 @@
 /* Phone-tailored layout for the Hybrid page (under 700px). Desktop is untouched. */
-.mbar, .dots { display: none; }
+.dots { display: none; }
 @media (max-width: 700px) {
   body { font-size: 16.5px; }
   /* Header: name, then section chips */
-  .top { padding: 16px 0 12px; }
   .top .name { font-size: 20px; }
-  .top nav, .mbar nav { width: 100%; justify-content: space-between; gap: 0; overflow: visible; font-size: 12px; letter-spacing: .08em; }
-  .top nav a, .mbar nav a { padding: 4px 0; }
-  .mbar nav a.on { color: var(--ink); }
-  .mbar nav a.on::after { transform: scaleX(1); }
+  .top nav { width: 100%; justify-content: space-between; gap: 0; overflow: visible; font-size: 12px; letter-spacing: .08em; }
+  .top nav a { padding: 4px 0; }
+  .top nav a.on { color: var(--ink); }
+  .top nav a.on::after { transform: scaleX(1); }
 
-  /* Condensed bar that slides in once the header scrolls away */
-  .mbar { display: flex; flex-direction: column; gap: 10px; position: fixed; z-index: 300; left: 0; right: 0; top: 0; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 12px;
-    background: var(--paper); border-bottom: 1px solid var(--rule); visibility: hidden; }
-  .mbar.on { visibility: visible; box-shadow: 0 8px 20px -16px rgba(17,24,39,.5); }
-  .mbar .name { font: 700 20px/1.65 "Source Serif 4", serif; letter-spacing: -0.01em; }
-  .mbar nav { display: flex; font-family: "IBM Plex Sans", sans-serif; font-weight: 500; text-transform: uppercase; color: var(--muted); }
-  .mbar nav a { position: relative; }
-  .mbar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  /* The header itself stays fixed at the top; the page scrolls beneath it */
+  .top { position: fixed; z-index: 300; left: 0; right: 0; top: 0; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 12px; background: var(--paper); transition: box-shadow .25s; }
+  .top::after { left: 20px; right: 20px; }
+  .top.stuck { box-shadow: 0 8px 20px -16px rgba(17,24,39,.5); }
+  .band { padding-top: var(--toph, 104px); }
   section { scroll-margin-top: 104px; }
 
   /* Hero: framed photo beside the stacked kicker, then headline and two equal buttons */
