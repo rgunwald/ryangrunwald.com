@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const links = [...bar.querySelectorAll('nav a')];
     const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
     const tick = () => {
-      bar.classList.toggle('on', head.getBoundingClientRect().bottom < 0);
+      bar.classList.toggle('on', top.getBoundingClientRect().top < 0);
       let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
       links.forEach((a, i) => a.classList.toggle('on', i === cur));
       const on = links[cur], nav = on && on.parentNode; if (on && (on.offsetLeft < nav.scrollLeft || on.offsetLeft + on.offsetWidth > nav.scrollLeft + nav.clientWidth)) nav.scrollLeft = on.offsetLeft - 20;
