@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Friends of Ryan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper: #fdfcf9; --card: #fffefb; --ink: #14181f; --muted: #5d6470; --rule: #d9d6cf; --navy: #1f3a5f; --red: #a3312a; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased;
+      display: grid; place-items: center; padding: 24px; }
+    .plate { width: 100%; max-width: 460px; background: var(--card); border: 1px solid var(--ink); padding: 12px; position: relative; }
+    .plate::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--rule); pointer-events: none; }
+    .in { position: relative; padding: 34px 30px 30px; text-align: center; }
+    .kicker { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+    h1 { font-weight: 700; font-size: 34px; letter-spacing: -0.02em; line-height: 1.15; margin-top: 10px; }
+    .rule { height: 3px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 20px auto 22px; width: 64px; }
+    .q { font-size: 19px; line-height: 1.4; color: var(--navy); }
+    .hint { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); margin-top: 8px; }
+    form { margin-top: 22px; display: flex; gap: 8px; }
+    input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 11px 14px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 0; }
+    input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+    button { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; font-weight: 500; padding: 0 18px; border: 1px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; border-radius: 0; }
+    button:hover { background: var(--ink); border-color: var(--ink); }
+    .err { display: none; margin-top: 14px; font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--red); }
+    .err.on { display: block; }
+    .back { display: inline-block; margin-top: 26px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .back:hover { color: var(--ink); border-color: var(--ink); }
+    @media (max-width: 420px) { .in { padding: 26px 16px 22px; } h1 { font-size: 29px; } form { flex-direction: column; } button { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main class="plate">
+    <div class="in">
+      <div class="kicker">Friends &amp; family</div>
+      <h1>Friends of Ryan</h1>
+      <div class="rule"></div>
+      <!-- The trivia question. Its accepted answers are the FRIENDS_ANSWERS setting on Vercel. -->
+      <p class="q">What city did I grow up in?</p>
+      <p class="hint">Answer to come in. Spelling counts, capitals don't.</p>
+      <form method="post" action="unlock" autocomplete="off">
+        <input name="answer" aria-label="Your answer" placeholder="Your answer" autocapitalize="off" spellcheck="false" required autofocus />
+        <button type="submit">Enter</button>
+      </form>
+      <p class="err" id="err">Not quite. Give it another go.</p>
+      <a class="back" href="https://www.ryangrunwald.com">&larr; Back to ryangrunwald.com</a>
+    </div>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get('try') === 'again') document.getElementById('err').classList.add('on');
+  </script>
+</body>
+</html>
