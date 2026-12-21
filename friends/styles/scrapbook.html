@@ -89,6 +89,15 @@
       .shelf { grid-template-columns: 1fr; }
       .sh h2 { font-size: 42px; }
     }
+
+    .fmap .city { fill: #e2725f; stroke: var(--paper); stroke-width: 1.4; cursor: pointer; }
+    .fmap .clab { font-family: "Caveat", cursive; font-size: 22px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; pointer-events: none; }
+    .social { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
+    .social a { position: relative; display: flex; align-items: center; gap: 14px; background: var(--paper); padding: 18px 26px; box-shadow: 0 14px 22px -16px rgba(60,40,10,.5); transform: rotate(-1.5deg); }
+    .social a:nth-child(2) { transform: rotate(1.5deg); }
+    .social a:hover { background: var(--yellow); }
+    .social svg { width: 30px; height: 30px; color: var(--green); }
+    .social span { color: var(--muted); font-size: 15px; } .social b { display: block; font-family: "Caveat"; font-size: 30px; line-height: 1; color: var(--ink); }
   </style>
 </head>
 <body>
@@ -119,7 +128,7 @@
         <div class="stats"><div><b data-count="countries">0</b> countries</div><div><b data-count="states">0</b> of 50 states</div><div><b data-count="pct">0%</b> of the world</div></div>
         <div class="fmap" data-fmap="world"></div>
         <div class="fmap" data-fmap="us"></div>
-        <div class="key"><span><i style="background:var(--lived)"></i>lived there</span><span><i style="background:var(--visit)"></i>visited</span><span><i style="background:var(--passed)"></i>passed through</span></div>
+        <div class="key"><span><i style="background:var(--lived)"></i>lived there</span><span><i style="background:var(--visit)"></i>visited</span><span><i style="background:var(--passed)"></i>passed through</span><span>&#9733; cities I've lived in</span></div>
       </div>
       <p class="names" data-list data-sep=""></p>
     </section>
@@ -142,8 +151,18 @@
         <div class="card"><span class="tape teal"></span><b>Listening</b><p>Check back soon.</p></div>
       </div>
     </section>
+
+    <section class="social-sec">
+      <div class="sh"><h2><span>Say hi!</span></h2></div>
+      <div class="social">
+        <a href="#instagram" data-todo="Instagram link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b>@handle</span></a>
+        <a href="#facebook" data-todo="Facebook link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg><span><b>Facebook</b>Ryan Grunwald</span></a>
+      </div>
+    </section>
   </div>
   <footer><div class="wrap"><span>&copy; 2026 Ryan Grunwald &middot; Please don't share the answer.</span><a href="https://www.ryangrunwald.com">ryangrunwald.com</a></div></footer>
+  <!-- Temporary while picking a style -->
+  <a href="../" style="position:fixed;left:16px;bottom:16px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
   <script src="../where.js"></script>
 </body>
 </html>

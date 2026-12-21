@@ -8,7 +8,7 @@
 (function () {
   var base = new URL('.', document.currentScript.src).href;
   var P = window.PLACES || {};
-  var LBL = { l: 'Lived here', v: 'Visited', p: 'Passed through' };
+  var LBL = { l: 'Lived here', v: 'Visited', p: 'Passed through', c: 'Lived here' };
   function arr(k) { return P[k] || []; }
   function kind(code, all, lived, passed) {
     if (lived.indexOf(code) > -1) return 'l';
@@ -48,7 +48,18 @@
 
     Promise.all([mw ? load(mw, 'map-world.svg') : null, mu ? load(mu, 'map-us.svg') : null]).then(function (svgs) {
       if (svgs[0]) lists.world = mark(svgs[0], 'w-', arr('countries'), arr('livedCountries'), arr('passedCountries'));
+      // Territories drawn like the country they belong to (e.g. Puerto Rico as the US)
+      var partOf = P.partOf || {};
+      Object.keys(partOf).forEach(function (code) {
+        var el = svgs[0] && svgs[0].getElementById('w-' + code), owner = svgs[0] && svgs[0].getElementById('w-' + partOf[code]);
+        if (!el || !owner || !owner.getAttribute('data-k')) return;
+        var k = owner.getAttribute('data-k');
+        el.setAttribute('data-k', k); el.classList.add(k);
+        el.setAttribute('data-n', el.getAttribute('data-n') + ' (' + owner.getAttribute('data-n') + ')');
+      });
       if (svgs[1]) lists.us = mark(svgs[1], 's-', arr('states'), arr('livedStates'), arr('passedStates'));
+      // City stars sit on top of the shading
+      svgs.forEach(function (svg) { var g = svg && svg.querySelector('.cities'); if (g) svg.appendChild(g); });
       var nc = (lists.world || []).filter(function (x) { return skip.indexOf(x.code) < 0; }).length;
       var ns = (lists.us || []).filter(function (x) { return skip.indexOf(x.code) < 0; }).length;
       root.querySelectorAll('[data-count]').forEach(function (el) {

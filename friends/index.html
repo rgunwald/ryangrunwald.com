@@ -5,172 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Friends of Ryan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- Asset paths are relative on purpose: the page is served at / on friendsof. and at /friends/ on previews. -->
-  <script src="places.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --paper: #fdfcf9; --tint: #f6f3ec; --card: #fffefb; --ink: #14181f; --muted: #5d6470; --rule: #d9d6cf; --navy: #1f3a5f; --red: #a3312a;
-      --land: #ebe6db; --visit: #7f9cbf; --lived: #1f3a5f; --passed: #c4d1e0; }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--paper); color: var(--ink); font: 400 17px/1.65 "Source Serif 4", Georgia, serif; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
-
-    .top { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0 14px; position: relative; }
-    .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-    .top .name { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
-    .top nav { display: flex; gap: 24px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .top nav a:hover { color: var(--ink); }
-
-    .hello { padding: 64px 0 56px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 260px; gap: 64px; align-items: end; }
-    .kicker { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
-    .hello h1 { margin-top: 14px; font-weight: 400; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.02em; }
-    .hello h1 em { color: var(--navy); }
-    .hello .dek { margin-top: 20px; max-width: 34em; font-size: 19px; color: var(--muted); }
-    .frame { background: var(--card); border: 1px solid var(--ink); padding: 10px; position: relative; }
-    .frame::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--rule); pointer-events: none; }
-    .note .in { position: relative; padding: 12px 12px 10px; }
-    .note b, .shelf b { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .note p { font-size: 16px; line-height: 1.5; }
-    .note .when { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: var(--muted); margin-top: 10px; }
-
-    section { padding: 64px 0 0; }
-    .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; flex-wrap: wrap; }
-    .sh h2 { font-weight: 600; font-size: 28px; letter-spacing: -0.01em; }
-    .sh .aside { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); }
-    .tabs { display: flex; gap: 22px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-    .tabs button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 4px 0; position: relative; }
-    .tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-    .tabs button[aria-selected="true"] { color: var(--ink); }
-    .tabs button[aria-selected="true"]::after, .tabs button:hover::after { transform: scaleX(1); }
-
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
-    .stats div { padding: 4px 20px 18px 0; }
-    .stats div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
-    .stats b { display: block; font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 38px; line-height: 1.1; color: var(--navy); letter-spacing: -0.02em; }
-    .stats span { display: block; line-height: 1.35; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); }
-
-    .fmap { min-height: 200px; }
-    .fmap[hidden] { display: none; }
-    .fmap svg { display: block; width: 100%; height: auto; }
-    .fmap path { fill: var(--land); stroke: var(--paper); stroke-width: .6; stroke-linejoin: round; transition: fill .25s; }
-    [data-fmap="us"] path { stroke-width: 1; }
-    .fmap .v { fill: var(--visit); cursor: pointer; }
-    .fmap .l { fill: var(--lived); cursor: pointer; }
-    .fmap .p { fill: var(--passed); cursor: pointer; }
-    .fmap .dot { stroke: var(--paper); stroke-width: 1.5; }
-    .fmap path:hover { fill: #d9d2c3; }
-    .fmap .v:hover, .fmap .p:hover { fill: #5d7ea6; }
-    .fmap .l:hover { fill: var(--red); }
-    .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 12px)); background: var(--card); border: 1px solid var(--ink); border-top: 3px solid var(--navy);
-      padding: 6px 10px 7px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; white-space: nowrap; opacity: 0; transition: opacity .15s; box-shadow: 0 6px 18px rgba(20,24,31,.12); z-index: 2; }
-    .tip.on { opacity: 1; }
-    .tip b { display: block; font-family: "Source Serif 4", serif; font-size: 16px; font-weight: 600; }
-    .tip span { color: var(--muted); font-size: 12px; }
-    .tip.k-l { border-top-color: var(--red); }
-
-    .key { display: flex; gap: 22px; margin-top: 16px; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-    .key i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
-    .list { margin-top: 18px; font-size: 16px; color: var(--muted); }
-    .list .l { color: var(--ink); font-weight: 600; }
-
-    .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .photos figure { margin: 0; }
-    .photos img { position: relative; display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: saturate(.9); }
-    .photos figcaption { position: relative; padding: 8px 2px 0; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: var(--muted); }
-    .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .shelf .in { position: relative; padding: 14px 12px 12px; }
-    .shelf p { font-style: italic; color: var(--muted); font-size: 16px; }
-
-    footer { margin: 80px 0 0; padding: 22px 0 60px; border-top: 3px double var(--ink); }
-    footer .wrap { display: flex; justify-content: space-between; gap: 24px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: var(--muted); }
-    footer a { border-bottom: 1px solid var(--rule); }
-
-    @media (max-width: 800px) {
-      .wrap { padding: 0 20px; }
-      .hello { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 40px; }
-      .stats b { font-size: 30px; }
-      .stats div + div { padding-left: 14px; }
-      .stats div { padding-right: 10px; }
-      .photos { grid-template-columns: 1fr 1fr; }
-      .shelf { grid-template-columns: 1fr; }
-      footer .wrap { flex-direction: column; gap: 6px; }
-    }
-    @media (max-width: 560px) {
-      .top .name { font-size: 19px; }
-      .top nav { gap: 16px; font-size: 12px; }
-      .hello .dek { font-size: 17px; }
-      .sh h2 { font-size: 24px; }
-      .stats span { font-size: 12px; }
-    }
+    body { margin: 0; background: #f3f1ec; color: #14181f; font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 28px 60px; }
+    h1 { margin: 0; font-size: 28px; } p.lede { color: #5d6470; margin: 6px 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    a.opt { display: block; background: #fff; border: 1px solid #d9d6cf; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+    a.opt:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(0,0,0,.4); }
+    a.opt img { display: block; width: 100%; aspect-ratio: 640/750; object-fit: cover; object-position: top; border-bottom: 1px solid #e6e2da; }
+    a.opt div { padding: 14px 16px 16px; }
+    a.opt b { font-size: 17px; } a.opt span { display: block; color: #5d6470; font-size: 14px; margin-top: 4px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="top">
-      <span class="name">Friends of Ryan</span>
-      <nav><a href="https://www.ryangrunwald.com">Main site</a><a href="signout">Sign out</a></nav>
-    </header>
-
-    <div class="hello">
-      <div>
-        <div class="kicker">You got it right</div>
-        <h1>Glad you're here. <em>This corner is just for friends.</em></h1>
-        <p class="dek">A few things I don't put on the main site: where I've wandered, what I'm up to, and what's next. Thanks for keeping up with me.</p>
-      </div>
-      <aside class="frame note">
-        <div class="in">
-          <b>Lately</b>
-          <p>Placeholder: a line or two on what you're up to these days.</p>
-          <p class="when">Updated December 2026</p>
-        </div>
-      </aside>
+    <h1>Friends page: style options</h1>
+    <!-- Temporary: the style chooser stands in for the page until Ryan picks a style. -->
+    <p class="lede">Same content and the same working map in each. Click one to try it, then pick a favourite or mix pieces.</p>
+    <div class="grid">
+      <a class="opt" href="styles/airmail.html"><img src="styles/thumbs/airmail.jpg" alt="" /><div><b>A · Airmail</b><span>A postcard hello, airmail stripes, and places shown as passport stamps.</span></div></a>
+      <a class="opt" href="styles/night-flight.html"><img src="styles/thumbs/night-flight.jpg" alt="" /><div><b>B · Night Flight</b><span>Dark cockpit tones, a glowing amber map, and a departures-board status.</span></div></a>
+      <a class="opt" href="styles/scrapbook.html"><img src="styles/thumbs/scrapbook.jpg" alt="" /><div><b>C · Scrapbook</b><span>Taped notes, polaroids, handwriting, and a sticky note for Lately.</span></div></a>
+      <a class="opt" href="styles/poster.html"><img src="styles/thumbs/poster.jpg" alt="" /><div><b>D · Travel Poster</b><span>A sunset-and-mountains poster up top, bold blocks of color below.</span></div></a>
     </div>
-
-    <section id="where" data-where>
-      <div class="sh">
-        <h2>Where I've Been</h2>
-        <div class="tabs" role="tablist">
-          <button role="tab" data-tab="world">World</button>
-          <button role="tab" data-tab="us">United States</button>
-        </div>
-      </div>
-      <div class="stats">
-        <div><b data-count="countries">0</b><span>countries</span></div>
-        <div><b data-count="states">0</b><span>of 50 states</span></div>
-        <div><b data-count="pct">0%</b><span>of the world's countries</span></div>
-      </div>
-      <div class="fmap" data-fmap="world" role="tabpanel"></div>
-      <div class="fmap" data-fmap="us" role="tabpanel"></div>
-      <div class="key"><span><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span></div>
-      <p class="list" data-list></p>
-    </section>
-
-    <section id="photos">
-      <div class="sh"><h2>Photos</h2><span class="aside">More soon</span></div>
-      <div class="photos">
-        <figure class="frame"><img src="/static/img/xmap/id.jpg" alt="Indonesia" /><figcaption>Indonesia, 2024</figcaption></figure>
-        <figure class="frame"><img src="/static/img/xmap/bt.jpg" alt="Bhutan" /><figcaption>Bhutan</figcaption></figure>
-        <figure class="frame"><img src="/static/img/xmap/co.jpg" alt="Colombia" /><figcaption>Colombia</figcaption></figure>
-        <figure class="frame"><img src="/static/img/xmap/oss.jpg" alt="Deployed" /><figcaption>Deployed</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="currently">
-      <div class="sh"><h2>Currently</h2></div>
-      <div class="shelf">
-        <div class="frame"><div class="in"><b>Reading</b><p>Nothing on the nightstand yet.</p></div></div>
-        <div class="frame"><div class="in"><b>Watching</b><p>Taking suggestions.</p></div></div>
-        <div class="frame"><div class="in"><b>Listening</b><p>Check back soon.</p></div></div>
-      </div>
-    </section>
   </div>
-
-  <footer><div class="wrap"><span>&copy; 2026 Ryan Grunwald &middot; For friends and family. Please don't share the answer.</span><a href="https://www.ryangrunwald.com">ryangrunwald.com</a></div></footer>
-
-  <script src="where.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

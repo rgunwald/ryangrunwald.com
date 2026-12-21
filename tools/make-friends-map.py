@@ -34,6 +34,25 @@ for f in json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['featu
     if g.is_empty: continue
     name={'United States of America':'United States'}.get(p['NAME'],p['NAME'])
     world.append(f'<path id="w-{code}" data-n="{html.escape(name)}" d="{d_of(g,0)}"/>')
+# Cities Ryan has lived in, drawn as stars on both maps: name, lon, lat, label side on the US map
+CITIES=[('Oshkosh, WI',-88.54,44.02,'r'),('Madison, WI',-89.40,43.07,'l'),('Pensacola, FL',-87.22,30.42,'r'),
+        ('Tucson, AZ',-110.97,32.22,'r'),('Cambridge, MA',-71.11,42.37,'r'),('Washington, DC',-77.04,38.90,'r'),('Waco, TX',-97.15,31.55,'r')]
+def star(x,y,r):
+    pts=[]
+    for i in range(10):
+        a=-math.pi/2+i*math.pi/5; rr=r if i%2==0 else r*0.45
+        pts.append(f'{x+rr*math.cos(a):.1f} {y+rr*math.sin(a):.1f}')
+    return 'M'+'L'.join(pts)+'Z'
+def stars(proj,r,labels):
+    out=''
+    for n,lo,la,side in CITIES:
+        x,y=proj(lo,la)
+        out+=f'<path class="city" data-k="c" data-n="{n}" d="{star(x,y,r)}"/>'
+        if labels:
+            dx=r+4 if side=='r' else -(r+4)
+            out+=f'<text class="clab" x="{x+dx:.1f}" y="{y+4:.1f}" text-anchor="{"start" if side=="r" else "end"}">{n.split(",")[0]}</text>'
+    return f'<g class="cities">{out}</g>'
+world.append(stars(lambda lo,la:P(lo,la),5,False))
 wsvg=f'<svg class="fmap-svg" viewBox="0 0 {WW} {WH}" role="img" aria-label="World map of countries Ryan has visited">{"".join(world)}</svg>'
 
 # ---- United States: Albers equal-area, Alaska and Hawaii as insets ----
@@ -47,19 +66,24 @@ L48=albers(-96,37.5,29.5,45.5); AK=albers(-154,50,55,65); HI=albers(-157,3,8,18)
 UW,UH=1000,620
 feats=[f for f in json.load(open('/tmp/mapdata/ne_50m_admin_1_states_provinces_lakes.geojson'))['features'] if f['properties'].get('adm0_a3')=='USA']
 AKCLIP=shape({'type':'Polygon','coordinates':[[(-180,50),(-129,50),(-129,72),(-180,72),(-180,50)]]})
+HICLIP=shape({'type':'Polygon','coordinates':[[(-161,18),(-154,18),(-154,23),(-161,23),(-161,18)]]})  # main islands only
 def geo(f):
-    g=shape(f['geometry']); return g.intersection(AKCLIP) if f['properties']['postal']=='AK' else g
+    g=shape(f['geometry']); c=f['properties']['postal']
+    return g.intersection(AKCLIP) if c=='AK' else g.intersection(HICLIP) if c=='HI' else g
 def fit(group,proj,box):
     # scale and move the projected group into box = (x0, y0, x1, y1), keeping its aspect
     gs=[transform(lambda lo,la,z=None: proj(lo,la),geo(f)) for f in group]
     xs=[c for g in gs for c in (g.bounds[0],g.bounds[2])]; ys=[c for g in gs for c in (g.bounds[1],g.bounds[3])]
     bx0,bx1,by0,by1=min(xs),max(xs),min(ys),max(ys)
     k=min((box[2]-box[0])/(bx1-bx0),(box[3]-box[1])/(by1-by0))
-    return {f['properties']['postal']:transform(lambda x,y,z=None:(box[0]+(x-bx0)*k, box[3]-(y-by0)*k),g) for f,g in zip(group,gs)}
+    tf=lambda x,y,z=None:(box[0]+(x-bx0)*k, box[3]-(y-by0)*k)
+    fit.last=lambda lon,lat: tf(*proj(lon,lat))  # lon/lat -> map position, for the city stars
+    return {f['properties']['postal']:transform(tf,g) for f,g in zip(group,gs)}
 geoms={}
 geoms.update(fit([f for f in feats if f['properties']['postal'] not in ('AK','HI')],L48,(20,10,980,590)))
+PUS=fit.last
 geoms.update(fit([f for f in feats if f['properties']['postal']=='AK'],AK,(20,430,250,610)))
-geoms.update(fit([f for f in feats if f['properties']['postal']=='HI'],HI,(260,500,410,600)))
+geoms.update(fit([f for f in feats if f['properties']['postal']=='HI'],HI,(270,520,400,600)))
 # Puerto Rico (a country-level feature in Natural Earth) as a small inset off Florida
 pri=[f for f in json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features'] if f['properties']['ADM0_A3']=='PRI'][0]
 pri['properties'].update(postal='PR',name='Puerto Rico')
@@ -69,6 +93,7 @@ us=[]
 for f in feats:
     p=f['properties']; g=geoms[p['postal']].simplify(0.4)
     us.append(f'<path id="s-{p["postal"]}" data-n="{html.escape(p["name"])}" d="{d_of(g)}"/>')
+us.append(stars(PUS,11,True))
 usvg=f'<svg class="fmap-svg" viewBox="0 0 {UW} {UH}" role="img" aria-label="Map of US states Ryan has visited">{"".join(us)}</svg>'
 
 # The pages load these files (friends/where.js fetches them)
