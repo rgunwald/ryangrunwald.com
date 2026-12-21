@@ -41,6 +41,7 @@
   var css = document.createElement('style');
   css.textContent = '.fmap{position:relative}.fmap svg{overflow:hidden!important;touch-action:pan-y;user-select:none;-webkit-user-select:none}' +
     '.fmap.zoomed svg{touch-action:none;cursor:grab}.fmap.dragging svg{cursor:grabbing}' +
+    '.fmap .cities{pointer-events:none}' +  // stars let hovers through to the state or country under them
     '.fmap path,.fmap circle{vector-effect:non-scaling-stroke}.fmap.zoomed path{filter:none!important}' +
     '.zoomctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:2}' +
     '.zoomctl button{width:32px;height:32px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.92);color:#222;font:600 18px/1 system-ui,sans-serif;cursor:pointer;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.15)}' +
