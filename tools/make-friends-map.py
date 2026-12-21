@@ -30,10 +30,10 @@ world=[]
 for f in json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features']:
     p=f['properties']; code=p['ADM0_A3']
     if code=='ATA': continue
-    g=transform(P,shape(f['geometry'])).simplify(0.5)
+    g=transform(P,shape(f["geometry"])).simplify(0.2)
     if g.is_empty: continue
     name={'United States of America':'United States'}.get(p['NAME'],p['NAME'])
-    world.append(f'<path id="w-{code}" data-n="{html.escape(name)}" d="{d_of(g,0)}"/>')
+    world.append(f'<path id="w-{code}" data-n="{html.escape(name)}" d="{d_of(g,1)}"/>')
 # Cities Ryan has lived in, drawn as stars on both maps: name, lon, lat, label side on the US map
 CITIES=[('Oshkosh, WI',-88.54,44.02,'r'),('Madison, WI',-89.40,43.07,'l'),('Pensacola, FL',-87.22,30.42,'r'),
         ('Tucson, AZ',-110.97,32.22,'r'),('Cambridge, MA',-71.11,42.37,'r'),('Washington, DC',-77.04,38.90,'r'),('Waco, TX',-97.15,31.55,'r')]
