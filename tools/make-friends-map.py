@@ -27,10 +27,20 @@ merc=lambda lat: math.log(math.tan(math.pi/4+math.radians(lat)/2))
 sc=WW/(2*math.pi); yN=merc(LATN); yS=merc(LATS); WH=round((yN-yS)*sc)
 P=lambda lon,lat,z=None: ((lon+180)/360*WW,(yN-merc(max(min(lat,LATN),LATS)))*sc)
 world=[]
-for f in json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features']:
+from shapely.ops import unary_union
+cfeats=json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features']
+# Puerto Rico is drawn as part of the US shape, like Alaska and Hawaii
+PART_OF={'PRI':'USA'}
+extra={}
+for f in cfeats:
+    c=f['properties']['ADM0_A3']
+    if c in PART_OF: extra.setdefault(PART_OF[c],[]).append(shape(f['geometry']))
+for f in cfeats:
     p=f['properties']; code=p['ADM0_A3']
-    if code=='ATA': continue
-    g=transform(P,shape(f["geometry"])).simplify(0.2)
+    if code=='ATA' or code in PART_OF: continue
+    geom=shape(f['geometry'])
+    if code in extra: geom=unary_union([geom]+extra[code])
+    g=transform(P,geom).simplify(0.2)
     if g.is_empty: continue
     name={'United States of America':'United States'}.get(p['NAME'],p['NAME'])
     world.append(f'<path id="w-{code}" data-n="{html.escape(name)}" d="{d_of(g,1)}"/>')

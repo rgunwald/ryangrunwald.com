@@ -11,7 +11,7 @@
   <script src="../places.js"></script>
   <style>
     :root { --kraft: #e9dcc3; --paper: #fffdf7; --ink: #2b2724; --muted: #7a6f63; --green: #2f6f5e; --yellow: #ffe27a; --pink: #f6a6a0; --teal: #8fd0c6;
-      --land: #efe7d6; --visit: #74b7a4; --lived: #1f4d40; --passed: #c9e5dc; }
+      --land: #efe7d6; --visit: #74b7a4; --lived: #1f4d40; --passed: #c6ddd3; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--kraft); color: var(--ink); font: 400 17px/1.6 "Nunito", system-ui, sans-serif;
       background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 28px 28px; }
@@ -128,7 +128,7 @@
         <div class="stats"><div><b data-count="countries">0</b> countries</div><div><b data-count="states">0</b> of 50 states</div><div><b data-count="pct">0%</b> of the world</div></div>
         <div class="fmap" data-fmap="world"></div>
         <div class="fmap" data-fmap="us"></div>
-        <div class="key"><span><i style="background:var(--lived)"></i>lived there</span><span><i style="background:var(--visit)"></i>visited</span><span><i style="background:var(--passed)"></i>passed through</span><span>&#9733; cities I've lived in</span></div>
+        <div class="key"><span data-only="us"><i style="background:var(--lived)"></i>lived there</span><span><i style="background:var(--visit)"></i>visited</span><span><i style="background:var(--passed)"></i>passed through</span><span>&#9733; cities I've lived in</span></div>
       </div>
       <p class="names" data-list data-sep=""></p>
     </section>
