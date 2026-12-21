@@ -1,5 +1,5 @@
-# Builds the two "Where I've Been" maps on the friends page (friends/index.html)
-# and splices them in between the <!--FMAP-WORLD--> and <!--FMAP-US--> markers.
+# Builds the two "Where I've Been" maps for the friends page: friends/map-world.svg and friends/map-us.svg.
+# Each country/state is a <path id="w-USA"> / <path id="s-WI"> with its name in data-n.
 # Which places are shaded is NOT set here: edit the lists at the top of friends/places.js.
 # Data: Natural Earth 1:50m (public domain), from
 #   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
@@ -9,7 +9,7 @@ import json, math, re, html
 from shapely.geometry import shape
 import warnings; warnings.filterwarnings('ignore', category=DeprecationWarning)
 from shapely.ops import transform
-ROOT='/home/user/ryangrunwald.com/friends/index.html'
+ROOT='/home/user/ryangrunwald.com/friends/'
 
 def d_of(g,nd=1):
     polys=[g] if g.geom_type=='Polygon' else list(g.geoms)
@@ -60,14 +60,18 @@ geoms={}
 geoms.update(fit([f for f in feats if f['properties']['postal'] not in ('AK','HI')],L48,(20,10,980,590)))
 geoms.update(fit([f for f in feats if f['properties']['postal']=='AK'],AK,(20,430,250,610)))
 geoms.update(fit([f for f in feats if f['properties']['postal']=='HI'],HI,(260,500,410,600)))
+# Puerto Rico (a country-level feature in Natural Earth) as a small inset off Florida
+pri=[f for f in json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features'] if f['properties']['ADM0_A3']=='PRI'][0]
+pri['properties'].update(postal='PR',name='Puerto Rico')
+geoms.update(fit([pri],albers(-66.5,18,17,19),(880,560,960,590)))
+feats.append(pri)
 us=[]
 for f in feats:
     p=f['properties']; g=geoms[p['postal']].simplify(0.4)
     us.append(f'<path id="s-{p["postal"]}" data-n="{html.escape(p["name"])}" d="{d_of(g)}"/>')
 usvg=f'<svg class="fmap-svg" viewBox="0 0 {UW} {UH}" role="img" aria-label="Map of US states Ryan has visited">{"".join(us)}</svg>'
 
-src=open(ROOT).read()
-src=re.sub(r'<!--FMAP-WORLD-->.*?<!--/FMAP-WORLD-->',lambda m:'<!--FMAP-WORLD-->'+wsvg+'<!--/FMAP-WORLD-->',src,flags=re.S)
-src=re.sub(r'<!--FMAP-US-->.*?<!--/FMAP-US-->',lambda m:'<!--FMAP-US-->'+usvg+'<!--/FMAP-US-->',src,flags=re.S)
-open(ROOT,'w').write(src)
+# The pages load these files (friends/where.js fetches them)
+open(ROOT+'map-world.svg','w').write(wsvg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ',1))
+open(ROOT+'map-us.svg','w').write(usvg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ',1))
 print('world',len(world),'paths',len(wsvg)//1024,'KB; us',len(us),'paths',len(usvg)//1024,'KB')

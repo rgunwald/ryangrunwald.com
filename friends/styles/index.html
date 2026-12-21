@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Friends page · style options</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #f3f1ec; color: #14181f; font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 28px 60px; }
+    h1 { margin: 0; font-size: 28px; } p.lede { color: #5d6470; margin: 6px 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    a.opt { display: block; background: #fff; border: 1px solid #d9d6cf; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+    a.opt:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(0,0,0,.4); }
+    a.opt img { display: block; width: 100%; aspect-ratio: 640/750; object-fit: cover; object-position: top; border-bottom: 1px solid #e6e2da; }
+    a.opt div { padding: 14px 16px 16px; }
+    a.opt b { font-size: 17px; } a.opt span { display: block; color: #5d6470; font-size: 14px; margin-top: 4px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Friends page: style options</h1>
+    <p class="lede">Same content and the same working map in each. Click one to try it, then pick a favourite or mix pieces.</p>
+    <div class="grid">
+      <a class="opt" href="../"><img src="thumbs/journal.jpg" alt="" /><div><b>A · Journal</b><span>Matches the main site: cream paper, serif type, navy shading.</span></div></a>
+      <a class="opt" href="airmail.html"><img src="thumbs/airmail.jpg" alt="" /><div><b>B · Airmail</b><span>A postcard hello, airmail stripes, and places shown as passport stamps.</span></div></a>
+      <a class="opt" href="night-flight.html"><img src="thumbs/night-flight.jpg" alt="" /><div><b>C · Night Flight</b><span>Dark cockpit tones, a glowing amber map, and a departures-board status.</span></div></a>
+      <a class="opt" href="scrapbook.html"><img src="thumbs/scrapbook.jpg" alt="" /><div><b>D · Scrapbook</b><span>Taped notes, polaroids, handwriting, and a sticky note for Lately.</span></div></a>
+    </div>
+  </div>
+</body>
+</html>

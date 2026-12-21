@@ -96,5 +96,5 @@ export default async function middleware(request) {
     return rewrite(new URL('/friends/gate.html' + url.search, url));
   }
   if (path === '/gate.html') return redirect(home);
-  return rewrite(new URL('/friends' + (path === '/' ? '/index.html' : path), url));
+  return rewrite(new URL('/friends' + (path.endsWith('/') ? path + 'index.html' : path), url));
 }

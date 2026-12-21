@@ -1,9 +1,17 @@
 // Where I've Been: edit these lists to shade the maps on the friends page.
-// Countries use 3-letter codes (USA, DEU, JPN...). States use 2-letter postal codes (DC included).
-// "lived" places are shaded darker; everything else listed is "visited".
+// Countries use 3-letter codes (USA, DEU, JPN...). States use 2-letter postal codes (DC and PR included).
+// "lived" places are shaded darkest, "passed" (passing through) lightest; everything else listed is "visited".
+// Hong Kong (HKG) and Puerto Rico (PRI / PR) are shown on the maps but not counted as countries or states.
 window.PLACES = {
-  countries: ['USA', 'COL', 'DEU', 'ITA', 'CHN', 'ISR', 'IDN', 'BTN', 'KWT', 'QAT', 'ARE', 'SAU'],
+  countries: ['USA', 'CAN', 'MEX', 'PRI', 'COL', 'ESP', 'FRA', 'BEL', 'LUX', 'DEU', 'ITA', 'ISR', 'SAU', 'KWT', 'QAT', 'ARE',
+    'IND', 'BTN', 'CHN', 'HKG', 'JPN', 'IDN', 'AUS', 'NZL'],
   livedCountries: ['USA'],
-  states: ['WI', 'DC', 'FL', 'AZ', 'MA', 'TX'],
+  passedCountries: [],
+  // Every state but Alaska, Montana and North Dakota, plus DC and Puerto Rico
+  states: ['AL', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
+    'MA', 'MI', 'MN', 'MS', 'MO', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD',
+    'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY', 'DC', 'PR'],
   livedStates: ['WI', 'DC', 'FL', 'AZ', 'MA', 'TX'],
+  passedStates: ['SC'],
+  notCounted: ['HKG', 'PRI', 'DC', 'PR'],
 };
