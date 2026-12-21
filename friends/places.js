@@ -3,7 +3,7 @@
 // "lived" places are shaded darkest, "passed" (passing through) lightest; everything else listed is "visited".
 // Hong Kong (HKG) and Puerto Rico (PRI / PR) are shown on the maps but not counted as countries or states.
 window.PLACES = {
-  countries: ['USA', 'CAN', 'MEX', 'PRI', 'COL', 'ESP', 'FRA', 'BEL', 'LUX', 'DEU', 'ITA', 'ISR', 'SAU', 'KWT', 'QAT', 'ARE',
+  countries: ['USA', 'CAN', 'MEX', 'PRI', 'COL', 'ESP', 'FRA', 'BEL', 'LUX', 'DEU', 'ITA', 'TUR', 'ISR', 'SAU', 'KWT', 'QAT', 'ARE',
     'IND', 'BTN', 'CHN', 'HKG', 'JPN', 'IDN', 'AUS', 'NZL'],
   livedCountries: ['USA'],
   passedCountries: [],
