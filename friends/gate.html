@@ -44,6 +44,7 @@
       <p class="q">What city did I grow up in?</p>
       <p class="hint">Answer to come in. Capitals and punctuation don't matter.</p>
       <form method="post" action="unlock" autocomplete="off">
+        <input type="hidden" name="next" id="next" />
         <input name="answer" aria-label="Your answer" placeholder="Your answer" autocapitalize="off" spellcheck="false" required autofocus />
         <button type="submit">Enter</button>
       </form>
@@ -52,6 +53,7 @@
     </div>
   </main>
   <script>
+    document.getElementById('next').value = location.pathname;
     if (new URLSearchParams(location.search).get('try') === 'again') document.getElementById('err').classList.add('on');
   </script>
 </body>

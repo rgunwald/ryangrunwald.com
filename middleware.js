@@ -77,13 +77,17 @@ export default async function middleware(request) {
 
   if (path.endsWith('/unlock') && request.method === 'POST') {
     let guess = '';
+    let next = home;
     try {
-      guess = norm((await request.formData()).get('answer'));
+      const form = await request.formData();
+      guess = norm(form.get('answer'));
+      const n = String(form.get('next') || '');
+      if (/^\/[a-z0-9\/._-]*$/i.test(n) && !n.startsWith('//')) next = new URL(n, url);
     } catch {}
     if (good && answers.includes(guess)) {
-      return redirect(home, `${COOKIE}=${good}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
+      return redirect(next, `${COOKIE}=${good}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     }
-    const back = new URL(home);
+    const back = new URL(next);
     back.searchParams.set('try', 'again');
     return redirect(back);
   }
