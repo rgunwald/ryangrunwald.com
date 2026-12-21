@@ -26,7 +26,7 @@
       el.setAttribute('data-k', k); el.classList.add(k);
       names.push({ n: el.getAttribute('data-n'), k: k, code: code });
       var bb = el.getBBox();
-      if (Math.max(bb.width, bb.height) < w * 0.012) {
+      if (Math.max(bb.width, bb.height) < w * 0.012 && arr('noDots').indexOf(code) < 0) {
         var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         c.setAttribute('cx', bb.x + bb.width / 2); c.setAttribute('cy', bb.y + bb.height / 2); c.setAttribute('r', w * 0.0055);
         c.setAttribute('class', 'dot ' + k); c.setAttribute('data-k', k); c.setAttribute('data-n', el.getAttribute('data-n'));

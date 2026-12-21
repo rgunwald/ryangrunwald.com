@@ -4,7 +4,7 @@
 // Every place listed counts toward the totals, except the ones in notCounted.
 // Cities lived in are drawn as stars by tools/make-friends-map.py (list there).
 window.PLACES = {
-  countries: ['USA', 'CAN', 'MEX', 'COL', 'ESP', 'FRA', 'BEL', 'LUX', 'DEU', 'TUR', 'ISR', 'PSX', 'SAU', 'KWT', 'QAT', 'ARE',
+  countries: ['USA', 'CAN', 'MEX', 'COL', 'ESP', 'FRA', 'BEL', 'LUX', 'CHE', 'DEU', 'TUR', 'ISR', 'PSX', 'SAU', 'KWT', 'QAT', 'ARE',
     'DJI', 'AFG', 'IND', 'BTN', 'CHN', 'HKG', 'JPN', 'IDN', 'AUS', 'NZL'],
   livedCountries: ['USA'],  // shown as "Home" on the world map
   passedCountries: ['IRL', 'GBR', 'ITA', 'GRC', 'BGR', 'NPL'],
@@ -16,5 +16,7 @@ window.PLACES = {
   passedStates: ['SC'],
   // Dots for tiny places that should sit on top when they overlap others
   frontDots: ['ISR'],
+  // Tiny places that get no dot (still shaded, and shown when zoomed in)
+  noDots: ['PSX'],
   notCounted: ['HKG', 'DC', 'PR'],
 };
