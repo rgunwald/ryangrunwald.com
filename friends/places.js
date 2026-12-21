@@ -6,7 +6,7 @@
 window.PLACES = {
   countries: ['USA', 'CAN', 'MEX', 'COL', 'ESP', 'FRA', 'BEL', 'LUX', 'DEU', 'TUR', 'ISR', 'PSX', 'SAU', 'KWT', 'QAT', 'ARE',
     'DJI', 'AFG', 'IND', 'BTN', 'CHN', 'HKG', 'JPN', 'IDN', 'AUS', 'NZL'],
-  livedCountries: [],  // the US is home; lived-in places are shown on the US map
+  livedCountries: ['USA'],  // shown as "Home" on the world map
   passedCountries: ['IRL', 'GBR', 'ITA', 'GRC', 'BGR', 'NPL'],
   // Every state but Alaska, Montana and North Dakota, plus DC and Puerto Rico
   states: ['AL', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',

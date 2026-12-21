@@ -171,7 +171,8 @@
       var el = e.target, k = el.getAttribute && el.getAttribute('data-k');
       if (!k) { tip.classList.remove('on'); return; }
       var r = root.getBoundingClientRect();
-      tip.innerHTML = '<b>' + el.getAttribute('data-n') + '</b><span>' + LBL[k] + '</span>';
+      var lbl = k === 'l' && mw && mw.contains(el) ? 'Home' : LBL[k];  // lived-in country = home
+      tip.innerHTML = '<b>' + el.getAttribute('data-n') + '</b><span>' + lbl + '</span>';
       tip.className = 'tip on k-' + k;
       tip.style.left = Math.max(70, Math.min(r.width - 70, e.clientX - r.left)) + 'px';
       tip.style.top = (e.clientY - r.top) + 'px';
