@@ -194,6 +194,7 @@
     .strip a .label { display: flex; align-items: center; gap: 8px; font-size: 0; letter-spacing: 0; }
     .strip a .label::before { content: counter(area, decimal-leading-zero); font: 600 11px/1 "IBM Plex Sans", sans-serif; letter-spacing: .08em; color: var(--red); }
     .strip a .label::after { content: ""; height: 1px; width: 28px; background: color-mix(in srgb, var(--red) 35%, transparent); }
+    .band .bgmap.globe { --globe-ink: #1f3a5f; --globe-paper: #fdfcf9; opacity: .32; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%); }
   </style>
   <link rel="stylesheet" href="/static/slider.css" />
   <script src="/static/slider.js"></script>
@@ -206,19 +207,20 @@
   <script src="/static/phone.js"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script src="/static/globe.js"></script>
 </head>
 <body>
   <header class="band">
-    <div class="bgmap" data-svg="/static/maps/oshkosh-streets.svg" data-draw></div>
+    <div class="bgmap globe" data-globe data-shade="tint" data-sats="7" data-cx=".58" data-cy="1.12" data-r=".98" data-cx-sm=".55" data-cy-sm=".8" data-r-sm=".62"></div>
     <div class="wrap">
       <div class="top">
         <a class="name" href="/">Ryan Grunwald</a>
-        <nav><a href="#about">About</a><a href="#research">Writing</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+        <nav><a href="#about">About</a><a href="#research">Writing</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://friendsof.ryangrunwald.com/">Friends</a></nav>
       </div>
       <div class="hero">
         <div>
           <div class="kicker" data-reveal data-delay="100"><span>Defense</span><span class="sep"> &middot; </span><span>Economics</span><span class="sep"> &middot; </span><span>Institutions</span></div>
-          <h1 data-reveal data-delay="250">Air Force officer and policy strategist, working where <em>economics, technology, and national security</em> meet.</h1>
+          <h1 data-reveal data-delay="250">Air Force officer and policy strategist, working where <em>economics, technology, and national security</em>&nbsp;meet.</h1>
           <p class="dek" data-reveal data-delay="450">Research and writing on the defense industrial base, emerging technology, competition with China, and the institutions that sustain American self-government.</p>
           <div class="cta" data-reveal data-delay="600"><a class="primary" href="#research">Read my work</a><a href="#contact">Get in touch</a></div>
         </div>
