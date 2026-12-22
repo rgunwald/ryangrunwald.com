@@ -3,6 +3,7 @@
 // cx, cy: centre as a fraction of the box; r: radius as a fraction of min(width * 1.3, height).
 // data-r-sm / data-cx-sm / data-cy-sm override them under 700px wide.
 // data-shade: hatch (default) | tint | ocean | stipple | sphere — how land and water are shaded.
+// A ?shade=... query string overrides data-shade, for previewing.
 // data-sats: number of satellites (0-4, default 0). data-period: seconds per turn (default 240).
 // Colours come from CSS: --globe-ink (lines) and --globe-paper (page colour behind the globe).
 //
@@ -34,7 +35,7 @@
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fill = document.createElement('canvas'), fctx = fill.getContext('2d');
     cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
     var cs = getComputedStyle(el), ink = (cs.getPropertyValue('--globe-ink') || '#1f3a5f').trim(), paper = (cs.getPropertyValue('--globe-paper') || '#fdfcf9').trim();
-    var INK = rgb(ink), PAPER = rgb(paper), shade = el.dataset.shade || 'hatch', nSats = Math.min(4, parseInt(el.dataset.sats || 0, 10));
+    var INK = rgb(ink), PAPER = rgb(paper), shade = (location.search.match(/[?&]shade=(\w+)/) || [])[1] || el.dataset.shade || 'hatch', nSats = Math.min(4, parseInt(el.dataset.sats || 0, 10));
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lon0 = parseFloat(el.dataset.lon || -88), tilt = parseFloat(el.dataset.tilt || 20) * D;
     var speed = 360 / parseFloat(el.dataset.period || 240);
