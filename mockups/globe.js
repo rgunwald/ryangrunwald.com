@@ -4,7 +4,7 @@
 // data-r-sm / data-cx-sm / data-cy-sm override them under 700px wide.
 // data-shade: hatch (default) | tint | ocean | stipple | sphere — how land and water are shaded.
 // A ?shade=... query string overrides data-shade, for previewing.
-// data-sats: number of low-orbit satellites (0-5, default 0). data-period: seconds per turn (default 240).
+// data-sats: number of low-orbit satellites (0-5, default 0). data-period: seconds per turn (default 360).
 // Colours come from CSS: --globe-ink (lines) and --globe-paper (page colour behind the globe).
 //
 // Land and water are filled per pixel from an equirectangular mask, so the fill can never flip
@@ -38,10 +38,10 @@
     var INK = rgb(ink), PAPER = rgb(paper), shade = (location.search.match(/[?&]shade=(\w+)/) || [])[1] || el.dataset.shade || 'hatch', nSats = Math.min(5, parseInt(el.dataset.sats || 0, 10));
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lon0 = parseFloat(el.dataset.lon || -88), tilt = parseFloat(el.dataset.tilt || 20) * D;
-    var speed = 360 / parseFloat(el.dataset.period || 240);
-    var W, H, R, CX, CY, dpr, fs, img, cols, rows, inside, bx, by, bw, bh, visible = true, last = 0, raf = 0, t0 = performance.now(), lastDraw = 0;
+    var speed = 360 / parseFloat(el.dataset.period || 360);
+    var W, H, R, CX, CY, dpr, fs, img, cols, rows, inside, latp, lonr, bx, by, bw, bh, visible = true, last = 0, raf = 0, t0 = performance.now(), lastDraw = 0;
     // low orbits just above the surface (LEO): radius, inclination, node, seconds per orbit
-    var sats = [[1.045, 53, 20, 34], [1.06, 97, 140, 41], [1.05, 70, 250, 37], [1.07, 43, 320, 46], [1.055, 87, 80, 39]].slice(0, nSats);
+    var sats = [[1.045, 53, 20, 55], [1.06, 97, 140, 66], [1.05, 70, 250, 60], [1.07, 43, 320, 74], [1.055, 87, 80, 63]].slice(0, nSats);
 
     function size() {
       dpr = Math.min(devicePixelRatio || 1, 2); W = el.clientWidth; H = el.clientHeight;
@@ -53,23 +53,25 @@
       var x0 = Math.max(0, CX - R), y0 = Math.max(0, CY - R), x1 = Math.min(W, CX + R), y1 = Math.min(H, CY + R);
       bx = x0; by = y0; bw = Math.max(1, Math.ceil((x1 - x0) * fs)); bh = Math.max(1, Math.ceil((y1 - y0) * fs));
       fill.width = bw; fill.height = bh; img = fctx.createImageData(bw, bh);
-      var n = bw * bh; cols = new Int32Array(n); rows = new Int32Array(n); inside = new Float32Array(n);
+      var n = bw * bh; cols = new Int32Array(n); rows = new Int32Array(n); inside = new Float32Array(n); latp = new Float32Array(n); lonr = new Float32Array(n);
       var st = Math.sin(tilt), ct = Math.cos(tilt);
       for (var j = 0; j < bh; j++) for (var i = 0; i < bw; i++) {
         var k = j * bw + i, x = ((bx + (i + .5) / fs) - CX) / R, y = (CY - (by + (j + .5) / fs)) / R, rr = x * x + y * y;
         if (rr >= 1) { inside[k] = -1; continue; }
         var z = Math.sqrt(1 - rr), lat = Math.asin(y * ct + z * st), lon = Math.atan2(x, z * ct - y * st);
         cols[k] = Math.floor((lon / D + 180) / 360 * TW); rows[k] = Math.min(TH - 1, Math.floor((90 - lat / D) / 180 * TH)); inside[k] = rr;
+        // surface coordinates in screen-sized units, so hatching is fixed to the land and turns with it
+        latp[k] = lat; lonr[k] = lon;
       }
     }
     function paintFill() {
-      var shift = Math.round(lon0 / 360 * TW), d = img.data, n = bw * bh;
+      var shift = Math.round(lon0 / 360 * TW), d = img.data, n = bw * bh, L0 = lon0 * D, TP = 2 * Math.PI, HS = Math.round(7 * fs), HY = R * fs / HS, HK = Math.max(4, Math.round(.5 * TP * HY)) / TP;
       var hs = Math.round(7 * fs), ds = Math.max(3, Math.round(4 * fs)), lw = Math.max(1, Math.round(.9 * fs));
       for (var k = 0; k < n; k++) {
         var o = k * 4, rr = inside[k];
         if (rr < 0) { d[o + 3] = 0; continue; }
-        var i = k % bw, j = (k - i) / bw, land = MASK[rows[k] * TW + ((cols[k] + shift) % TW + TW) % TW], a = 0, col = INK;
-        if (shade === 'hatch') { a = land ? (((i + j) % hs) < lw ? 140 : 0) : 0; if (land && !a) { col = PAPER; a = 255; } }
+        var i = k % bw, j = (k - i) / bw, c = ((cols[k] + shift) % TW + TW) % TW, land = MASK[rows[k] * TW + c], a = 0, col = INK;
+        if (shade === 'hatch') { var h = (lonr[k] + L0) * HK + latp[k] * HY; h -= Math.floor(h); var dd = Math.min(h, 1 - h) * hs; a = land ? Math.min(1, Math.max(0, lw / 2 + .5 - dd)) * 140 | 0 : 0; if (land && !a) { col = PAPER; a = 255; } }
         else if (shade === 'tint') a = land ? 46 : 0;
         else if (shade === 'ocean') { if (land) { col = PAPER; a = 255; } else a = (j % ds) < lw ? 34 + 70 * rr : 0; }
         else if (shade === 'stipple') { a = land && (j % ds) === 0 && ((i + ((j / ds | 0) % 2) * (ds >> 1)) % ds) === 0 ? 210 : 0; if (land && !a) { col = PAPER; a = 255; } }
@@ -107,7 +109,7 @@
         var q = pos(th);
         if (!hidden(q) && ((q[2] >= 0) === front)) {
           var q2 = pos(th + .01), ang = Math.atan2(q2[1] - q[1], q2[0] - q[0]) + Math.PI / 2, cx = Math.cos(ang), sy = Math.sin(ang);
-          ctx.globalAlpha = .28; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q[0] - 3 * cx, q[1] - 3 * sy); ctx.lineTo(q[0] + 3 * cx, q[1] + 3 * sy); ctx.stroke();   // panels across the direction of travel
+          ctx.globalAlpha = .14; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(q[0] - 2.2 * cx, q[1] - 2.2 * sy); ctx.lineTo(q[0] + 2.2 * cx, q[1] + 2.2 * sy); ctx.stroke();   // panels across the direction of travel
           ctx.globalAlpha = .6; ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(q[0], q[1], 1.2, 0, 2 * Math.PI); ctx.fill();
         }
       });
