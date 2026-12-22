@@ -144,6 +144,7 @@
     .links a { display: inline-flex; align-items: center; gap: 8px; }
     .links a:hover .ico { opacity: 1; transform: translateY(-1px); }
     .tls { --t-bg: var(--paper); } .xp-tl { margin: 8px 0 34px; } .xp-map { margin: 0 0 40px; }
+    .hero-map.globe { --globe-ink: #1f3a5f; --globe-paper: #fdfcf9; opacity: .3; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%); }
   </style>
   <link rel="stylesheet" href="/mockups/slider.css" />
   <script src="/mockups/slider.js"></script>
@@ -152,6 +153,7 @@
   <script src="/mockups/xmap.js"></script>
   <script src="/mockups/tlscroll.js"></script>
   <link rel="stylesheet" href="/mockups/gw-tile.css" />
+  <script src="/mockups/globe.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -161,7 +163,7 @@
     </header>
 
     <div class="hero">
-      <div class="bgmap hero-map" data-svg="/mockups/maps/oshkosh-streets.svg" data-draw></div>
+      <div class="bgmap hero-map globe" data-globe data-cx=".62" data-cy="1.1" data-r=".98" data-cx-sm=".55" data-cy-sm="1.02" data-r-sm=".55"></div>
       <div>
         <div class="kicker" data-reveal data-delay="100">Defense &middot; Economics &middot; Institutions</div>
         <h1 data-reveal data-delay="250">Air Force officer and policy strategist, working where <em>economics, technology, and national security</em> meet.</h1>

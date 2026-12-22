@@ -195,6 +195,7 @@
     .strip a .label { display: flex; align-items: center; gap: 8px; font-size: 0; letter-spacing: 0; }
     .strip a .label::before { content: counter(area, decimal-leading-zero); font: 600 11px/1 "IBM Plex Sans", sans-serif; letter-spacing: .08em; color: var(--red); }
     .strip a .label::after { content: ""; height: 1px; width: 28px; background: color-mix(in srgb, var(--red) 35%, transparent); }
+    .band .bgmap.globe { --globe-ink: #1f3a5f; --globe-paper: #fdfcf9; opacity: .32; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%); }
   </style>
   <link rel="stylesheet" href="/mockups/slider.css" />
   <script src="/mockups/slider.js"></script>
@@ -205,10 +206,11 @@
   <link rel="stylesheet" href="/mockups/gw-tile.css" />
   <link rel="stylesheet" href="/mockups/phone.css" />
   <script src="/mockups/phone.js"></script>
+  <script src="/mockups/globe.js"></script>
 </head>
 <body>
   <header class="band">
-    <div class="bgmap" data-svg="/mockups/maps/oshkosh-streets.svg" data-draw></div>
+    <div class="bgmap globe" data-globe data-cx=".58" data-cy="1.12" data-r=".98" data-cx-sm=".55" data-cy-sm="1.02" data-r-sm=".55"></div>
     <div class="wrap">
       <div class="top">
         <a class="name" href="#">Ryan Grunwald</a>

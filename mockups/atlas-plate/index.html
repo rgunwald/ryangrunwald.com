@@ -157,8 +157,10 @@
     .sh.op { width: 10px; height: 10px; border: 2px solid var(--red); transform: rotate(45deg); }
 
     .xmap { background: var(--card); } .sh.op { width: 10px; height: 10px; border: 2px solid var(--red); transform: rotate(45deg); }
+    .hero .bgmap.globe { --globe-ink: #2b4f8e; --globe-paper: #fdfcf8; opacity: .8; }
   </style>
   <link rel="stylesheet" href="/mockups/gw-tile.css" />
+  <script src="/mockups/globe.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -169,17 +171,17 @@
 
     <div class="plate hero" data-reveal>
       <div class="plate-in" id="heroMap" style="height:100%">
-        <div class="bgmap" data-svg="/mockups/maps/oshkosh-streets.svg" data-draw></div>
+        <div class="bgmap globe" data-globe data-cx=".66" data-cy=".5" data-r=".42" data-cx-sm=".5" data-cy-sm=".32" data-r-sm=".6"></div>
       </div>
       <div class="ticks"></div>
       <div class="inset" data-reveal data-delay="700"><img src="/mockups/ryan.jpg" alt="Portrait of Ryan Grunwald" /><div class="cap"><span>Inset</span><span>Portrait</span></div></div>
       <div class="titleblock" data-reveal data-delay="300">
-        <div class="k cap">Plate I &middot; Oshkosh, Wisconsin</div>
+        <div class="k cap">Plate I &middot; The World, Orthographic</div>
         <h1>Ryan Grunwald</h1>
         <p>Air Force officer and policy strategist, working where <em>economics, technology, and national security</em> meet.</p>
         <div class="tb-foot">
-          <div class="scalebar"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="lbl"><span>0</span><span id="sbl">1 mile</span></div></div>
-          <div class="src">Harvard Kennedy School, MPP 2024<br />Streets: U.S. Census TIGER/Line</div>
+          <span></span>
+          <div class="src">Harvard Kennedy School, MPP 2024<br />Coastlines: Natural Earth</div>
         </div>
       </div>
     </div>
@@ -274,7 +276,7 @@
         var bar = document.querySelector(".scalebar .bar"); bar.style.width = (miles * pxPerMile) + "px";
         document.getElementById("sbl").textContent = miles + (miles === 1 ? " mile" : " miles");
       }
-      window.addEventListener("resize", draw); window.addEventListener("load", draw); draw();
+      // Street-plate coordinates and scale bar are off while the hero shows the globe.
     })();
   </script>
 </body>

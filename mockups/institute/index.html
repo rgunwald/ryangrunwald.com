@@ -166,6 +166,7 @@
     .tl-pt:hover .tl-tip, .tl-pt:focus-visible .tl-tip { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .tl-dot { transform: rotate(45deg); } .tl-lab { opacity: 1; } }
     .tls { --t-bg: var(--paper); } .xp-tl { margin: 8px 0 34px; } .xp-map { margin: 0 0 40px; }
+    .band .bgmap.globe { --globe-ink: #9fb6d9; --globe-paper: var(--navy); opacity: .4; }
   </style>
   <link rel="stylesheet" href="/mockups/slider.css" />
   <script src="/mockups/slider.js"></script>
@@ -174,10 +175,11 @@
   <script src="/mockups/xmap.js"></script>
   <script src="/mockups/tlscroll.js"></script>
   <link rel="stylesheet" href="/mockups/gw-tile.css" />
+  <script src="/mockups/globe.js"></script>
 </head>
 <body>
   <header class="band">
-    <div class="bgmap" data-svg="/mockups/maps/world-engraved.svg" data-draw></div>
+    <div class="bgmap globe" data-globe data-cx=".7" data-cy="1.1" data-r=".95" data-cx-sm=".55" data-cy-sm="1.02" data-r-sm=".55"></div>
     <div class="wrap">
       <div class="top">
         <a class="name" href="#">Ryan Grunwald</a>
