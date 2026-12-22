@@ -4,7 +4,7 @@
 // data-r-sm / data-cx-sm / data-cy-sm override them under 700px wide.
 // data-shade: hatch (default) | tint | ocean | stipple | sphere — how land and water are shaded.
 // A ?shade=... query string overrides data-shade, for previewing.
-// data-sats: number of satellites (0-4, default 0). data-period: seconds per turn (default 240).
+// data-sats: number of low-orbit satellites (0-5, default 0). data-period: seconds per turn (default 240).
 // Colours come from CSS: --globe-ink (lines) and --globe-paper (page colour behind the globe).
 //
 // Land and water are filled per pixel from an equirectangular mask, so the fill can never flip
@@ -35,12 +35,13 @@
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fill = document.createElement('canvas'), fctx = fill.getContext('2d');
     cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
     var cs = getComputedStyle(el), ink = (cs.getPropertyValue('--globe-ink') || '#1f3a5f').trim(), paper = (cs.getPropertyValue('--globe-paper') || '#fdfcf9').trim();
-    var INK = rgb(ink), PAPER = rgb(paper), shade = (location.search.match(/[?&]shade=(\w+)/) || [])[1] || el.dataset.shade || 'hatch', nSats = Math.min(4, parseInt(el.dataset.sats || 0, 10));
+    var INK = rgb(ink), PAPER = rgb(paper), shade = (location.search.match(/[?&]shade=(\w+)/) || [])[1] || el.dataset.shade || 'hatch', nSats = Math.min(5, parseInt(el.dataset.sats || 0, 10));
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lon0 = parseFloat(el.dataset.lon || -88), tilt = parseFloat(el.dataset.tilt || 20) * D;
     var speed = 360 / parseFloat(el.dataset.period || 240);
     var W, H, R, CX, CY, dpr, fs, img, cols, rows, inside, bx, by, bw, bh, visible = true, last = 0, raf = 0, t0 = performance.now(), lastDraw = 0;
-    var sats = [[1.16, 62, 20, 47], [1.27, 98, 140, 71], [1.2, 28, 260, 58], [1.34, 81, 320, 96]].slice(0, nSats);   // radius, inclination, node, period(s)
+    // low orbits just above the surface (LEO): radius, inclination, node, seconds per orbit
+    var sats = [[1.045, 53, 20, 34], [1.06, 97, 140, 41], [1.05, 70, 250, 37], [1.07, 43, 320, 46], [1.055, 87, 80, 39]].slice(0, nSats);
 
     function size() {
       dpr = Math.min(devicePixelRatio || 1, 2); W = el.clientWidth; H = el.clientHeight;
@@ -97,16 +98,17 @@
           return [CX + r * X, CY - r * Y2, Z2];
         }
         function hidden(p) { return p[2] < 0 && Math.hypot(p[0] - CX, p[1] - CY) < R; }
-        ctx.strokeStyle = ink; ctx.lineWidth = .6; ctx.globalAlpha = .16; ctx.setLineDash([2, 4]); ctx.beginPath();
-        for (var a = 0, pen = false; a <= 2 * Math.PI + .01; a += .03) {
-          var p = pos(a), ok = !hidden(p) && ((p[2] >= 0) === front);
-          if (ok) { pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; } else pen = false;
+        // a short fading trail behind the satellite, then the satellite with small panels
+        for (var k = 1; k <= 14; k++) {
+          var p1 = pos(th - (k - 1) * .02), p2 = pos(th - k * .02);
+          if (hidden(p1) || hidden(p2) || ((p1[2] >= 0) !== front)) continue;
+          ctx.globalAlpha = .22 * (1 - k / 15); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
         }
-        ctx.stroke(); ctx.setLineDash([]);
         var q = pos(th);
         if (!hidden(q) && ((q[2] >= 0) === front)) {
-          ctx.globalAlpha = .75; ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(q[0], q[1], 1.8, 0, 2 * Math.PI); ctx.fill();
-          ctx.globalAlpha = .5; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(q[0] - 4, q[1]); ctx.lineTo(q[0] + 4, q[1]); ctx.stroke();   // solar panels
+          var q2 = pos(th + .01), ang = Math.atan2(q2[1] - q[1], q2[0] - q[0]) + Math.PI / 2, cx = Math.cos(ang), sy = Math.sin(ang);
+          ctx.globalAlpha = .28; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q[0] - 3 * cx, q[1] - 3 * sy); ctx.lineTo(q[0] + 3 * cx, q[1] + 3 * sy); ctx.stroke();   // panels across the direction of travel
+          ctx.globalAlpha = .6; ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(q[0], q[1], 1.2, 0, 2 * Math.PI); ctx.fill();
         }
       });
     }
