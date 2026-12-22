@@ -39,7 +39,7 @@
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lon0 = parseFloat(el.dataset.lon || -88), tilt = parseFloat(el.dataset.tilt || 20) * D;
     var speed = 360 / parseFloat(el.dataset.period || 360);
-    var W, H, R, CX, CY, dpr, fs, img, cols, rows, inside, latp, lonr, gpx, HS, HY, HK, bx, by, bw, bh, visible = true, last = 0, raf = 0, t0 = performance.now(), lastDraw = 0;
+    var W, H, R, CX, CY, dpr, fs, img, cols, rows, inside, latp, lonr, bx, by, bw, bh, visible = true, last = 0, raf = 0, t0 = performance.now(), lastDraw = 0;
     // low orbits just above the surface (LEO): radius, inclination, node, seconds per orbit
     var sats = [[1.045, 53, 20, 55], [1.06, 97, 140, 66], [1.05, 70, 250, 60], [1.07, 43, 320, 74], [1.055, 87, 80, 63], [1.065, 28, 200, 70], [1.05, 63, 290, 58], [1.075, 98, 40, 77]].slice(0, nSats);
 
@@ -60,29 +60,21 @@
         if (rr >= 1) { inside[k] = -1; continue; }
         var z = Math.sqrt(1 - rr), lat = Math.asin(y * ct + z * st), lon = Math.atan2(x, z * ct - y * st);
         cols[k] = Math.floor((lon / D + 180) / 360 * TW); rows[k] = Math.min(TH - 1, Math.floor((90 - lat / D) / 180 * TH)); inside[k] = rr;
-        // surface coordinates in screen-sized units, so hatching is fixed to the land and turns with it
         latp[k] = lat; lonr[k] = lon;
-      }
-      // hatch spacing in screen pixels at each point (it shrinks toward the rim), so lines keep one width and fade where they would crowd
-      var TP = 2 * Math.PI; HS = Math.max(3, Math.round(4.5 * fs)); HY = R * fs / HS; HK = Math.max(4, Math.round(.5 * TP * HY)) / TP;
-      gpx = new Float32Array(n);
-      for (var j = 0; j < bh; j++) for (var i = 0; i < bw; i++) {
-        var k = j * bw + i; if (inside[k] < 0) continue;
-        var kx = i + 1 < bw && inside[k + 1] >= 0 ? k + 1 : (i > 0 && inside[k - 1] >= 0 ? k - 1 : k), ky = j + 1 < bh && inside[k + bw] >= 0 ? k + bw : (j > 0 && inside[k - bw] >= 0 ? k - bw : k);
-        var dlx = lonr[kx] - lonr[k], dly = lonr[ky] - lonr[k];
-        if (dlx > Math.PI) dlx -= TP; else if (dlx < -Math.PI) dlx += TP; if (dly > Math.PI) dly -= TP; else if (dly < -Math.PI) dly += TP;
-        var gx = Math.abs(dlx * HK + (latp[kx] - latp[k]) * HY), gy = Math.abs(dly * HK + (latp[ky] - latp[k]) * HY), g = Math.sqrt(gx * gx + gy * gy);
-        gpx[k] = g > 0 ? 1 / g : HS;
       }
     }
     function paintFill() {
-      var shift = Math.round(lon0 / 360 * TW), d = img.data, n = bw * bh, L0 = lon0 * D;
+      var shift = Math.round(lon0 / 360 * TW), d = img.data, n = bw * bh, L0 = lon0 * D, HS = Math.max(3, Math.round(4.5 * fs)), HU = L0 * R * fs;
       var hs = Math.round(7 * fs), ds = Math.max(3, Math.round(4 * fs)), lw = Math.max(1, Math.round(.9 * fs));
       for (var k = 0; k < n; k++) {
         var o = k * 4, rr = inside[k];
         if (rr < 0) { d[o + 3] = 0; continue; }
         var i = k % bw, j = (k - i) / bw, c = ((cols[k] + shift) % TW + TW) % TW, land = MASK[rows[k] * TW + c], a = 0, col = INK;
-        if (shade === 'hatch') { var h = (lonr[k] + L0) * HK + latp[k] * HY; h -= Math.floor(h); if (land) { var sp = gpx[k], cov = Math.min(1, Math.max(0, .5 + .6 * fs - Math.min(h, 1 - h) * sp)) * Math.min(1, Math.max(0, (sp - 2) / 3)) * .62; col = [PAPER[0] + (INK[0] - PAPER[0]) * cov, PAPER[1] + (INK[1] - PAPER[1]) * cov, PAPER[2] + (INK[2] - PAPER[2]) * cov]; a = 255; } }
+        if (shade === 'hatch') {
+          // straight 45° lines in screen space, slid sideways with the turn so they travel with the land
+          var h = ((i + HU) + j) / HS; h -= Math.floor(h); var dd = Math.min(h, 1 - h) * HS;
+          if (land) { var cov = Math.min(1, Math.max(0, lw / 2 + .6 - dd)) * .85; col = [PAPER[0] + (INK[0] - PAPER[0]) * cov, PAPER[1] + (INK[1] - PAPER[1]) * cov, PAPER[2] + (INK[2] - PAPER[2]) * cov]; a = 255; }
+        }
         else if (shade === 'tint') a = land ? 46 : 0;
         else if (shade === 'ocean') { if (land) { col = PAPER; a = 255; } else a = (j % ds) < lw ? 34 + 70 * rr : 0; }
         else if (shade === 'stipple') { a = land && (j % ds) === 0 && ((i + ((j / ds | 0) % 2) * (ds >> 1)) % ds) === 0 ? 210 : 0; if (land && !a) { col = PAPER; a = 255; } }

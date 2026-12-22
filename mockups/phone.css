@@ -16,16 +16,15 @@
   .band { padding-top: var(--toph, 104px); }
   section { scroll-margin-top: 104px; }
 
-  /* Hero: framed photo beside the stacked kicker, then headline and two equal buttons */
-  .hero { display: grid; grid-template-columns: 104px 1fr; grid-template-areas: "card kick" "h1 h1" "dek dek" "cta cta"; column-gap: 18px; row-gap: 0; padding: 28px 0 36px; align-items: end; }
+  /* Hero: kicker on one line, headline beside the framed photo, then dek and two equal buttons */
+  .hero { display: grid; grid-template-columns: 1fr 104px; grid-template-areas: "kick kick" "h1 card" "dek dek" "cta cta"; column-gap: 16px; row-gap: 0; padding: 24px 0 36px; align-items: center; }
   .hero > div:first-child { display: contents; }
   .hero .card { grid-area: card; max-width: none; padding: 5px 5px 6px; }
   .hero .card::before { inset: 2px; }
-  .hero .kicker { grid-area: kick; align-self: end; padding: 0 0 4px; border-top: 0; font-size: 11.5px; line-height: 1.75; letter-spacing: .16em; }
-  .hero .kicker .sep { display: none; }
-  .hero .kicker span:not(.sep) { display: block; }
-  .hero .kicker::before { content: ""; display: block; width: 28px; height: 2px; background: var(--red); margin-bottom: 10px; }
-  .hero h1 { grid-area: h1; margin-top: 24px; font-size: 29px; line-height: 1.16; }
+  .hero .kicker { grid-area: kick; padding: 0 0 18px; border-top: 0; font-size: 11px; line-height: 1.4; letter-spacing: .14em; white-space: nowrap; }
+  .hero .kicker .sep { display: inline; }
+  .hero h1 { grid-area: h1; margin-top: 0; font-size: 24px; line-height: 1.18; }
+  .hero .card { align-self: center; }
   .hero .dek { grid-area: dek; margin-top: 14px; font-size: 16.5px; line-height: 1.55; }
   .hero .cta { grid-area: cta; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
   .hero .cta a { text-align: center; padding: 13px 10px; }
