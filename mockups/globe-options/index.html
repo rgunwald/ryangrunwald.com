@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Globe shading options</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/mockups/globe.js"></script>
+  <style>
+    body { margin: 0; background: #fdfcf9; color: #14181f; font: 16px/1.5 "Source Serif 4", Georgia, serif; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 32px 80px; }
+    h1 { font-weight: 600; font-size: 30px; margin: 0; }
+    p.lead { color: #5d6470; margin: 6px 0 28px; max-width: 46em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    figure { margin: 0; border: 1px solid #d9d6cf; background: #fffefb; }
+    .g { position: relative; height: 340px; --globe-ink: #1f3a5f; --globe-paper: #fffefb; }
+    .g.navy { background: #14284b; --globe-ink: #9fb6d9; --globe-paper: #14284b; }
+    figcaption { padding: 12px 16px 14px; border-top: 1px solid #d9d6cf; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: #5d6470; }
+    figcaption b { display: block; font-size: 15px; color: #14181f; font-family: "Source Serif 4", serif; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Globe shading options</h1>
+    <p class="lead">Each globe turns once every four minutes. The Great Lakes, the Caspian and every lake at least as large as Lake Ontario are cut out as water. Three faint satellites orbit each globe; they can be turned off per page.</p>
+    <div class="grid">
+      <figure><div class="g" data-globe data-shade="hatch" data-sats="3" data-cx=".5" data-cy=".5" data-r=".42"></div><figcaption><b>A. Hatched land</b>Current look: diagonal engraving lines on land, soft ripples along the coasts.</figcaption></figure>
+      <figure><div class="g" data-globe data-shade="ocean" data-sats="3" data-cx=".5" data-cy=".5" data-r=".42" data-lon="10"></div><figcaption><b>B. Engraved sea</b>Plain land; the oceans carry fine horizontal lines that deepen toward the edge.</figcaption></figure>
+      <figure><div class="g" data-globe data-shade="tint" data-sats="3" data-cx=".5" data-cy=".5" data-r=".42" data-lon="100"></div><figcaption><b>C. Flat tint</b>Land in a quiet wash of ink; water left plain. The calmest option.</figcaption></figure>
+      <figure><div class="g" data-globe data-shade="stipple" data-sats="3" data-cx=".5" data-cy=".5" data-r=".42" data-lon="140"></div><figcaption><b>D. Stippled land</b>Land as a fine dot screen, like an old atlas plate.</figcaption></figure>
+      <figure><div class="g" data-globe data-shade="sphere" data-sats="3" data-cx=".5" data-cy=".5" data-r=".42" data-lon="-150"></div><figcaption><b>E. Shaded sphere</b>Tinted land; the sea darkens toward the rim so the globe reads as round.</figcaption></figure>
+      <figure><div class="g navy" data-globe data-shade="ocean" data-sats="3" data-cx=".5" data-cy=".5" data-r=".42" data-lon="-60"></div><figcaption><b>B on navy</b>The engraved sea on the Institute's dark background.</figcaption></figure>
+    </div>
+  </div>
+</body>
+</html>
