@@ -75,7 +75,7 @@
           var h = latp[k] * HY; h -= Math.floor(h); var sp = HS * Math.sqrt(Math.max(.05, 1 - rr)), dd = Math.min(h, 1 - h) * HS;
           if (land) { var cov = Math.min(1, Math.max(0, lw / 2 + .5 - dd * Math.min(1, sp / HS + .35))) * Math.min(1, Math.max(0, (sp - 1.6) / 2.4)) * HA; col = [PAPER[0] + (INK[0] - PAPER[0]) * cov, PAPER[1] + (INK[1] - PAPER[1]) * cov, PAPER[2] + (INK[2] - PAPER[2]) * cov]; a = 255; }
         }
-        else if (shade === 'tint') a = land ? 46 : 0;
+        else if (shade === 'tint') a = land ? 72 : 0;
         else if (shade === 'ocean') { if (land) { col = PAPER; a = 255; } else a = (j % ds) < lw ? 34 + 70 * rr : 0; }
         else if (shade === 'stipple') { a = land && (j % ds) === 0 && ((i + ((j / ds | 0) % 2) * (ds >> 1)) % ds) === 0 ? 210 : 0; if (land && !a) { col = PAPER; a = 255; } }
         else if (shade === 'sphere') a = land ? 60 + 40 * rr : 10 + 70 * rr * rr;
