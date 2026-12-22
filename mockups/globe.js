@@ -64,16 +64,16 @@
       }
     }
     function paintFill() {
-      var shift = Math.round(lon0 / 360 * TW), d = img.data, n = bw * bh, L0 = lon0 * D, HS = Math.max(3, Math.round(4.5 * fs)), HU = L0 * R * fs;
+      var shift = Math.round(lon0 / 360 * TW), d = img.data, n = bw * bh, L0 = lon0 * D, HS = Math.max(3, Math.round(4.5 * fs)), HY = R * fs / HS, HA = W < 700 ? .5 : .8;
       var hs = Math.round(7 * fs), ds = Math.max(3, Math.round(4 * fs)), lw = Math.max(1, Math.round(.9 * fs));
       for (var k = 0; k < n; k++) {
         var o = k * 4, rr = inside[k];
         if (rr < 0) { d[o + 3] = 0; continue; }
         var i = k % bw, j = (k - i) / bw, c = ((cols[k] + shift) % TW + TW) % TW, land = MASK[rows[k] * TW + c], a = 0, col = INK;
         if (shade === 'hatch') {
-          // straight 45° lines in screen space, slid sideways with the turn so they travel with the land
-          var h = ((i + HU) + j) / HS; h -= Math.floor(h); var dd = Math.min(h, 1 - h) * HS;
-          if (land) { var cov = Math.min(1, Math.max(0, lw / 2 + .6 - dd)) * .85; col = [PAPER[0] + (INK[0] - PAPER[0]) * cov, PAPER[1] + (INK[1] - PAPER[1]) * cov, PAPER[2] + (INK[2] - PAPER[2]) * cov]; a = 255; }
+          // lines of latitude: drawn on the globe itself, so they turn with the land and never change direction
+          var h = latp[k] * HY; h -= Math.floor(h); var sp = HS * Math.sqrt(Math.max(.05, 1 - rr)), dd = Math.min(h, 1 - h) * HS;
+          if (land) { var cov = Math.min(1, Math.max(0, lw / 2 + .5 - dd * Math.min(1, sp / HS + .35))) * Math.min(1, Math.max(0, (sp - 1.6) / 2.4)) * HA; col = [PAPER[0] + (INK[0] - PAPER[0]) * cov, PAPER[1] + (INK[1] - PAPER[1]) * cov, PAPER[2] + (INK[2] - PAPER[2]) * cov]; a = 255; }
         }
         else if (shade === 'tint') a = land ? 46 : 0;
         else if (shade === 'ocean') { if (land) { col = PAPER; a = 255; } else a = (j % ds) < lw ? 34 + 70 * rr : 0; }

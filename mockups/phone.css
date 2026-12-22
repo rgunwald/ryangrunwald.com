@@ -95,3 +95,8 @@
   .xkey .sw { width: 10px; }
 }
 @media (max-width: 700px) { .glance { display: none; } }
+
+/* Globe behind the hero: lighter on phones so the text over it stays easy to read */
+@media (max-width: 700px) {
+  .band .bgmap.globe { opacity: .2; }
+}
