@@ -20,3 +20,16 @@ window.PLACES = {
   noDots: ['PSX'],
   notCounted: ['HKG', 'DC', 'PR'],
 };
+
+// "So far this year" counter on the friends page. Leave a value as null to show a dash.
+window.YEAR = {
+  year: 2026,
+  miles: null,      // miles run/ridden (Strava)
+  flights: null,
+  countries: null,  // countries visited this year
+  states: null,     // states visited this year
+  workouts: null,   // workouts logged (Hevy)
+};
+
+// Profile song: put the audio file in friends/ and set its name here (null = no song yet).
+window.SONG = { file: null, title: 'Placeholder song', artist: 'Artist' };

@@ -88,6 +88,34 @@
     .btn88 { display: inline-block; width: 88px; height: 31px; border: 1px solid #fff; font: 7px/29px "Press Start 2P", monospace; color: #000; margin: 0 3px; vertical-align: middle; }
     @media (prefers-reduced-motion: reduce) { .marq span, .title h1, .sparkle, .song .eq i { animation: none; } .marq span { padding-left: 0; } }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .title h1 { font-size: 22px; } .pic img { max-width: 220px; margin: 0 auto; } }
+    /* Poke, flair, profile song, year counter, wall */
+    .poke { margin-top: 10px; display: grid; gap: 4px; justify-items: center; }
+    .poke button, .wall-form button, .player button { font: 10px "Press Start 2P", monospace; background: #000; color: var(--lime); border: 2px solid var(--lime); padding: 8px 12px; cursor: pointer; }
+    .poke button:hover, .wall-form button:hover, .player button:hover { background: var(--lime); color: #000; }
+    .poke button:disabled { opacity: .6; cursor: default; } .poke small { color: var(--muted); }
+    .flair { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .pin { display: grid; place-items: center; text-align: center; width: 78px; height: 78px; border-radius: 50%; padding: 8px; font: 15px/1.05 "VT323", monospace; color: #000;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), inset 0 3px 0 rgba(255,255,255,.45), 0 3px 8px rgba(0,0,0,.5); transition: transform .2s; }
+    .pin:nth-child(odd) { transform: rotate(-8deg); } .pin:nth-child(even) { transform: rotate(6deg); } .pin:hover { transform: scale(1.12) rotate(0); }
+    .pin.p0 { background: var(--pink); } .pin.p1 { background: var(--cyan); } .pin.p2 { background: var(--lime); } .pin.p3 { background: var(--star); } .pin.p4 { background: #fff; } .pin.p5 { background: #b48cff; }
+    .player .b { display: flex; align-items: center; gap: 12px; }
+    .player button { width: 40px; height: 34px; padding: 0; font-size: 12px; } .player button:disabled { opacity: .4; cursor: default; }
+    .player .now { flex: 1; color: var(--ink); font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player .eq { display: flex; gap: 2px; align-items: flex-end; height: 22px; } .player .eq i { width: 4px; height: 4px; background: var(--lime); }
+    .player.playing .eq i { animation: eq .9s ease-in-out infinite alternate; } .player.playing .eq i:nth-child(2n) { animation-delay: -.4s; } .player.playing .eq i:nth-child(3n) { animation-delay: -.7s; }
+    .year .b { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; }
+    .year b { display: block; font: 18px "Press Start 2P", monospace; color: var(--lime); text-shadow: 0 0 8px rgba(182,255,59,.5); margin-bottom: 6px; }
+    .year .b span { color: var(--muted); }
+    .wall-form { display: grid; gap: 8px; margin-bottom: 12px; }
+    .wall-form input, .wall-form textarea { font: 20px "VT323", monospace; color: var(--ink); background: #000; border: 2px solid var(--muted); padding: 6px 8px; width: 100%; resize: vertical; }
+    .wall-form input:focus, .wall-form textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 8px var(--glowc); }
+    .wall-form .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .wall-form .msg { color: var(--pink); }
+    .wall-posts .post { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 10px 0; border-top: 1px dashed rgba(169,163,217,.35); }
+    .wall-posts .av { width: 44px; height: 44px; display: grid; place-items: center; background: #000; border: 2px solid var(--pink); color: var(--pink); font: 16px "Press Start 2P", monospace; }
+    .wall-posts .post:nth-child(even) .av { border-color: var(--cyan); color: var(--cyan); }
+    .wall-posts b { color: var(--cyan); margin-right: 8px; } .wall-posts small { color: var(--muted); } .wall-posts p { margin-top: 2px; word-wrap: break-word; }
+    .wall-posts .empty { color: var(--muted); }
+    @media (max-width: 760px) { .year .b { grid-template-columns: repeat(3, 1fr); } .year b { font-size: 15px; } }
   </style>
 </head>
 <body>
@@ -104,6 +132,7 @@
           <h3>&#9733; Ryan &#9733;</h3>
           <div class="pic"><img src="/img/ryan.jpg" alt="Ryan" />
             <p class="online">online now!</p>
+            <div class="poke"><button type="button">&#128073; poke Ryan</button><small data-pokes></small></div>
           </div>
         </div>
         <div class="box c">
@@ -118,6 +147,10 @@
           </div>
         </div>
         <div class="box">
+          <h3>Flair</h3>
+          <div class="b flair"><span class="pin p0">map nerd</span><span class="pin p1">47/50 states</span><span class="pin p2">will travel for food</span><span class="pin p3">cheesehead</span><span class="pin p4">coffee first</span><span class="pin p5">ask me about my map</span><span class="pin p0">policy wonk</span><span class="pin p1">flight tested</span><span class="pin p2">go pack go</span><span class="pin p3">I &#9829; WI</span><span class="pin p4">window seat</span><span class="pin p5">dad jokes</span></div>
+        </div>
+        <div class="box c">
           <h3>Currently</h3>
           <dl class="b cur">
             <dt>reading::</dt><dd>nothing yet</dd>
@@ -132,6 +165,22 @@
       </aside>
 
       <main>
+        <div class="box c player">
+          <h3>&#9835; Profile song</h3>
+          <div class="b"><button type="button" aria-label="Play">&#9654;</button><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span class="now">profile song</span></div>
+        </div>
+
+        <div class="box year">
+          <h3><span data-year="year">2026</span> so far</h3>
+          <div class="b">
+            <div><b data-year="miles">&mdash;</b><span>miles</span></div>
+            <div><b data-year="flights">&mdash;</b><span>flights</span></div>
+            <div><b data-year="countries">&mdash;</b><span>countries</span></div>
+            <div><b data-year="states">&mdash;</b><span>states</span></div>
+            <div><b data-year="workouts">&mdash;</b><span>workouts</span></div>
+          </div>
+        </div>
+
         <div class="box blog">
           <h3>Latest blog entry</h3>
           <div class="b"><p><small>12/24/2026</small><br>Placeholder: a line or two on what you're up to.</p></div>
@@ -162,6 +211,17 @@
             <a href="#"><span class="ph">?</span>ur pic</a>
           </div>
         </div>
+        <div class="box c" id="wall">
+          <h3>The Wall</h3>
+          <div class="b">
+            <form class="wall-form">
+              <input name="name" maxlength="40" placeholder="ur name" autocomplete="name" required />
+              <textarea name="text" maxlength="500" rows="3" placeholder="write something on Ryan's wall..." required></textarea>
+              <div class="row"><span class="msg" aria-live="polite"></span><button type="submit">post</button></div>
+            </form>
+            <div class="wall-posts"><p class="empty">loading the wall&hellip;</p></div>
+          </div>
+        </div>
       </main>
     </div>
     <div class="foot">
@@ -170,5 +230,6 @@
     </div>
   </div>
   <script src="where.js"></script>
+  <script src="social.js"></script>
 </body>
 </html>

@@ -92,6 +92,12 @@ export default async function middleware(request) {
     return redirect(back);
   }
 
+  // The Wall and Poke API (api/friends.js): friends only, served as is.
+  if (url.pathname.startsWith('/api/')) {
+    if (!signedIn) return new Response('{"error":"not signed in"}', { status: 401, headers: { 'Content-Type': 'application/json' } });
+    return;
+  }
+
   if (path === '/signout') {
     return redirect(home, cookieBase + '; Max-Age=0');
   }
