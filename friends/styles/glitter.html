@@ -12,14 +12,15 @@
   <style>
     /* The same "space" profile after a night of copy-pasted layout codes: starfield, glitter title, marquee, hit counter. */
     :root { --pink: #ff4fd8; --cyan: #3ff5ff; --lime: #b6ff3b; --ink: #f2f2ff; --muted: #a9a3d9; --box: rgba(12,6,40,.82);
+      --star: #ffe14f; --bg1: #07031a; --bg2: #1a0b3d; --h3a: #8a2be2; --h3c1: #0aa7b5; --h3c2: #3a3af0; --glowp: rgba(255,79,216,.35); --glowc: rgba(63,245,255,.3);
       --land: #2b2460; --visit: #3ff5ff; --lived: #ff4fd8; --passed: #5b5296; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { color: var(--ink); font: 20px/1.25 "VT323", "Courier New", monospace; background: #07031a;
+    body { color: var(--ink); font: 20px/1.25 "VT323", "Courier New", monospace; background: var(--bg1);
       background-image:
         radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 120px 80px, #fff, transparent),
         radial-gradient(1.5px 1.5px at 200px 160px, #ffd, transparent), radial-gradient(1px 1px at 60px 190px, #cff, transparent),
         radial-gradient(1px 1px at 170px 20px, #fcf, transparent), radial-gradient(2px 2px at 240px 240px, #fff, transparent),
-        linear-gradient(#07031a, #1a0b3d 60%, #07031a);
+        linear-gradient(var(--bg1), var(--bg2) 60%, var(--bg1));
       background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100%; background-attachment: fixed; }
     a { color: var(--cyan); } a:hover { color: var(--lime); }
     .marq { background: #000; border-bottom: 2px solid var(--pink); color: var(--lime); overflow: hidden; white-space: nowrap; font-size: 22px; padding: 3px 0; }
@@ -27,16 +28,16 @@
     @keyframes marq { to { transform: translateX(-100%); } }
     .page { max-width: 860px; margin: 26px auto 40px; padding: 0 12px; }
     .title { text-align: center; margin-bottom: 18px; }
-    .title h1 { font: 34px/1.3 "Press Start 2P", monospace; background: linear-gradient(90deg, #ff4fd8, #ffe14f, #3ff5ff, #b6ff3b, #ff4fd8); background-size: 300% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; filter: drop-shadow(0 0 6px rgba(255,79,216,.6)); }
+    .title h1 { font: 34px/1.3 "Press Start 2P", monospace; background: linear-gradient(90deg, var(--pink), var(--star), var(--cyan), var(--lime), var(--pink)); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; filter: drop-shadow(0 0 6px var(--glowp)); }
     @keyframes shimmer { to { background-position: 300% 0; } }
     .title p { color: var(--muted); margin-top: 6px; }
-    .sparkle { color: #ffe14f; animation: blink 1.2s steps(2) infinite; } @keyframes blink { 50% { opacity: .15; } }
+    .sparkle { color: var(--star); animation: blink 1.2s steps(2) infinite; } @keyframes blink { 50% { opacity: .15; } }
     .grid { display: grid; grid-template-columns: 290px 1fr; gap: 16px; }
-    .box { background: var(--box); border: 2px solid var(--pink); box-shadow: 0 0 14px rgba(255,79,216,.35); margin-bottom: 16px; }
-    .box.c { border-color: var(--cyan); box-shadow: 0 0 14px rgba(63,245,255,.3); }
-    .box h3 { font: 11px/1 "Press Start 2P", monospace; padding: 8px 10px; background: linear-gradient(90deg, var(--pink), #8a2be2); color: #fff; text-shadow: 1px 1px 0 #000; }
-    .box.c h3 { background: linear-gradient(90deg, #0aa7b5, #3a3af0); }
+    .box { background: var(--box); border: 2px solid var(--pink); box-shadow: 0 0 14px var(--glowp); margin-bottom: 16px; }
+    .box.c { border-color: var(--cyan); box-shadow: 0 0 14px var(--glowc); }
+    .box h3 { font: 11px/1 "Press Start 2P", monospace; padding: 8px 10px; background: linear-gradient(90deg, var(--pink), var(--h3a)); color: #fff; text-shadow: 1px 1px 0 #000; }
+    .box.c h3 { background: linear-gradient(90deg, var(--h3c1), var(--h3c2)); }
     .box .b { padding: 10px 12px; }
     .pic { padding: 10px; text-align: center; } .pic img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; border: 3px solid #fff; box-shadow: 0 0 0 3px var(--pink); display: block; }
     .mood { margin-top: 8px; } .mood b { color: var(--pink); }
@@ -59,13 +60,13 @@
     .fmap { min-height: 160px; background: rgba(0,0,0,.35); }
     .fmap[hidden] { display: none; }
     .fmap svg { display: block; width: 100%; height: auto; }
-    .fmap path { fill: var(--land); stroke: #07031a; stroke-width: .7; }
+    .fmap path { fill: var(--land); stroke: var(--bg1); stroke-width: .7; }
     [data-fmap="us"] path { stroke-width: 1.2; }
     .fmap .v { fill: var(--visit); cursor: pointer; } .fmap .l { fill: var(--lived); cursor: pointer; } .fmap .p { fill: var(--passed); cursor: pointer; }
-    .fmap .dot { stroke: #07031a; stroke-width: 1.5; }
+    .fmap .dot { stroke: var(--bg1); stroke-width: 1.5; }
     .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: var(--lime); }
-    .fmap .city { fill: #ffe14f; stroke: #07031a; stroke-width: 1; }
-    .fmap .clab { font: 22px "VT323", monospace; fill: #fff; paint-order: stroke; stroke: #07031a; stroke-width: 4px; pointer-events: none; }
+    .fmap .city { fill: var(--star); stroke: var(--bg1); stroke-width: 1; }
+    .fmap .clab { font: 22px "VT323", monospace; fill: #fff; paint-order: stroke; stroke: var(--bg1); stroke-width: 4px; pointer-events: none; }
     .zoomctl button { background: #000 !important; color: var(--cyan) !important; border-color: var(--cyan) !important; }
     .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); background: #000; border: 2px solid var(--lime); padding: 4px 9px; white-space: nowrap; opacity: 0; z-index: 3; }
     .tip.on { opacity: 1; } .tip b { display: block; color: var(--lime); } .tip span { color: var(--muted); }
@@ -84,6 +85,22 @@
     .btn88 { display: inline-block; width: 88px; height: 31px; border: 1px solid #fff; font: 7px/29px "Press Start 2P", monospace; color: #000; margin: 0 3px; vertical-align: middle; }
     @media (prefers-reduced-motion: reduce) { .marq span, .title h1, .sparkle, .song .eq i { animation: none; } .marq span { padding-left: 0; } }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .title h1 { font-size: 22px; } .pic img { max-width: 220px; margin: 0 auto; } }
+    /* Color schemes (temporary, while choosing): same page, different palette. */
+    body[data-scheme="ice"] { --pink: #7fd8ff; --cyan: #c9f6ff; --lime: #ffffff; --ink: #eef8ff; --muted: #93b4d6; --box: rgba(4,14,34,.84);
+      --star: #bfe9ff; --bg1: #020a1a; --bg2: #0b2447; --h3a: #2c5fd6; --h3c1: #3aa0c8; --h3c2: #6b7cff; --glowp: rgba(127,216,255,.4); --glowc: rgba(201,246,255,.3);
+      --land: #16304f; --visit: #7fd8ff; --lived: #ffffff; --passed: #33557d; }
+    body[data-scheme="ember"] { --pink: #ff5a36; --cyan: #ffb03a; --lime: #ffe066; --ink: #fff2e6; --muted: #c9a48e; --box: rgba(28,8,6,.84);
+      --star: #ffd23f; --bg1: #0d0303; --bg2: #3a0c08; --h3a: #b3122e; --h3c1: #d9771c; --h3c2: #b3122e; --glowp: rgba(255,90,54,.4); --glowc: rgba(255,176,58,.3);
+      --land: #3a1a12; --visit: #ffb03a; --lived: #ff5a36; --passed: #6b3a28; }
+    body[data-scheme="aurora"] { --pink: #3dffa8; --cyan: #b48cff; --lime: #e7ff6b; --ink: #ecfff6; --muted: #9cc6b8; --box: rgba(3,18,22,.84);
+      --star: #e7ff6b; --bg1: #01080c; --bg2: #0a2a2e; --h3a: #0f8f86; --h3c1: #7b4fe0; --h3c2: #3d6bff; --glowp: rgba(61,255,168,.35); --glowc: rgba(180,140,255,.35);
+      --land: #143238; --visit: #b48cff; --lived: #3dffa8; --passed: #2e5257; }
+    body[data-scheme="mono"] { --pink: #ff2e88; --cyan: #f5f5f5; --lime: #ff2e88; --ink: #f5f5f5; --muted: #a0a0a0; --box: rgba(10,10,12,.86);
+      --star: #ffffff; --bg1: #050506; --bg2: #18181c; --h3a: #7a0f42; --h3c1: #3a3a42; --h3c2: #0f0f12; --glowp: rgba(255,46,136,.35); --glowc: rgba(255,255,255,.18);
+      --land: #26262c; --visit: #f5f5f5; --lived: #ff2e88; --passed: #4a4a52; }
+    .schemes { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 6px; align-items: center; background: #14181f; padding: 6px 10px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.4); font: 600 12px system-ui, sans-serif; color: #fff; }
+    .schemes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+    .schemes button[aria-pressed="true"] { border-color: #fff; }
   </style>
 </head>
 <body>
@@ -138,7 +155,7 @@
             <div class="tabs" role="tablist"><button data-tab="world">World</button><button data-tab="us">USA</button></div>
             <div class="fmap" data-fmap="world"></div>
             <div class="fmap" data-fmap="us"></div>
-            <div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span style="color:#ffe14f">&#9733; Cities I've lived in</span></div>
+            <div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span style="color:var(--star)">&#9733; Cities I've lived in</span></div>
             <p class="places" data-list data-sep=" &middot; "></p>
           </div>
         </div>
@@ -164,6 +181,23 @@
     </div>
   </div>
   <a href="../" style="position:fixed;left:16px;bottom:16px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
+  <!-- Temporary while choosing a color scheme -->
+  <div class="schemes" role="group" aria-label="Color scheme"><span>Colors</span>
+    <button data-s="" title="Original" style="background:linear-gradient(135deg,#ff4fd8 50%,#3ff5ff 50%)"></button>
+    <button data-s="ice" title="Ice" style="background:linear-gradient(135deg,#7fd8ff 50%,#0b2447 50%)"></button>
+    <button data-s="ember" title="Ember" style="background:linear-gradient(135deg,#ff5a36 50%,#ffb03a 50%)"></button>
+    <button data-s="aurora" title="Aurora" style="background:linear-gradient(135deg,#3dffa8 50%,#b48cff 50%)"></button>
+    <button data-s="mono" title="Mono + pink" style="background:linear-gradient(135deg,#ff2e88 50%,#f5f5f5 50%)"></button>
+  </div>
+  <script>
+    (function () {
+      var bs = document.querySelectorAll('.schemes button');
+      function set(v) { if (v) document.body.setAttribute('data-scheme', v); else document.body.removeAttribute('data-scheme');
+        bs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-s') === v); }); history.replaceState(null, '', v ? '?scheme=' + v : location.pathname); }
+      bs.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-s')); }); });
+      set(new URLSearchParams(location.search).get('scheme') || '');
+    })();
+  </script>
   <script src="../where.js"></script>
 </body>
 </html>
