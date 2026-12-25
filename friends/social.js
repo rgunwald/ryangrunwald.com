@@ -35,6 +35,16 @@
     }
   }
 
+  // ---- Switch friend code: click to copy
+  document.querySelectorAll('.fcode').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var code = a.getAttribute('data-code'), sm = a.querySelector('small');
+      var done = function () { a.classList.add('copied'); sm.textContent = 'copied!'; setTimeout(function () { a.classList.remove('copied'); sm.textContent = code; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {}); else done();
+    });
+  });
+
   // ---- Poke + Wall
   var pokeBtn = $('.poke button'), pokeN = $('[data-pokes]'), wall = $('.wall-posts'), form = $('.wall-form');
   function setPokes(n) { if (pokeN) pokeN.textContent = n === 1 ? 'poked 1 time' : 'poked ' + n + ' times'; }
