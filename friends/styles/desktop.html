@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Friends of Ryan · Desktop</title>
+  <script src="../places.js"></script>
+  <style>
+    /* A generic turn-of-the-millennium desktop: teal wallpaper, grey bevelled windows, a buddy list with an away message. */
+    :root { --face: #c0c0c0; --hi: #fff; --lo: #808080; --dk: #000; --title: linear-gradient(90deg, #0a246a, #a6caf0); --ink: #000;
+      --land: #dcdcdc; --visit: #3a6ea5; --lived: #0a246a; --passed: #a9c3dd; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body { background: #008080; color: var(--ink); font: 12px/1.35 Tahoma, "MS Sans Serif", Verdana, sans-serif; padding-bottom: 34px; }
+    a { color: #00c; }
+    .bevel { border: 2px solid; border-color: var(--hi) var(--dk) var(--dk) var(--hi); box-shadow: inset -1px -1px 0 var(--lo), inset 1px 1px 0 #dfdfdf; }
+    .sunk { border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); box-shadow: inset 1px 1px 0 var(--dk); background: #fff; }
+    .desk { position: relative; max-width: 1180px; margin: 0 auto; padding: 16px 16px 20px 104px; display: grid; grid-template-columns: 1fr 250px; gap: 16px; align-items: start; }
+    .icons { position: absolute; left: 14px; top: 16px; display: grid; gap: 18px; width: 76px; }
+    .icons a { color: #fff; text-decoration: none; text-align: center; font-size: 11px; display: grid; justify-items: center; gap: 4px; }
+    .icons a span { padding: 0 2px; } .icons a:focus span, .icons a:hover span { background: #0a246a; outline: 1px dotted #fff; }
+    .icons .ic { width: 34px; height: 34px; display: grid; place-items: center; font-size: 26px; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.5)); }
+    .win { background: var(--face); padding: 3px; position: relative; }
+    .win.drag { z-index: 20; }
+    .tb { background: var(--title); color: #fff; font-weight: bold; padding: 3px 4px 3px 6px; display: flex; align-items: center; gap: 6px; cursor: default; user-select: none; }
+    .tb .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tb .ctl { display: flex; gap: 2px; } .tb .ctl b { width: 16px; height: 14px; background: var(--face); color: #000; font: bold 9px/10px Tahoma, sans-serif; display: grid; place-items: center; }
+    .menu { display: flex; gap: 12px; padding: 3px 6px; } .menu u { text-decoration: none; } .menu span::first-letter { text-decoration: underline; }
+    .body { padding: 8px; }
+    .status { display: flex; gap: 3px; margin-top: 3px; } .status div { padding: 2px 6px; flex: 1; border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+    .btn { font: 12px Tahoma, sans-serif; background: var(--face); padding: 3px 12px; cursor: pointer; color: #000; }
+    .btn:active, .btn[aria-selected="true"] { border-color: var(--dk) var(--hi) var(--hi) var(--dk); box-shadow: inset 1px 1px 0 var(--lo); font-weight: bold; }
+
+    [data-where] { position: relative; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+    .fmap { min-height: 160px; }
+    .fmap[hidden] { display: none; }
+    .fmap svg { display: block; width: 100%; height: auto; }
+    .fmap path { fill: var(--land); stroke: #fff; stroke-width: .7; }
+    [data-fmap="us"] path { stroke-width: 1.2; }
+    .fmap .v { fill: var(--visit); cursor: pointer; } .fmap .l { fill: var(--lived); cursor: pointer; } .fmap .p { fill: var(--passed); cursor: pointer; }
+    .fmap .dot { stroke: #fff; stroke-width: 1.5; }
+    .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: #008080; }
+    .fmap .city { fill: #ffd400; stroke: #000; stroke-width: 1; }
+    .fmap .clab { font: bold 13px Tahoma, sans-serif; fill: #000; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+    .zoomctl button { border-radius: 0 !important; background: var(--face) !important; border: 2px solid !important; border-color: var(--hi) var(--dk) var(--dk) var(--hi) !important; box-shadow: none !important; }
+    .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); background: #ffffe1; border: 1px solid #000; padding: 2px 6px; font-size: 11px; white-space: nowrap; opacity: 0; z-index: 3; }
+    .tip.on { opacity: 1; } .tip b { display: block; } .tip span { color: #555; }
+    .key { display: flex; gap: 12px; flex-wrap: wrap; } .key i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border: 1px solid #000; }
+    .places { margin-top: 6px; padding: 4px 6px; max-height: 64px; overflow: auto; } .places .pl.l { font-weight: bold; }
+
+    .buddy .away { padding: 8px; margin-bottom: 6px; }
+    .buddy .away b { color: #0a246a; } .buddy .away p { margin-top: 4px; font-family: "Comic Sans MS", "Comic Neue", cursive; color: #c00; font-size: 13px; }
+    .buddy .me { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; } .buddy .me img { width: 48px; height: 48px; object-fit: cover; object-position: top; }
+    .tree { padding: 4px 6px; } .tree .grp { font-weight: bold; margin-top: 4px; } .tree .grp::before { content: "\25BE  "; }
+    .tree a { display: flex; align-items: center; gap: 6px; padding: 2px 0 2px 14px; color: #000; text-decoration: none; } .tree a:hover { background: #0a246a; color: #fff; }
+    .tree svg { width: 13px; height: 13px; flex: none; } .tree .off { color: #888; padding-left: 14px; }
+    .folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 120px)); gap: 14px; padding: 10px; }
+    .folder a { text-align: center; color: #000; text-decoration: none; font-size: 11px; } .folder img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #888; margin-bottom: 3px; }
+    .folder a:hover span { background: #0a246a; color: #fff; }
+    .note { font: 13px/1.5 "Lucida Console", "Courier New", monospace; padding: 8px; white-space: pre-wrap; min-height: 120px; }
+    .col { display: grid; gap: 16px; align-content: start; }
+    .task { position: fixed; left: 0; right: 0; bottom: 0; height: 32px; background: var(--face); border-top: 2px solid var(--hi); display: flex; align-items: center; gap: 4px; padding: 0 3px; z-index: 30; }
+    .task .start { font-weight: bold; padding: 2px 8px; display: flex; align-items: center; gap: 5px; } .task .start i { width: 14px; height: 14px; background: conic-gradient(#e33 0 25%, #3a3 0 50%, #fc0 0 75%, #36f 0); }
+    .task .item { padding: 2px 8px; max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .task .tray { margin-left: auto; padding: 3px 10px; border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+    @media (max-width: 860px) {
+      .desk { grid-template-columns: 1fr; padding: 12px 10px; } .icons { display: none; }
+      .task .item { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="desk">
+    <nav class="icons">
+      <a href="#mapwin"><span class="ic">&#127758;</span><span>Where I've Been</span></a>
+      <a href="#pics"><span class="ic">&#128193;</span><span>My Pictures</span></a>
+      <a href="#notes"><span class="ic">&#128221;</span><span>currently.txt</span></a>
+      <a href="https://www.ryangrunwald.com"><span class="ic">&#127760;</span><span>Main Site</span></a>
+      <a href="../signout"><span class="ic">&#128682;</span><span>Log Off</span></a>
+    </nav>
+
+    <div class="col">
+      <section class="win bevel" id="mapwin">
+        <div class="tb"><span class="t">&#127758; Where I've Been - Map Viewer</span><span class="ctl"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+        <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+        <div class="body" data-where>
+          <div class="tabs" role="tablist"><button class="btn bevel" data-tab="world">World</button><button class="btn bevel" data-tab="us">United States</button></div>
+          <div class="sunk"><div class="fmap" data-fmap="world"></div><div class="fmap" data-fmap="us"></div></div>
+          <div class="places sunk" data-list></div>
+          <div class="status">
+            <div><span data-count="countries">0</span> countries &middot; <span data-count="states">0</span> states &middot; <span data-count="pct">0%</span> of the world</div>
+            <div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span>&#9733; Lived</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="win bevel" id="pics">
+        <div class="tb"><span class="t">&#128193; My Pictures</span><span class="ctl"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+        <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span></div>
+        <div class="sunk folder">
+          <a href="#pics"><img src="/static/img/xmap/id.jpg" alt="" /><span>jakarta.jpg</span></a>
+          <a href="#pics"><img src="/static/img/xmap/bt.jpg" alt="" /><span>bhutan.jpg</span></a>
+          <a href="#pics"><img src="/static/img/xmap/co.jpg" alt="" /><span>colombia.jpg</span></a>
+          <a href="#pics"><img src="/static/img/xmap/oss.jpg" alt="" /><span>deployed.jpg</span></a>
+        </div>
+        <div class="status"><div>4 object(s)</div><div>My Computer</div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="win bevel buddy">
+        <div class="tb"><span class="t">Buddy List</span><span class="ctl"><b>_</b><b>&times;</b></span></div>
+        <div class="body">
+          <div class="me"><img class="sunk" src="/img/ryan.jpg" alt="" /><div><b>Ryan</b><br><span style="color:#888">(Away)</span></div></div>
+          <div class="away sunk"><b>Away message:</b><p>brb ~ placeholder: a line or two on what you're up to</p></div>
+          <div class="tree sunk">
+            <div class="grp">Find Ryan (3/3)</div>
+            <a href="#instagram" data-todo="Instagram link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
+            <a href="#facebook" data-todo="Facebook link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg>Facebook</a>
+            <a href="mailto:hello@ryangrunwald.com">&#9993; E-mail</a>
+            <div class="grp">Offline (1/1)</div>
+            <div class="off">Main site (<a href="https://www.ryangrunwald.com" style="display:inline;padding:0;color:#00c">open</a>)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="win bevel" id="notes">
+        <div class="tb"><span class="t">&#128221; currently.txt - Notepad</span><span class="ctl"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+        <div class="menu"><span>File</span><span>Edit</span><span>Format</span></div>
+        <div class="sunk note">READING:   nothing yet
+WATCHING:  taking suggestions
+LISTENING: nothing yet
+
+-- updated 12/24/2026
+please don't share the answer :)</div>
+      </section>
+    </div>
+  </div>
+
+  <div class="task">
+    <span class="start btn bevel"><i></i>Start</span>
+    <span class="item btn bevel" style="font-weight:bold">Where I've Been</span><span class="item btn bevel">My Pictures</span><span class="item btn bevel">Buddy List</span>
+    <span class="tray" id="clock">12:00 PM</span>
+  </div>
+  <a href="../" style="position:fixed;left:16px;bottom:44px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
+  <script src="../where.js"></script>
+  <script>
+    (function () {
+      var c = document.getElementById('clock');
+      function tick() { c.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+      tick(); setInterval(tick, 15000);
+      // Drag windows by their title bars on wide screens; they snap back on reload.
+      document.querySelectorAll('.win .tb').forEach(function (tb) {
+        var win = tb.parentNode, sx, sy, ox = 0, oy = 0;
+        tb.addEventListener('pointerdown', function (e) {
+          if (innerWidth < 860 || e.target.closest('.ctl')) return;
+          sx = e.clientX - ox; sy = e.clientY - oy; win.classList.add('drag'); tb.setPointerCapture(e.pointerId);
+        });
+        tb.addEventListener('pointermove', function (e) {
+          if (!win.classList.contains('drag')) return;
+          ox = e.clientX - sx; oy = e.clientY - sy; win.style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
+        });
+        tb.addEventListener('pointerup', function () { win.classList.remove('drag'); win.style.zIndex = ++window.__z || (window.__z = 21); });
+      });
+    })();
+  </script>
+</body>
+</html>
