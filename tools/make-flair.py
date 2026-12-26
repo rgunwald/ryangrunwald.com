@@ -40,11 +40,11 @@ def logo_pin(name, bg, ring, size=64):
     o = 50 - size / 2
     pin(name, bg, f'<image href="{uri}" x="{o}" y="{o}" width="{size}" height="{size}" preserveAspectRatio="xMidYMid meet"/>', ring=ring)
 
-logo_pin('badgers', '#ffffff', '#c5050c', 80)
+logo_pin('badgers', '#ffffff', '#c5050c', 70)
 logo_pin('packers', '#ffb612', '#203731', 90)
 logo_pin('brewers', '#12284b', '#ffc52f', 92)
 logo_pin('bucks', '#eee1c6', '#00471b', 90)
-logo_pin('harvard', '#ffffff', '#a51c30', 76)
+logo_pin('harvard', '#ffffff', '#a51c30', 66)
 
 # 5. Wisconsin outline with a heart on Oshkosh
 f = [f for f in json.load(open('/tmp/mapdata/ne_50m_admin_1_states_provinces_lakes.geojson'))['features']

@@ -21,11 +21,19 @@ def d_of(g,nd=1):
             out+='M'+'L'.join(f'{x:.{nd}f} {y:.{nd}f}' for x,y in pts)+'Z'
     return out
 
-# ---- World: Mercator, 80N to 58S, Antarctica left off ----
-WW=1000; LATN,LATS=80,-58
-merc=lambda lat: math.log(math.tan(math.pi/4+math.radians(lat)/2))
-sc=WW/(2*math.pi); yN=merc(LATN); yS=merc(LATS); WH=round((yN-yS)*sc)
-P=lambda lon,lat,z=None: ((lon+180)/360*WW,(yN-merc(max(min(lat,LATN),LATS)))*sc)
+# ---- World: Equal Earth (Savric, Jenny & Patterson 2018), 84N to 58S, Antarctica left off ----
+# Keeps high latitudes (Canada, Russia, Greenland) at their true size, unlike Mercator.
+WW=1000; LATN,LATS=84,-58
+A1,A2,A3,A4=1.340264,-0.081106,0.000893,0.003796; M=math.sqrt(3)/2
+def ee(lon,lat):
+    t=math.asin(M*math.sin(math.radians(lat))); t2=t*t; t6=t2**3
+    x=math.radians(lon)*math.cos(t)/(M*(A1+3*A2*t2+t6*(7*A3+9*A4*t2)))
+    y=t*(A1+A2*t2+t6*(A3+A4*t2))
+    return x,y
+XM=ee(180,0)[0]; YN=ee(0,LATN)[1]; YS=ee(0,LATS)[1]
+sc=WW/(2*XM); WH=round((YN-YS)*sc)
+def P(lon,lat,z=None):
+    x,y=ee(lon,max(min(lat,LATN),LATS)); return ((x+XM)*sc,(YN-y)*sc)
 world=[]
 from shapely.ops import unary_union
 cfeats=json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features']
