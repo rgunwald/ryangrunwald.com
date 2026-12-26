@@ -94,13 +94,10 @@
     .poke button, .wall-form button, .player button { font: 10px "Press Start 2P", monospace; background: #000; color: var(--lime); border: 2px solid var(--lime); padding: 8px 12px; cursor: pointer; }
     .poke button:hover, .wall-form button:hover, .player button:hover { background: var(--lime); color: #000; }
     .poke button:disabled { opacity: .6; cursor: default; } .poke small { color: var(--muted); }
-    .flair { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .pin { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; width: 78px; height: 78px; border-radius: 50%; padding: 8px; font: 15px/1.05 "VT323", monospace; color: #000;
-      box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), inset 0 3px 0 rgba(255,255,255,.45), 0 3px 8px rgba(0,0,0,.5); transition: transform .2s; }
-    .pin i { font-style: normal; font-size: 24px; line-height: 1; filter: drop-shadow(0 1px 0 rgba(255,255,255,.5)); }
-    .pin { width: 88px; height: 88px; font-size: 14px; }
+    .flair { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .pin { width: 88px; height: 88px; border-radius: 50%; box-shadow: 0 3px 0 rgba(0,0,0,.5), 0 0 10px rgba(255,255,255,.15); transition: transform .15s; }
+    .pin img { display: block; width: 100%; height: 100%; }
     .pin:nth-child(odd) { transform: rotate(-8deg); } .pin:nth-child(even) { transform: rotate(6deg); } .pin:hover { transform: scale(1.12) rotate(0); }
-    .pin.p0 { background: var(--pink); } .pin.p1 { background: var(--cyan); } .pin.p2 { background: var(--lime); } .pin.p3 { background: var(--star); } .pin.p4 { background: #fff; } .pin.p5 { background: #b48cff; }
     .player .b { display: flex; align-items: center; gap: 12px; }
     .player button { width: 40px; height: 34px; padding: 0; font-size: 12px; } .player button:disabled { opacity: .4; cursor: default; }
     .player .now { flex: 1; color: var(--ink); font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -168,6 +165,14 @@
             <div><b data-year="workouts">&mdash;</b><span>workouts</span></div>
           </div>
         </div>
+        <div class="box c">
+          <h3>Currently</h3>
+          <dl class="b cur">
+            <dt>watching::</dt><dd>taking suggestions</dd>
+            <dt>reading::</dt><dd>nothing yet</dd>
+            <dt>playing::</dt><dd>nothing yet</dd>
+          </dl>
+        </div>
       </aside>
 
       <main>
@@ -210,17 +215,8 @@
         </div>
 
         <div class="box">
-          <h3>Currently</h3>
-          <dl class="b cur">
-            <dt>watching::</dt><dd>taking suggestions</dd>
-            <dt>reading::</dt><dd>nothing yet</dd>
-            <dt>playing::</dt><dd>nothing yet</dd>
-          </dl>
-        </div>
-
-        <div class="box c">
           <h3>Flair</h3>
-          <div class="b flair"><span class="pin p0"><i aria-hidden="true">&#128506;&#65039;</i>map nerd</span><span class="pin p1"><i aria-hidden="true">&#127482;&#127480;</i>47/50 states</span><span class="pin p2"><i aria-hidden="true">&#127836;</i>will travel for food</span><span class="pin p3"><i aria-hidden="true">&#129472;</i>cheesehead</span><span class="pin p4"><i aria-hidden="true">&#9749;</i>coffee first</span><span class="pin p5"><i aria-hidden="true">&#128205;</i>ask me about my map</span><span class="pin p0"><i aria-hidden="true">&#128220;</i>policy wonk</span><span class="pin p1"><i aria-hidden="true">&#9992;&#65039;</i>flight tested</span><span class="pin p2"><i aria-hidden="true">&#127944;</i>go pack go</span><span class="pin p3"><i aria-hidden="true">&#10084;&#65039;</i>I &#9829; WI</span><span class="pin p4"><i aria-hidden="true">&#129695;</i>window seat</span><span class="pin p5"><i aria-hidden="true">&#128514;</i>dad jokes</span></div>
+          <div class="b flair"><span class="pin"><img src="flair/badgers.svg" alt="Wisconsin Badgers" title="Wisconsin Badgers" width="88" height="88"></span><span class="pin"><img src="flair/packers.svg" alt="Green Bay Packers" title="Green Bay Packers" width="88" height="88"></span><span class="pin"><img src="flair/brewers.svg" alt="Milwaukee Brewers" title="Milwaukee Brewers" width="88" height="88"></span><span class="pin"><img src="flair/bucks.svg" alt="Milwaukee Bucks" title="Milwaukee Bucks" width="88" height="88"></span><span class="pin"><img src="flair/wisconsin.svg" alt="Wisconsin" title="Wisconsin" width="88" height="88"></span><span class="pin"><img src="flair/harvard.svg" alt="Harvard" title="Harvard" width="88" height="88"></span><span class="pin"><img src="flair/window-seat.svg" alt="Window seat" title="Window seat" width="88" height="88"></span><span class="pin"><img src="flair/sailing.svg" alt="Sailing" title="Sailing" width="88" height="88"></span></div>
         </div>
       </main>
     </div>
