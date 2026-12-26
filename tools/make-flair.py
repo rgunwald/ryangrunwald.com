@@ -34,13 +34,15 @@ def pin(name, bg, body, ring='#fff', top=None, bottom=None):
 # 1-4, 6. Official logos (team/school marks, used for a personal fan page),
 # downloaded from Wikimedia to friends/flair/logos/, embedded as data URIs.
 import base64
-def logo_pin(name, bg, ring, size=64):
-    raw = open(os.path.join(OUT, 'logos', name + '.svg'), 'rb').read()
-    uri = 'data:image/svg+xml;base64,' + base64.b64encode(raw).decode()
+def logo_pin(name, bg, ring, size=64, src=None):
+    src = src or name + '.svg'
+    raw = open(os.path.join(OUT, 'logos', src), 'rb').read()
+    mime = 'image/png' if src.endswith('.png') else 'image/svg+xml'
+    uri = f'data:{mime};base64,' + base64.b64encode(raw).decode()
     o = 50 - size / 2
     pin(name, bg, f'<image href="{uri}" x="{o}" y="{o}" width="{size}" height="{size}" preserveAspectRatio="xMidYMid meet"/>', ring=ring)
 
-logo_pin('badgers', '#ffffff', '#c5050c', 70)
+logo_pin('badgers', '#ffffff', '#c5050c', 80, src='bucky.png')  # Bucky (image from Ryan)
 logo_pin('packers', '#ffb612', '#203731', 90)
 logo_pin('brewers', '#12284b', '#ffc52f', 92)
 logo_pin('bucks', '#eee1c6', '#00471b', 90)
