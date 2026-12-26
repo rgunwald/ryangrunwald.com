@@ -14,7 +14,7 @@ os.makedirs(OUT, exist_ok=True)
 FONT = "font-family=\"'Arial Black','Arial',sans-serif\" font-weight=\"900\""
 
 
-def pin(name, bg, body, ring='#fff', top=None, bottom=None, tc='#fff'):
+def pin(name, bg, body, ring='#fff', top=None, bottom=None):
     arcs = ''
     if top:
         arcs += f'<text {FONT} font-size="12" fill="{tc}" letter-spacing="1.5" text-anchor="middle"><textPath href="#t" startOffset="50%">{top}</textPath></text>'
@@ -31,39 +31,20 @@ def pin(name, bg, body, ring='#fff', top=None, bottom=None, tc='#fff'):
     open(os.path.join(OUT, name + '.svg'), 'w').write(svg)
 
 
-# 1. Badgers: cardinal red, badger face
-pin('badgers', '#c5050c', '''
-<ellipse cx="50" cy="52" rx="22" ry="20" fill="#8a8a8a"/>
-<ellipse cx="31" cy="36" rx="6" ry="6" fill="#222"/><ellipse cx="69" cy="36" rx="6" ry="6" fill="#222"/>
-<ellipse cx="31" cy="36" rx="3" ry="3" fill="#ddd"/><ellipse cx="69" cy="36" rx="3" ry="3" fill="#ddd"/>
-<path d="M38,38 Q42,52 44,66 L56,66 Q58,52 62,38 Z" fill="#111"/>
-<path d="M45,30 L55,30 L54,70 L46,70 Z" fill="#fff"/>
-<path d="M30,48 Q38,44 44,50 Q38,58 30,54 Z" fill="#111"/><path d="M70,48 Q62,44 56,50 Q62,58 70,54 Z" fill="#111"/>
-<circle cx="38" cy="50" r="2.2" fill="#fff"/><circle cx="62" cy="50" r="2.2" fill="#fff"/>
-<ellipse cx="50" cy="70" rx="5" ry="3.5" fill="#111"/>''', top='ON WISCONSIN', bottom='BADGERS')
+# 1-4, 6. Official logos (team/school marks, used for a personal fan page),
+# downloaded from Wikimedia to friends/flair/logos/, embedded as data URIs.
+import base64
+def logo_pin(name, bg, ring, size=64):
+    raw = open(os.path.join(OUT, 'logos', name + '.svg'), 'rb').read()
+    uri = 'data:image/svg+xml;base64,' + base64.b64encode(raw).decode()
+    o = 50 - size / 2
+    pin(name, bg, f'<image href="{uri}" x="{o}" y="{o}" width="{size}" height="{size}" preserveAspectRatio="xMidYMid meet"/>', ring=ring)
 
-# 2. Packers: green and gold football
-pin('packers', '#203731', '''
-<g transform="rotate(-30 50 52)"><ellipse cx="50" cy="52" rx="24" ry="14" fill="#ffb612"/>
-<path d="M28,52 Q50,40 72,52" fill="none" stroke="#203731" stroke-width="1.5" opacity=".35"/>
-<path d="M38,52 H62" stroke="#fff" stroke-width="2.4"/>
-<path d="M41,48 V56 M45,48 V56 M49,48 V56 M53,48 V56 M57,48 V56" stroke="#fff" stroke-width="1.8"/></g>''',
-    ring='#ffb612', top='GO PACK GO', bottom='GREEN BAY', tc='#ffb612')
-
-# 3. Brewers: navy and gold baseball
-pin('brewers', '#12284b', '''
-<circle cx="50" cy="52" r="20" fill="#fff"/>
-<path d="M37,37 Q46,52 37,67" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-dasharray="2.2 2"/>
-<path d="M63,37 Q54,52 63,67" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-dasharray="2.2 2"/>''',
-    ring='#ffc52f', top='BREWERS', bottom='MILWAUKEE', tc='#ffc52f')
-
-# 4. Bucks: green and cream antlers
-pin('bucks', '#00471b', '''
-<g fill="none" stroke="#eee1c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M46,66 Q40,52 30,40 M36,48 L26,46 M33,44 L30,32 M40,55 L30,58"/>
-<path d="M54,66 Q60,52 70,40 M64,48 L74,46 M67,44 L70,32 M60,55 L70,58"/></g>
-<ellipse cx="50" cy="68" rx="7" ry="5" fill="#eee1c6"/>''',
-    ring='#eee1c6', top='FEAR THE DEER', bottom='BUCKS', tc='#eee1c6')
+logo_pin('badgers', '#ffffff', '#c5050c', 60)
+logo_pin('packers', '#ffb612', '#203731', 66)
+logo_pin('brewers', '#12284b', '#ffc52f', 92)
+logo_pin('bucks', '#eee1c6', '#00471b', 62)
+logo_pin('harvard', '#ffffff', '#a51c30', 58)
 
 # 5. Wisconsin outline with a heart on Oshkosh
 f = [f for f in json.load(open('/tmp/mapdata/ne_50m_admin_1_states_provinces_lakes.geojson'))['features']
@@ -86,13 +67,6 @@ heart = (f'<path transform="translate({hx:.1f} {hy:.1f}) scale(.55)" '
          'd="M0,6 C-9,-1 -6,-9 0,-4 C6,-9 9,-1 0,6Z" fill="#c5050c" stroke="#fff" stroke-width="1.2"/>')
 pin('wisconsin', '#2a6fdb', f'<rect width="100" height="100" fill="#7fc3ff"/><path d="{d}" fill="#fff8e1" stroke="#0d3b8c" stroke-width="1.4" stroke-linejoin="round"/>{heart}',
     ring='#0d3b8c')
-
-# 6. Harvard: crimson pennant
-pin('harvard', '#a51c30', '''
-<path d="M27,40 L80,52 L27,64 Z" fill="#fff"/>
-<rect x="23" y="37" width="4.5" height="34" rx="1.5" fill="#6b4a2b"/>
-<text x="46" y="55" font-family="Georgia,serif" font-weight="700" font-size="7.5" fill="#a51c30" text-anchor="middle">HARVARD</text>''',
-    top='CRIMSON', bottom='CAMBRIDGE')
 
 # 7. Window seat: plane window with clouds and sun
 pin('window-seat', '#dfe6ee', '''
