@@ -31,10 +31,11 @@ def wt(lon,lat):
     x=(math.radians(lon)*C1+2*math.cos(f)*math.sin(l)/sa)/2
     y=(f+math.sin(f)/sa)/2
     return x,y
-XM=wt(180,0)[0]; YN=wt(0,LATN)[1]; YS=wt(0,LATS)[1]
-sc=WW/(2*XM); WH=round((YN-YS)*sc)
+# The frame is cropped to the land itself (Alaska to eastern Russia, Greenland to
+# Tierra del Fuego) so the map fills the tile's full width; set after the countries load.
+WRAP=shape({'type':'Polygon','coordinates':[[(-180,-90),(-169.5,-90),(-169.5,90),(-180,90),(-180,-90)]]})
 def P(lon,lat,z=None):
-    x,y=wt(lon,max(min(lat,LATN),LATS)); return ((x+XM)*sc,(YN-y)*sc)
+    x,y=wt(lon,max(min(lat,LATN),LATS)); return ((x-X0)*sc,(Y1-y)*sc)
 world=[]
 from shapely.ops import unary_union
 cfeats=json.load(open('/tmp/mapdata/ne_50m_admin_0_countries.geojson'))['features']
@@ -44,11 +45,24 @@ extra={}
 for f in cfeats:
     c=f['properties']['ADM0_A3']
     if c in PART_OF: extra.setdefault(PART_OF[c],[]).append(shape(f['geometry']))
+def geom_of(f):
+    code=f['properties']['ADM0_A3']; geom=shape(f['geometry'])
+    if code in extra: geom=unary_union([geom]+extra[code])
+    if code in ('RUS','FJI'): geom=geom.difference(WRAP)  # drop slivers that wrap past the date line
+    return geom
+raw=[transform(lambda lo,la,z=None: wt(lo,max(min(la,LATN),LATS)),geom_of(f)) for f in cfeats
+     if f['properties']['ADM0_A3']!='ATA' and f['properties']['ADM0_A3'] not in PART_OF]
+# Frame on the larger land masses plus Hawaii; small Pacific islands farther out are cut off.
+parts=[q for g in raw for q in (g.geoms if hasattr(g,'geoms') else [g]) if q.area>0.0004]
+hi=transform(lambda lo,la,z=None: wt(lo,la),shape({'type':'Point','coordinates':(-160.3,22.2)}))
+X0=min(min(q.bounds[0] for q in parts),hi.x); X1=max(q.bounds[2] for q in parts)
+Y0=min(q.bounds[1] for q in parts); Y1=max(q.bounds[3] for q in parts)
+pad=(X1-X0)*0.008; X0-=pad; X1+=pad; Y0-=pad; Y1+=pad
+sc=WW/(X1-X0); WH=round((Y1-Y0)*sc)
 for f in cfeats:
     p=f['properties']; code=p['ADM0_A3']
     if code=='ATA' or code in PART_OF: continue
-    geom=shape(f['geometry'])
-    if code in extra: geom=unary_union([geom]+extra[code])
+    geom=geom_of(f)
     g=transform(P,geom).simplify(0.2)
     if g.is_empty: continue
     name={'United States of America':'United States'}.get(p['NAME'],p['NAME'])
