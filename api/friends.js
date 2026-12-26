@@ -20,9 +20,11 @@ const norm = (s) =>
     .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
 
 async function signedIn(request) {
-  const answers = (process.env.FRIENDS_ANSWERS || '').split('|').map(norm).filter(Boolean);
-  if (!answers.length) return false;
-  const data = new TextEncoder().encode('friends-v1:' + answers.join('|'));
+  // Same rule as middleware.js: questions split by ";", alternatives by "|".
+  const groups = (process.env.FRIENDS_ANSWERS || '').split(';')
+    .map((g) => g.split('|').map(norm).filter(Boolean)).filter((g) => g.length);
+  if (!groups.length) return false;
+  const data = new TextEncoder().encode('friends-v1:' + groups.map((g) => g.join('|')).join(';'));
   const buf = await crypto.subtle.digest('SHA-256', data);
   const good = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
   const all = request.headers.get('cookie') || '';

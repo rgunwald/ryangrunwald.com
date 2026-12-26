@@ -1,10 +1,11 @@
 // Friends-only page: friendsof.ryangrunwald.com
 //
 // Everything on the friendsof. host (and anything under /friends/ on any host)
-// sits behind a trivia question. The question is written in friends/gate.html.
-// Accepted answers live in the FRIENDS_ANSWERS environment variable on Vercel,
-// separated by "|", e.g. "oshkosh|oshkosh wi". Answers are compared ignoring
-// case, punctuation, extra spaces and a leading "the".
+// sits behind three trivia questions, written in friends/gate.html (fields a0, a1, a2).
+// Accepted answers live in the FRIENDS_ANSWERS environment variable on Vercel:
+// questions separated by ";", alternatives for one question by "|", e.g.
+// "2|two;oshkosh|oshkosh wi;orange". Every question must be right. Answers are
+// compared ignoring case, punctuation, extra spaces and a leading "the".
 // Changing FRIENDS_ANSWERS signs everyone out, since the cookie is derived from it.
 
 export const config = {
@@ -70,21 +71,22 @@ export default async function middleware(request) {
   const base = onFriendsHost ? '' : '/friends';
   const home = new URL(base + '/', url);
 
-  const answers = (process.env.FRIENDS_ANSWERS || '').split('|').map(norm).filter(Boolean);
-  const good = answers.length ? await token(answers.join('|')) : null;
+  const groups = (process.env.FRIENDS_ANSWERS || '').split(';')
+    .map((g) => g.split('|').map(norm).filter(Boolean)).filter((g) => g.length);
+  const good = groups.length ? await token(groups.map((g) => g.join('|')).join(';')) : null;
   const signedIn = good && readCookie(request, COOKIE) === good;
   const cookieBase = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax`;
 
   if (path.endsWith('/unlock') && request.method === 'POST') {
-    let guess = '';
+    let right = false;
     let next = home;
     try {
       const form = await request.formData();
-      guess = norm(form.get('answer'));
+      right = groups.length > 0 && groups.every((g, i) => g.includes(norm(form.get('a' + i))));
       const n = String(form.get('next') || '');
       if (/^\/[a-z0-9\/._-]*$/i.test(n) && !n.startsWith('//')) next = new URL(n, url);
     } catch {}
-    if (good && answers.includes(guess)) {
+    if (good && right) {
       return redirect(next, `${COOKIE}=${good}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     }
     const back = new URL(next);
