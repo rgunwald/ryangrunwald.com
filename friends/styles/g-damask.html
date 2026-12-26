@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ryan's Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="../places.js"></script>
+  <style>
+    /* The same "space" profile after a night of copy-pasted layout codes: starfield, glitter title, marquee, hit counter. */
+    :root { --pink: #ff4fd8; --cyan: #3ff5ff; --lime: #b6ff3b; --ink: #f2f2ff; --muted: #a9a3d9; --box: rgba(12,6,40,.82);
+      --land: #2b2460; --visit: #3ff5ff; --lived: #ff4fd8; --passed: #5b5296; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { color: var(--ink); font: 20px/1.25 "VT323", "Courier New", monospace; background: #07031a;
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 120px 80px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 200px 160px, #ffd, transparent), radial-gradient(1px 1px at 60px 190px, #cff, transparent),
+        radial-gradient(1px 1px at 170px 20px, #fcf, transparent), radial-gradient(2px 2px at 240px 240px, #fff, transparent),
+        linear-gradient(#07031a, #1a0b3d 60%, #07031a);
+      background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100%; background-attachment: fixed; }
+    a { color: var(--cyan); } a:hover { color: var(--lime); }
+    .marq { background: #000; border-bottom: 2px solid var(--pink); color: var(--lime); overflow: hidden; white-space: nowrap; font-size: 22px; padding: 3px 0; }
+    .marq span { display: inline-block; padding-left: 100%; animation: marq 22s linear infinite; }
+    @keyframes marq { to { transform: translateX(-100%); } }
+    .page { max-width: 860px; margin: 26px auto 40px; padding: 0 12px; }
+    .title { text-align: center; margin-bottom: 18px; }
+    .title h1 { font: 34px/1.3 "Press Start 2P", monospace; background: linear-gradient(90deg, #ff4fd8, #ffe14f, #3ff5ff, #b6ff3b, #ff4fd8); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; filter: drop-shadow(0 0 6px rgba(255,79,216,.6)); }
+    @keyframes shimmer { to { background-position: 300% 0; } }
+    .title p { color: var(--muted); margin-top: 6px; }
+    .sparkle { color: #ffe14f; animation: blink 1.2s steps(2) infinite; } @keyframes blink { 50% { opacity: .15; } }
+    .grid { display: grid; grid-template-columns: 290px 1fr; gap: 16px; }
+    .box { background: var(--box); border: 2px solid var(--pink); box-shadow: 0 0 14px rgba(255,79,216,.35); margin-bottom: 16px; }
+    .box.c { border-color: var(--cyan); box-shadow: 0 0 14px rgba(63,245,255,.3); }
+    .box h3 { font: 11px/1 "Press Start 2P", monospace; padding: 8px 10px; background: linear-gradient(90deg, var(--pink), #8a2be2); color: #fff; text-shadow: 1px 1px 0 #000; }
+    .box.c h3 { background: linear-gradient(90deg, #0aa7b5, #3a3af0); }
+    .box .b { padding: 10px 12px; }
+    .pic { padding: 10px; text-align: center; } .pic img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; border: 3px solid #fff; box-shadow: 0 0 0 3px var(--pink); display: block; }
+    .mood { margin-top: 8px; } .mood b { color: var(--pink); }
+    .online { color: var(--lime); } .online::before { content: "\2605 "; }
+    .links a { display: flex; align-items: center; gap: 8px; padding: 5px 0; text-decoration: none; font-size: 22px; } .links svg { width: 18px; height: 18px; flex: none; }
+    .links a:hover { text-shadow: 0 0 8px currentColor; }
+    .counter { text-align: center; } .counter .digits { display: inline-flex; gap: 2px; margin-top: 4px; }
+    .counter .digits span { background: #000; color: var(--lime); border: 1px solid #333; font: 14px "Press Start 2P", monospace; padding: 6px 5px; }
+    .cur dt { color: var(--pink); } .cur dd { margin: 0 0 8px; }
+    .song { display: flex; align-items: center; gap: 10px; }
+    .song .eq { display: flex; gap: 2px; align-items: flex-end; height: 22px; } .song .eq i { width: 4px; background: var(--lime); animation: eq .9s ease-in-out infinite alternate; }
+    .song .eq i:nth-child(2) { animation-delay: -.3s; } .song .eq i:nth-child(3) { animation-delay: -.6s; } .song .eq i:nth-child(4) { animation-delay: -.15s; }
+    @keyframes eq { from { height: 4px; } to { height: 22px; } }
+
+    [data-where] { position: relative; }
+    .stats { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; } .stats b { font: 18px "Press Start 2P", monospace; color: var(--lime); margin-right: 6px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+    .tabs button { font: 10px "Press Start 2P", monospace; background: #000; color: var(--cyan); border: 2px solid var(--cyan); padding: 7px 10px; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--cyan); color: #000; }
+    .fmap { min-height: 160px; background: rgba(0,0,0,.35); }
+    .fmap[hidden] { display: none; }
+    .fmap svg { display: block; width: 100%; height: auto; }
+    .fmap path { fill: var(--land); stroke: #07031a; stroke-width: .7; }
+    [data-fmap="us"] path { stroke-width: 1.2; }
+    .fmap .v { fill: var(--visit); cursor: pointer; } .fmap .l { fill: var(--lived); cursor: pointer; } .fmap .p { fill: var(--passed); cursor: pointer; }
+    .fmap .dot { stroke: #07031a; stroke-width: 1.5; }
+    .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: var(--lime); }
+    .fmap .city { fill: #ffe14f; stroke: #07031a; stroke-width: 1; }
+    .fmap .clab { font: 22px "VT323", monospace; fill: #fff; paint-order: stroke; stroke: #07031a; stroke-width: 4px; pointer-events: none; }
+    .zoomctl button { background: #000 !important; color: var(--cyan) !important; border-color: var(--cyan) !important; }
+    .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); background: #000; border: 2px solid var(--lime); padding: 4px 9px; white-space: nowrap; opacity: 0; z-index: 3; }
+    .tip.on { opacity: 1; } .tip b { display: block; color: var(--lime); } .tip span { color: var(--muted); }
+    .key { display: flex; gap: 14px; margin-top: 8px; color: var(--muted); flex-wrap: wrap; }
+    .key i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+    .places { margin-top: 8px; color: var(--muted); } .places .pl.l { color: var(--pink); }
+
+    .top8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+    .top8 a { text-decoration: none; } .top8 img, .top8 .ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--cyan); margin-bottom: 3px; transition: transform .2s; }
+    .top8 a:nth-child(odd) img, .top8 a:nth-child(odd) .ph { border-color: var(--pink); }
+    .top8 a:hover img, .top8 a:hover .ph { transform: rotate(-4deg) scale(1.06); }
+    .top8 .ph { background: #000; color: var(--muted); display: grid; place-items: center; font-size: 34px; }
+    .blog p + p { margin-top: 8px; } .blog small { color: var(--pink); }
+    .foot { text-align: center; color: var(--muted); padding: 10px 0 30px; }
+    .foot img { image-rendering: pixelated; }
+    .btn88 { display: inline-block; width: 88px; height: 31px; border: 1px solid #fff; font: 7px/29px "Press Start 2P", monospace; color: #000; margin: 0 3px; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { .marq span, .title h1, .sparkle, .song .eq i { animation: none; } .marq span { padding-left: 0; } }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .title h1 { font-size: 22px; } .pic img { max-width: 220px; margin: 0 auto; } }
+    /* Theme layer: the same profile with a different layout code. */
+    :root { --pink: #a30d1d; --cyan: #b9b9b9; --lime: #e23a4a; --ink: #eee5e5; --muted: #a89a9a; --box: rgba(10,4,5,.9);
+      --land: #2a1a1c; --visit: #c9c0c0; --lived: #c0142a; --passed: #5d4447; }
+    body { font: 18px/1.5 "IM Fell English", Georgia, serif; background: #0b0506 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120' viewBox='0 0 80 120'%3E%3Cg fill='%233a0b12'%3E%3Cpath d='M40 8c6 10 16 14 16 26 0 9-7 14-16 14s-16-5-16-14c0-12 10-16 16-26z'/%3E%3Cpath d='M40 52c3 8 12 10 12 20 0 7-6 12-12 12s-12-5-12-12c0-10 9-12 12-20z' opacity='.7'/%3E%3Cpath d='M40 88c8 4 14 12 14 20H26c0-8 6-16 14-20z'/%3E%3Cpath d='M0 60c10-6 20 0 20 10S10 82 0 76zM80 60c-10-6-20 0-20 10s10 12 20 6z'/%3E%3Ccircle cx='40' cy='34' r='4' fill='%23000' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") repeat; background-size: 80px 120px; background-attachment: fixed; }
+    a { color: #e8c6c6; } a:hover { color: var(--lime); }
+    .marq { background: #000; color: #e8c6c6; border-bottom: 2px solid var(--pink); font: italic 17px "IM Fell English", serif; }
+    .title h1 { font: 64px/1.2 "Pirata One", serif; background-image: linear-gradient(90deg, #e23a4a, #f4d6d6, #ff9a9a, #f4d6d6, #e23a4a); filter: drop-shadow(0 0 10px rgba(226,58,74,.45)); }
+    .sparkle { color: var(--lime); }
+    .box { border: 1px solid var(--pink); box-shadow: 0 0 0 4px rgba(0,0,0,.6), 0 0 0 5px #3a0b12, 0 12px 30px rgba(0,0,0,.8); } .box.c { border-color: #6b6b6b; box-shadow: 0 0 0 4px rgba(0,0,0,.6), 0 0 0 5px #333, 0 12px 30px rgba(0,0,0,.8); }
+    .box h3, .box.c h3 { font: 24px "Pirata One", serif; letter-spacing: .04em; background: linear-gradient(#5a0711, #2a0308); color: #f4d6d6; text-shadow: 0 2px 0 #000; padding: 6px 12px; border-bottom: 1px solid var(--pink); }
+    .box.c h3 { background: linear-gradient(#3b3b3b, #141414); border-color: #6b6b6b; }
+    .tabs button { font: 20px "Pirata One", serif; color: #e8c6c6; border: 1px solid var(--pink); background: #000; padding: 2px 14px; } .tabs button[aria-selected="true"] { background: var(--pink); color: #fff; }
+    .stats b { font: 32px "Pirata One", serif; color: var(--lime); }
+    .fmap { background: rgba(0,0,0,.5); } .fmap path, .fmap .dot { stroke: #0b0506; } .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: #f4d6d6; }
+    .fmap .city { fill: #f4d6d6; stroke: #0b0506; } .fmap .clab { font: 22px "Pirata One", serif; fill: #f4d6d6; stroke: #0b0506; }
+    .zoomctl button { color: #e8c6c6 !important; border-color: var(--pink) !important; }
+    .tip { border: 1px solid var(--pink); } .tip b { color: #f4d6d6; font-family: "Pirata One", serif; font-size: 20px; }
+    .pic img { border: 2px solid #000; box-shadow: 0 0 0 2px var(--pink), 0 0 20px rgba(163,13,29,.6); filter: contrast(1.05) saturate(.85); }
+    .online { color: #e8c6c6; } .online::before { content: "\2020 "; color: var(--lime); } .mood b, .cur dt { color: var(--lime); font-style: italic; }
+    .counter .digits span { background: #000; color: var(--lime); border-color: #3a0b12; font: 20px "Pirata One", serif; }
+    .song .eq i { background: var(--lime); } .key span[style] { color: #f4d6d6 !important; } .places .pl.l { color: var(--lime); }
+    .top8 img, .top8 .ph { border-color: #6b6b6b; filter: saturate(.8); } .top8 a:nth-child(odd) img, .top8 a:nth-child(odd) .ph { border-color: var(--pink); }
+    .btn88 { font-family: Georgia, serif; font-size: 8px; color: #fff; border-color: #6b6b6b; }
+  </style>
+</head>
+<body>
+  <div class="marq"><span>&#8224; welcome to my page &#8224; if you got past the question, you're officially a friend &#8224; leave a comment &#8224; don't share the answer &#8224;</span></div>
+  <div class="page">
+    <div class="title">
+      <h1>Ryan's Page</h1>
+      <p><span class="sparkle">&#8224;</span> friends only <span class="sparkle">&#8224;</span> <a href="https://www.ryangrunwald.com">main site</a> &middot; <a href="../signout">sign out</a> <span class="sparkle">&#8224;</span></p>
+    </div>
+
+    <div class="grid">
+      <aside>
+        <div class="box">
+          <h3>&#9733; Ryan &#9733;</h3>
+          <div class="pic"><img src="/img/ryan.jpg" alt="Ryan" />
+            <p class="mood"><b>mood:</b> placeholder &#9787;</p>
+            <p class="online">online now!</p>
+          </div>
+        </div>
+        <div class="box c">
+          <h3>Find me</h3>
+          <div class="b links">
+            <a href="#instagram" data-todo="Instagram link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
+            <a href="#facebook" data-todo="Facebook link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg>Facebook</a>
+            <a href="mailto:hello@ryangrunwald.com">&#9993; Message me</a>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Currently</h3>
+          <dl class="b cur">
+            <dt>reading::</dt><dd>nothing yet</dd>
+            <dt>watching::</dt><dd>taking suggestions</dd>
+            <dt>listening::</dt><dd><span class="song"><span class="eq"><i></i><i></i><i></i><i></i></span> placeholder song</span></dd>
+          </dl>
+        </div>
+        <div class="box c counter">
+          <h3>Visitors</h3>
+          <div class="b">u are visitor #<br><span class="digits"><span>0</span><span>0</span><span>0</span><span>4</span><span>2</span><span>7</span></span></div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="box blog">
+          <h3>Latest blog entry</h3>
+          <div class="b"><p><small>12/24/2026</small><br>Placeholder: a line or two on what you're up to.</p></div>
+        </div>
+
+        <div class="box c">
+          <h3>Where I've Been</h3>
+          <div class="b" data-where>
+            <div class="stats"><span><b data-count="countries">0</b>countries</span><span><b data-count="states">0</b>states</span><span><b data-count="pct">0%</b>of world</span></div>
+            <div class="tabs" role="tablist"><button data-tab="world">World</button><button data-tab="us">USA</button></div>
+            <div class="fmap" data-fmap="world"></div>
+            <div class="fmap" data-fmap="us"></div>
+            <div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span style="color:#ffe14f">&#9733; Cities I've lived in</span></div>
+            <p class="places" data-list data-sep=" &middot; "></p>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Ryan's Top 8</h3>
+          <div class="b top8">
+            <a href="#"><img src="/static/img/xmap/id.jpg" alt="" />Jakarta</a>
+            <a href="#"><img src="/static/img/xmap/bt.jpg" alt="" />Bhutan</a>
+            <a href="#"><img src="/static/img/xmap/co.jpg" alt="" />Colombia</a>
+            <a href="#"><img src="/static/img/xmap/oss.jpg" alt="" />Deployed</a>
+            <a href="#"><span class="ph">?</span>ur pic</a>
+            <a href="#"><span class="ph">?</span>ur pic</a>
+            <a href="#"><span class="ph">?</span>ur pic</a>
+            <a href="#"><span class="ph">?</span>ur pic</a>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="foot">
+      <span class="btn88" style="background:var(--lime)">BEST VIEWED IN</span><span class="btn88" style="background:var(--pink)">ANY BROWSER</span><span class="btn88" style="background:var(--cyan)">MADE W/ HTML</span>
+      <p style="margin-top:10px">&copy; 2026 Ryan Grunwald &middot; pls don't share the answer</p>
+    </div>
+  </div>
+  <a href="../" style="position:fixed;left:16px;bottom:16px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
+  <script src="../where.js"></script>
+</body>
+</html>
