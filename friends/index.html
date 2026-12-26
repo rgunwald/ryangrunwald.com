@@ -144,23 +144,11 @@
             <a href="#snapchat" data-todo="Snapchat link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 0 5 2.2 5 5.2v2.3l1.6-.5c.6-.2 1 .6.5 1l-1.9 1.2c.6 1.7 1.9 3 3.6 3.6-.4.9-1.6 1.1-2.6 1.3l-.4 1.3c-1.3-.2-2.6.1-3.6.9-.7.5-1.4.8-2.2.8s-1.5-.3-2.2-.8c-1-.8-2.3-1.1-3.6-.9l-.4-1.3c-1-.2-2.2-.4-2.6-1.3 1.7-.6 3-1.9 3.6-3.6L4.9 11c-.5-.4-.1-1.2.5-1L7 10.5V8.2C7 5.2 9 3 12 3z"/></svg>Snapchat</a>
             <a href="#strava" data-todo="Strava link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2 4 14h3.6L10 9.3l2.4 4.7H16zM16 14l-1.8 3.6L12.4 14H9.8l4.4 8 4.4-8z"/></svg>Strava</a>
             <a href="#hevy" data-todo="Hevy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Hevy</a>
-            <a href="#switch" class="fcode" data-code="SW-0000-0000-0000" data-todo="Switch friend code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13" r=".9" fill="currentColor" stroke="none"/></svg>Switch <small>SW-0000-0000-0000</small></a>
+            <a href="#nintendo" class="fcode" data-code="SW-2813-9369-1109" title="Click to copy my Switch friend code"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2.5H7.2A4.7 4.7 0 0 0 2.5 7.2v9.6a4.7 4.7 0 0 0 4.7 4.7h3.3zM9 20H7.2A3.2 3.2 0 0 1 4 16.8V7.2A3.2 3.2 0 0 1 7.2 4H9z"/><circle cx="6.8" cy="8.2" r="1.7"/><path d="M13.5 2.5h3.3a4.7 4.7 0 0 1 4.7 4.7v9.6a4.7 4.7 0 0 1-4.7 4.7h-3.3z"/><circle cx="17.2" cy="13.6" r="1.9" fill="#0c0628"/></svg>Nintendo <small>SW-2813-9369-1109</small></a>
             <a href="mailto:hello@ryangrunwald.com">&#9993; Message me</a>
           </div>
         </div>
-        <div class="box">
-          <h3>Flair</h3>
-          <div class="b flair"><span class="pin p0">map nerd</span><span class="pin p1">47/50 states</span><span class="pin p2">will travel for food</span><span class="pin p3">cheesehead</span><span class="pin p4">coffee first</span><span class="pin p5">ask me about my map</span><span class="pin p0">policy wonk</span><span class="pin p1">flight tested</span><span class="pin p2">go pack go</span><span class="pin p3">I &#9829; WI</span><span class="pin p4">window seat</span><span class="pin p5">dad jokes</span></div>
-        </div>
-        <div class="box c">
-          <h3>Currently</h3>
-          <dl class="b cur">
-            <dt>reading::</dt><dd>nothing yet</dd>
-            <dt>watching::</dt><dd>taking suggestions</dd>
-            <dt>listening::</dt><dd><span class="song"><span class="eq"><i></i><i></i><i></i><i></i></span> placeholder song</span></dd>
-          </dl>
-        </div>
-        <div class="box c counter">
+        <div class="box counter">
           <h3>Visitors</h3>
           <div class="b">u are visitor #<br><span class="digits"><span>0</span><span>0</span><span>0</span><span>4</span><span>2</span><span>7</span></span></div>
         </div>
@@ -168,24 +156,20 @@
 
       <main>
         <div class="box c player">
-          <h3>&#9835; Profile song</h3>
+          <h3>&#9835; Music</h3>
           <div class="b"><button type="button" aria-label="Play">&#9654;</button><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span class="now">profile song</span></div>
         </div>
 
-        <div class="box year">
-          <h3><span data-year="year">2026</span> so far</h3>
+        <div class="box" id="wall">
+          <h3>The Wall</h3>
           <div class="b">
-            <div><b data-year="miles">&mdash;</b><span>miles</span></div>
-            <div><b data-year="flights">&mdash;</b><span>flights</span></div>
-            <div><b data-year="countries">&mdash;</b><span>countries</span></div>
-            <div><b data-year="states">&mdash;</b><span>states</span></div>
-            <div><b data-year="workouts">&mdash;</b><span>workouts</span></div>
+            <form class="wall-form">
+              <input name="name" maxlength="40" placeholder="ur name" autocomplete="name" required />
+              <textarea name="text" maxlength="500" rows="3" placeholder="write something on Ryan's wall..." required></textarea>
+              <div class="row"><span class="msg" aria-live="polite"></span><button type="submit">post</button></div>
+            </form>
+            <div class="wall-posts"><p class="empty">loading the wall&hellip;</p></div>
           </div>
-        </div>
-
-        <div class="box blog">
-          <h3>Latest blog entry</h3>
-          <div class="b"><p><small>12/24/2026</small><br>Placeholder: a line or two on what you're up to.</p></div>
         </div>
 
         <div class="box c">
@@ -200,8 +184,19 @@
           </div>
         </div>
 
-        <div class="box">
-          <h3>Ryan's Top 8</h3>
+        <div class="box year">
+          <h3><span data-year="year">2026</span> so far</h3>
+          <div class="b">
+            <div><b data-year="miles">&mdash;</b><span>miles</span></div>
+            <div><b data-year="flights">&mdash;</b><span>flights</span></div>
+            <div><b data-year="countries">&mdash;</b><span>countries</span></div>
+            <div><b data-year="states">&mdash;</b><span>states</span></div>
+            <div><b data-year="workouts">&mdash;</b><span>workouts</span></div>
+          </div>
+        </div>
+
+        <div class="box c">
+          <h3>Pictures</h3>
           <div class="b top8">
             <a href="#"><img src="/static/img/xmap/id.jpg" alt="" />Jakarta</a>
             <a href="#"><img src="/static/img/xmap/bt.jpg" alt="" />Bhutan</a>
@@ -213,16 +208,19 @@
             <a href="#"><span class="ph">?</span>ur pic</a>
           </div>
         </div>
-        <div class="box c" id="wall">
-          <h3>The Wall</h3>
-          <div class="b">
-            <form class="wall-form">
-              <input name="name" maxlength="40" placeholder="ur name" autocomplete="name" required />
-              <textarea name="text" maxlength="500" rows="3" placeholder="write something on Ryan's wall..." required></textarea>
-              <div class="row"><span class="msg" aria-live="polite"></span><button type="submit">post</button></div>
-            </form>
-            <div class="wall-posts"><p class="empty">loading the wall&hellip;</p></div>
-          </div>
+
+        <div class="box">
+          <h3>Currently</h3>
+          <dl class="b cur">
+            <dt>watching::</dt><dd>taking suggestions</dd>
+            <dt>reading::</dt><dd>nothing yet</dd>
+            <dt>playing::</dt><dd>nothing yet</dd>
+          </dl>
+        </div>
+
+        <div class="box c">
+          <h3>Flair</h3>
+          <div class="b flair"><span class="pin p0">map nerd</span><span class="pin p1">47/50 states</span><span class="pin p2">will travel for food</span><span class="pin p3">cheesehead</span><span class="pin p4">coffee first</span><span class="pin p5">ask me about my map</span><span class="pin p0">policy wonk</span><span class="pin p1">flight tested</span><span class="pin p2">go pack go</span><span class="pin p3">I &#9829; WI</span><span class="pin p4">window seat</span><span class="pin p5">dad jokes</span></div>
         </div>
       </main>
     </div>
