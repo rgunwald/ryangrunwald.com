@@ -10,6 +10,11 @@
     var k = el.getAttribute('data-year');
     el.textContent = k === 'year' ? (Y.year || new Date().getFullYear()) : (Y[k] == null ? '\u2014' : Number(Y[k]).toLocaleString());
   });
+  // No numbers yet: say so instead of a row of dashes.
+  var yb = $('.year .b');
+  if (yb && !Object.keys(Y).some(function (k) { return k !== 'year' && Y[k] != null; })) {
+    yb.innerHTML = '<p class="soon">coming soon</p>';
+  }
 
   // ---- Profile song: plays on arrival where the browser allows sound, otherwise on the first click or key press.
   var S = window.SONG || {}, player = $('.player');

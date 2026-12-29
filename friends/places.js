@@ -23,7 +23,7 @@ window.PLACES = {
 
 // "So far this year" counter on the friends page. Leave a value as null to show a dash.
 window.YEAR = {
-  year: 2026,
+  year: null,
   miles: null,      // miles run/ridden (Strava)
   flights: null,
   countries: null,  // countries visited this year

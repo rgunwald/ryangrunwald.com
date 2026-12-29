@@ -2,7 +2,7 @@
 //
 // Data lives in the private Vercel Blob store "friends-wall" (env var BLOB_READ_WRITE_TOKEN):
 //   wall/<time>-<id>.json   one file per Wall post: { name, text, at }
-//   pokes/<time>-<id>       one empty file per poke (the count is the number of files)
+//   poke/<time>-<id>        one empty file per poke (the count is the number of files)
 // To remove a Wall post, delete its file in the Vercel dashboard (Storage > friends-wall).
 //
 // Only signed-in friends can use it: the request must carry the same friends_ok cookie
@@ -62,7 +62,7 @@ const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u00
 
 export async function GET(request) {
   if (!(await signedIn(request))) return json({ error: 'not signed in' }, 401);
-  const [posts, pokes] = await Promise.all([readWall(), listAll('pokes/').then((b) => b.length)]);
+  const [posts, pokes] = await Promise.all([readWall(), listAll('poke/').then((b) => b.length)]);
   return json({ posts, pokes });
 }
 
@@ -71,8 +71,8 @@ export async function POST(request) {
   let body = {};
   try { body = await request.json(); } catch {}
   if (body.op === 'poke') {
-    await put(`pokes/${stamp()}`, '1', { access: 'private', addRandomSuffix: false, contentType: 'text/plain' });
-    return json({ pokes: (await listAll('pokes/')).length });
+    await put(`poke/${stamp()}`, '1', { access: 'private', addRandomSuffix: false, contentType: 'text/plain' });
+    return json({ pokes: (await listAll('poke/')).length });
   }
   if (body.op === 'post') {
     const name = clean(body.name, MAX_NAME);
