@@ -28,7 +28,6 @@ window.YEAR = {
   flights: null,
   countries: null,  // countries visited this year
   states: null,     // states visited this year
-  workouts: null,   // workouts logged (Hevy)
 };
 
 // Profile song: put the audio file in friends/ and set its name here (null = no song yet).

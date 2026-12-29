@@ -104,7 +104,7 @@
     .player .now { flex: 1; color: var(--ink); font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player .eq { display: flex; gap: 2px; align-items: flex-end; height: 22px; } .player .eq i { width: 4px; height: 4px; background: var(--lime); }
     .player.playing .eq i { animation: eq .9s ease-in-out infinite alternate; } .player.playing .eq i:nth-child(2n) { animation-delay: -.4s; } .player.playing .eq i:nth-child(3n) { animation-delay: -.7s; }
-    .year .b { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 14px; gap: 8px; text-align: center; }
+    .year .b { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 14px; gap: 8px; text-align: center; }
     .year b { display: block; font: 18px "Press Start 2P", monospace; color: var(--lime); text-shadow: 0 0 8px rgba(182,255,59,.5); margin-bottom: 6px; }
     .year .b span { color: var(--muted); }
     .wall-form { display: grid; gap: 8px; margin-bottom: 12px; }
@@ -163,7 +163,6 @@
             <div><b data-year="flights">&mdash;</b><span>flights</span></div>
             <div><b data-year="countries">&mdash;</b><span>countries</span></div>
             <div><b data-year="states">&mdash;</b><span>states</span></div>
-            <div><b data-year="workouts">&mdash;</b><span>workouts</span></div>
           </div>
         </div>
         <div class="box c">
