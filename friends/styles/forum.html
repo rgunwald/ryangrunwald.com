@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Friends of Ryan :: View topic - Ryan's page thread</title>
+  <script src="../places.js"></script>
+  <style>
+    /* A generic mid-2000s message board: banner, breadcrumbs, a pinned thread where each section is a post. */
+    :root { --hd: #006699; --hd2: #0b5f8a; --row1: #efefef; --row2: #dee3e7; --line: #98aab1; --link: #006699; --ink: #000; --muted: #555;
+      --land: #dfe5e8; --visit: #4b8fb8; --lived: #006699; --passed: #b6cfdd; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #e5e5e5; color: var(--ink); font: 12px/1.45 Verdana, Arial, Helvetica, sans-serif; }
+    a { color: var(--link); } a:hover { color: #dd6900; }
+    .wrap { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #a9b8c2; border-top: 0; padding: 0 10px 20px; }
+    .banner { display: flex; align-items: center; gap: 14px; padding: 14px 6px; }
+    .logo { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9fd4f0, #006699 70%); display: grid; place-items: center; color: #fff; font: bold 22px Georgia, serif; box-shadow: inset -3px -3px 0 rgba(0,0,0,.2); }
+    .banner h1 { font: bold 24px "Trebuchet MS", Verdana, sans-serif; color: #006699; } .banner p { color: var(--muted); }
+    .ulinks { margin-left: auto; text-align: right; font-size: 11px; } .ulinks a { margin-left: 10px; font-weight: bold; }
+    .crumbs { background: var(--row1); border: 1px solid var(--line); padding: 5px 8px; font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .crumbs span { font-weight: normal; color: var(--muted); }
+    .ttl { display: flex; justify-content: space-between; align-items: end; margin: 4px 0 6px; gap: 10px; flex-wrap: wrap; }
+    .ttl h2 { font: bold 17px "Trebuchet MS", Verdana, sans-serif; } .ttl h2 em { color: #dd6900; font-style: normal; }
+    .pbtn { display: inline-block; background: linear-gradient(#fff, #cfdbe2); border: 1px solid #7b98a8; border-radius: 3px; padding: 3px 10px; font: bold 11px Verdana, sans-serif; color: #004466; text-decoration: none; margin-left: 4px; }
+    table.posts { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+    .posts th { background: linear-gradient(var(--hd), var(--hd2)); color: #fff; font-size: 11px; padding: 5px 8px; text-align: left; }
+    .posts td { vertical-align: top; border-top: 1px solid #fff; }
+    .posts tr.r1 td { background: var(--row1); } .posts tr.r2 td { background: var(--row2); }
+    .posts td.user { width: 160px; padding: 8px; border-right: 1px solid #fff; font-size: 11px; }
+    .user b { display: block; font-size: 13px; color: #aa0000; } .user .rank { color: var(--muted); margin-bottom: 6px; }
+    .user img { display: block; width: 100px; height: 100px; object-fit: cover; object-position: top; border: 1px solid #888; margin: 4px 0 6px; }
+    .user .pips { color: #dd6900; letter-spacing: 1px; }
+    .posts td.msg { padding: 0; }
+    .phd { display: flex; justify-content: space-between; gap: 10px; padding: 5px 10px; border-bottom: 1px solid #c3ccd2; font-size: 11px; color: var(--muted); }
+    .phd b { color: var(--ink); }
+    .pbody { padding: 10px 12px 12px; font-size: 13px; }
+    .pbody p + p { margin-top: 8px; }
+    .quote { border: 1px solid #c3ccd2; background: #fafafa; margin: 6px 0; } .quote div:first-child { background: #e8edf0; font-weight: bold; font-size: 11px; padding: 3px 8px; } .quote div + div { padding: 6px 8px; }
+    .sig { border-top: 1px dashed #aab5bc; margin: 10px 12px 0; padding: 6px 0 8px; font-size: 11px; color: var(--muted); font-style: italic; }
+    .pft { display: flex; justify-content: space-between; padding: 4px 10px 8px; font-size: 11px; }
+    .posts tr.sp td { height: 6px; background: #c8d1d7; }
+
+    [data-where] { position: relative; }
+    .stats { margin-bottom: 6px; } .stats b { color: #aa0000; }
+    .tabs { margin-bottom: 6px; } .tabs button { font: bold 11px Verdana, sans-serif; background: linear-gradient(#fff, #cfdbe2); border: 1px solid #7b98a8; border-radius: 3px; padding: 2px 10px; cursor: pointer; color: #004466; }
+    .tabs button[aria-selected="true"] { background: #006699; color: #fff; }
+    .fmap { border: 1px solid #b7c3ca; background: #fff; min-height: 150px; }
+    .fmap[hidden] { display: none; }
+    .fmap svg { display: block; width: 100%; height: auto; }
+    .fmap path { fill: var(--land); stroke: #fff; stroke-width: .7; }
+    [data-fmap="us"] path { stroke-width: 1.2; }
+    .fmap .v { fill: var(--visit); cursor: pointer; } .fmap .l { fill: var(--lived); cursor: pointer; } .fmap .p { fill: var(--passed); cursor: pointer; }
+    .fmap .dot { stroke: #fff; stroke-width: 1.5; }
+    .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: #dd6900; }
+    .fmap .city { fill: #dd6900; stroke: #fff; stroke-width: 1; }
+    .fmap .clab { font: bold 13px Verdana, sans-serif; fill: #000; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+    .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); background: #fffff0; border: 1px solid #7b98a8; padding: 3px 7px; font-size: 11px; white-space: nowrap; opacity: 0; z-index: 3; }
+    .tip.on { opacity: 1; } .tip b { display: block; } .tip span { color: var(--muted); }
+    .key { display: flex; gap: 12px; margin-top: 5px; color: var(--muted); font-size: 11px; flex-wrap: wrap; }
+    .key i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+    .places { margin-top: 6px; font-size: 12px; } .places .pl.l { font-weight: bold; }
+
+    .imgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+    .imgs figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #888; } .imgs figcaption { font-size: 11px; color: var(--muted); }
+    ul.list { margin: 6px 0 0 20px; }
+    .links a { display: inline-flex; align-items: center; gap: 5px; margin-right: 16px; font-weight: bold; } .links svg { width: 14px; height: 14px; }
+    .who { margin-top: 12px; border: 1px solid var(--line); } .who div:first-child { background: linear-gradient(var(--hd), var(--hd2)); color: #fff; font-weight: bold; font-size: 11px; padding: 4px 8px; } .who div + div { background: var(--row1); padding: 6px 8px; font-size: 11px; }
+    .foot { text-align: center; font-size: 10px; color: var(--muted); margin: 10px 0 40px; }
+    @media (max-width: 700px) {
+      .ulinks { display: none; }
+      .posts td.user { width: 86px; padding: 6px; } .user img { width: 64px; height: 64px; } .user .extra { display: none; }
+      .imgs { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div class="logo">R</div>
+      <div><h1>Friends of Ryan Forums</h1><p>Members only. Please don't share the answer.</p></div>
+      <div class="ulinks"><a href="#faq">FAQ</a><a href="#map">Search</a><a href="https://www.ryangrunwald.com">Main Site</a><a href="../signout">Log out [ friend ]</a></div>
+    </div>
+    <div class="crumbs"><div><a href="#">Board index</a> &raquo; <a href="#">General</a> &raquo; <a href="#">Ryan's page thread</a></div><span>All times are UTC - 6 hours</span></div>
+
+    <div class="ttl">
+      <h2><em>Sticky:</em> [OFFICIAL] Ryan's page thread (READ FIRST)</h2>
+      <div><a class="pbtn" href="#links">post reply</a><a class="pbtn" href="#links">new topic</a></div>
+    </div>
+
+    <table class="posts">
+      <tr><th>Author</th><th>Message</th></tr>
+
+      <tr class="r1"><td class="user"><b>Ryan</b><div class="rank">Site Admin</div><img src="/img/ryan.jpg" alt="" /><div class="pips">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="extra">Joined: Dec 2026<br>Posts: 5<br>Location: wherever</div></td>
+        <td class="msg"><div class="phd"><span><b>Post subject:</b> Welcome!</span><span>Posted: Thu Dec 24, 2026 1:23 pm</span></div>
+          <div class="pbody"><p>Welcome to the forums! If you're reading this, you got past the question, so you're officially a friend.</p><p><b>Lately:</b> placeholder, a line or two on what you're up to.</p><p>Rules: be nice, and don't share the answer. &#9786;</p></div>
+          <div class="sig">"Placeholder signature quote."</div>
+          <div class="pft"><a href="#">Back to top</a><span><a class="pbtn" href="#">profile</a><a class="pbtn" href="#">quote</a></span></div></td></tr>
+      <tr class="sp"><td colspan="2"></td></tr>
+
+      <tr class="r2" id="map"><td class="user"><b>Ryan</b><div class="rank">Site Admin</div><div class="extra">Posts: 5</div></td>
+        <td class="msg"><div class="phd"><span><b>Post subject:</b> Re: Where I've been [MAP]</span><span>Posted: Thu Dec 24, 2026 1:31 pm</span></div>
+          <div class="pbody" data-where>
+            <div class="stats">Count so far: <b data-count="countries">0</b> countries, <b data-count="states">0</b> of 50 states, <b data-count="pct">0%</b> of the world.</div>
+            <div class="tabs" role="tablist"><button data-tab="world">World</button> <button data-tab="us">USA</button></div>
+            <div class="fmap" data-fmap="world"></div>
+            <div class="fmap" data-fmap="us"></div>
+            <div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span style="color:#dd6900">&#9733; Cities I've lived in</span></div>
+            <div class="quote"><div>Full list:</div><div class="places" data-list></div></div>
+          </div>
+          <div class="pft"><a href="#">Back to top</a><span><a class="pbtn" href="#">quote</a></span></div></td></tr>
+      <tr class="sp"><td colspan="2"></td></tr>
+
+      <tr class="r1"><td class="user"><b>Ryan</b><div class="rank">Site Admin</div><div class="extra">Posts: 5</div></td>
+        <td class="msg"><div class="phd"><span><b>Post subject:</b> Re: pics</span><span>Posted: Thu Dec 24, 2026 1:40 pm</span></div>
+          <div class="pbody"><p>A few pics (56k warning lol):</p>
+            <div class="imgs">
+              <figure><img src="/static/img/xmap/id.jpg" alt="" /><figcaption>Jakarta</figcaption></figure>
+              <figure><img src="/static/img/xmap/bt.jpg" alt="" /><figcaption>Bhutan</figcaption></figure>
+              <figure><img src="/static/img/xmap/co.jpg" alt="" /><figcaption>Colombia</figcaption></figure>
+              <figure><img src="/static/img/xmap/oss.jpg" alt="" /><figcaption>Deployed</figcaption></figure>
+            </div></div>
+          <div class="pft"><a href="#">Back to top</a><span><a class="pbtn" href="#">quote</a></span></div></td></tr>
+      <tr class="sp"><td colspan="2"></td></tr>
+
+      <tr class="r2"><td class="user"><b>Ryan</b><div class="rank">Site Admin</div><div class="extra">Posts: 5</div></td>
+        <td class="msg"><div class="phd"><span><b>Post subject:</b> Re: what I'm into right now</span><span>Posted: Thu Dec 24, 2026 1:52 pm</span></div>
+          <div class="pbody"><ul class="list"><li><b>Reading:</b> nothing yet</li><li><b>Watching:</b> taking suggestions</li><li><b>Listening to:</b> nothing yet</li></ul></div>
+          <div class="pft"><a href="#">Back to top</a><span><a class="pbtn" href="#">quote</a></span></div></td></tr>
+      <tr class="sp"><td colspan="2"></td></tr>
+
+      <tr class="r1" id="links"><td class="user"><b>Ryan</b><div class="rank">Site Admin</div><div class="extra">Posts: 5</div></td>
+        <td class="msg"><div class="phd"><span><b>Post subject:</b> Re: keep in touch</span><span>Posted: Thu Dec 24, 2026 2:05 pm</span></div>
+          <div class="pbody links">
+            <a href="#instagram" data-todo="Instagram link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
+            <a href="#facebook" data-todo="Facebook link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg>Facebook</a>
+            <a href="mailto:hello@ryangrunwald.com">&#9993; PM me (e-mail)</a>
+          </div>
+          <div class="pft"><a href="#">Back to top</a><span><a class="pbtn" href="#">quote</a></span></div></td></tr>
+    </table>
+
+    <div class="ttl" style="margin-top:8px"><span>Page <b>1</b> of <b>1</b></span><div><a class="pbtn" href="#links">post reply</a></div></div>
+    <div class="who" id="faq"><div>Who is online</div><div>Users browsing this forum: <b style="color:#aa0000">Ryan</b>, you, and 0 guests</div></div>
+  </div>
+  <p class="foot">Powered by a free bulletin board script &copy; 2026 Ryan Grunwald</p>
+  <a href="../" style="position:fixed;left:16px;bottom:16px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
+  <script src="../where.js"></script>
+</body>
+</html>

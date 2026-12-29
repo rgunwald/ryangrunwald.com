@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Friends of Ryan · Gloss</title>
+  <script src="../places.js"></script>
+  <style>
+    /* A 2008-ish "Web 2.0" nod: candy gloss, soft stripes, a starburst badge, rounded everything, a tag cloud. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { color: #333; font: 15px/1.5 "Lucida Grande", "Trebuchet MS", Verdana, sans-serif;
+      background: #eef6f9 repeating-linear-gradient(-45deg, rgba(255,255,255,.7) 0 14px, transparent 14px 28px); }
+    a { color: #2a7fc1; }
+    .top { background: linear-gradient(#8fd14f 0, #6bbf2a 50%, #57a91c 50%, #4f9a19 100%); border-bottom: 1px solid #3f7c12; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .top .in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 22px; padding: 14px 18px; }
+    .logo { font: bold 32px/1 "Arial Rounded MT Bold", "Varela Round", "Trebuchet MS", sans-serif; color: #fff; letter-spacing: -1.5px; text-shadow: 0 1px 0 rgba(0,0,0,.25);
+      -webkit-box-reflect: below -4px linear-gradient(transparent 55%, rgba(255,255,255,.35)); }
+    .logo i { font-style: normal; color: #f4ffd6; }
+    .beta { position: relative; top: -12px; margin-left: -16px; width: 50px; height: 50px; display: grid; place-items: center; color: #fff; font: bold 11px "Trebuchet MS", sans-serif; text-transform: uppercase; transform: rotate(14deg);
+      background: #ff8a00; clip-path: polygon(50% 0,61% 15%,79% 7%,82% 26%,100% 30%,90% 46%,100% 62%,82% 68%,80% 88%,62% 82%,50% 100%,38% 82%,20% 88%,18% 68%,0 62%,10% 46%,0 30%,18% 26%,21% 7%,39% 15%); }
+    .top nav { margin-left: auto; display: flex; gap: 6px; }
+    .top nav a { color: #fff; text-decoration: none; font-weight: bold; font-size: 13px; padding: 6px 14px; border-radius: 16px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); }
+    .top nav a:hover { background: rgba(255,255,255,.32); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 26px 18px 40px; }
+    .hero { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 1px 0 #fff inset, 0 6px 22px -10px rgba(0,60,90,.35); border: 1px solid #d5e4ea; }
+    .hero img { width: 150px; height: 150px; border-radius: 12px; object-fit: cover; object-position: top; border: 4px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .hero h1 { font: bold 34px/1.1 "Trebuchet MS", sans-serif; color: #2b5f87; letter-spacing: -1px; }
+    .hero h1 span { color: #6bbf2a; }
+    .hero p { color: #667; margin-top: 6px; }
+    .bubble { display: inline-block; margin-top: 12px; background: #fffbe0; border: 1px solid #f0dc7a; border-radius: 12px; padding: 8px 14px; position: relative; font-size: 14px; }
+    .bubble::before { content: ""; position: absolute; left: -9px; top: 12px; border: 8px solid transparent; border-right-color: #f0dc7a; border-left: 0; }
+    .bubble b { color: #c77d00; }
+    .cols { display: grid; grid-template-columns: 1fr 290px; gap: 22px; margin-top: 22px; align-items: start; }
+    .panel { background: #fff; border-radius: 12px; border: 1px solid #d5e4ea; box-shadow: 0 6px 22px -14px rgba(0,60,90,.4); overflow: hidden; margin-bottom: 22px; }
+    .panel h2 { font: bold 16px "Trebuchet MS", sans-serif; color: #fff; padding: 9px 16px; text-shadow: 0 -1px 0 rgba(0,0,0,.25);
+      background: linear-gradient(#5fb0ea 0, #3a95d9 50%, #2a85cb 50%, #2f8ad0 100%); display: flex; justify-content: space-between; align-items: center; }
+    .panel.o h2 { background: linear-gradient(#ffb547 0, #ff9a1f 50%, #f58600 50%, #f78c0a 100%); }
+    .panel.g h2 { background: linear-gradient(#8fd14f 0, #6bbf2a 50%, #57a91c 50%, #5aa61f 100%); }
+    .panel .b { padding: 16px; }
+    .stats { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .stats span { background: #f1f8fc; border: 1px solid #d5e4ea; border-radius: 10px; padding: 6px 12px; color: #667; font-size: 13px; }
+    .stats b { font: bold 22px "Trebuchet MS", sans-serif; color: #2a85cb; margin-right: 4px; }
+    .tabs { display: flex; gap: 4px; } .tabs button { font: bold 12px "Lucida Grande", sans-serif; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.15); color: #fff; padding: 3px 10px; border-radius: 12px; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: #fff; color: #2a85cb; }
+    .fmap { background: #f7fbfd; border-radius: 8px; }
+    .tip { background: #fff; border: 1px solid #c9dbe4; border-radius: 8px; padding: 5px 10px; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15); } .tip b { color: #2b5f87; font-size: 14px; } .tip span { color: #889; }
+    .key { margin-top: 8px; color: #778; font-size: 12px; } .key i { border-radius: 3px; }
+    .cloud { margin-top: 14px; line-height: 1.9; text-align: center; }
+    .cloud .pl { display: inline-block; margin: 0 6px; color: #2a85cb; }
+    .cloud .pl:nth-child(3n) { font-size: 19px; } .cloud .pl:nth-child(4n+1) { font-size: 13px; color: #6bbf2a; } .cloud .pl:nth-child(5n+2) { font-size: 22px; font-weight: bold; } .cloud .pl:nth-child(7n) { color: #f58600; }
+    .cloud .pl.l { font-size: 24px; font-weight: bold; color: #2b5f87; }
+    .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .photos figure { text-align: center; font-size: 12px; color: #778; }
+    .photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.2); margin-bottom: 4px;
+      -webkit-box-reflect: below 2px linear-gradient(transparent 70%, rgba(255,255,255,.25)); }
+    .cur dt { font-weight: bold; color: #2b5f87; font-size: 13px; } .cur dd { margin: 0 0 10px; color: #667; }
+    .social { display: grid; gap: 10px; }
+    .social a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: bold; padding: 10px 16px; border-radius: 22px; text-shadow: 0 -1px 0 rgba(0,0,0,.25);
+      background: linear-gradient(#e2689f 0, #d8457f 50%, #c93370 50%, #cf3a77 100%); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 3px 8px -2px rgba(0,0,0,.3); }
+    .social a.fb { background: linear-gradient(#6b8ed0 0, #4f75c2 50%, #3e64b3 50%, #446ab8 100%); }
+    .social a.ml { background: linear-gradient(#8fd14f 0, #6bbf2a 50%, #57a91c 50%, #5aa61f 100%); }
+    .social a:hover { filter: brightness(1.08); } .social svg { width: 20px; height: 20px; }
+    footer { text-align: center; color: #889; font-size: 12px; padding: 10px 0 40px; }
+    @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } .top nav { display: none; } .hero { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px; } .hero img { width: 96px; height: 96px; } .hero h1 { font-size: 24px; } }
+
+    [data-where] { position: relative; }
+    :root { --land: #e2ebf0; --visit: #5fb0ea; --lived: #2a85cb; --passed: #bfdcf0; }
+    .fmap { min-height: 160px; } .fmap[hidden] { display: none; }
+    .fmap svg { display: block; width: 100%; height: auto; }
+    .fmap path { fill: var(--land); stroke: #fff; stroke-width: .7; }
+    [data-fmap="us"] path { stroke-width: 1.2; }
+    .fmap .v { fill: var(--visit); cursor: pointer; } .fmap .l { fill: var(--lived); cursor: pointer; } .fmap .p { fill: var(--passed); cursor: pointer; }
+    .fmap .dot { stroke: #fff; stroke-width: 1.5; }
+    .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: #ff9a1f; }
+    .fmap .city { fill: #ff9a1f; stroke: #fff; stroke-width: 1; }
+    .fmap .clab { font: bold 13px "Trebuchet MS", sans-serif; fill: #2b5f87; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+    .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; opacity: 0; z-index: 3; transition: opacity .15s; }
+    .tip.on { opacity: 1; } .tip b { display: block; }
+    .key { display: flex; gap: 14px; flex-wrap: wrap; } .key i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+  <div class="top"><div class="in"><span class="logo">friends<i>of</i></span><span class="beta">beta</span>
+    <nav><a href="#map">Map</a><a href="#pics">Photos</a><a href="https://www.ryangrunwald.com">Main site</a><a href="../signout">Sign out</a></nav></div></div>
+  <div class="wrap">
+    <div class="hero"><img src="/img/ryan.jpg" alt="Ryan" /><div>
+      <h1>Hey, it's <span>Ryan</span>.</h1>
+      <p>You got past the question, so you're in. Here's where I've been and what I'm up to.</p>
+      <div class="bubble"><b>Ryan is</b> placeholder: a line or two on what you're up to.</div></div></div>
+    <div class="cols"><main>
+      <section class="panel" id="map" data-where>
+        <h2>Where I've Been <div class="tabs" role="tablist"><button data-tab="world">World</button><button data-tab="us">USA</button></div></h2>
+        <div class="b">
+          <div class="stats"><span><b data-count="countries">0</b>countries</span><span><b data-count="states">0</b>of 50 states</span><span><b data-count="pct">0%</b>of the world</span></div>
+          <div class="fmap" data-fmap="world"></div><div class="fmap" data-fmap="us"></div>
+          <div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span>&#9733; Cities I've lived in</span></div>
+          <div class="cloud" data-list data-sep=" "></div>
+        </div>
+      </section>
+      <section class="panel o" id="pics"><h2>Photos</h2><div class="b photos"><figure><img src="/static/img/xmap/id.jpg" alt="" />Jakarta</figure><figure><img src="/static/img/xmap/bt.jpg" alt="" />Bhutan</figure><figure><img src="/static/img/xmap/co.jpg" alt="" />Colombia</figure><figure><img src="/static/img/xmap/oss.jpg" alt="" />Deployed</figure></div></section>
+    </main><aside>
+      <section class="panel g"><h2>Currently</h2><dl class="b cur"><dt>Reading</dt><dd>Nothing yet</dd><dt>Watching</dt><dd>Taking suggestions</dd><dt>Listening to</dt><dd>Nothing yet</dd></dl></section>
+      <section class="panel"><h2>Keep in Touch</h2><div class="b social">
+        <a href="#instagram" data-todo="Instagram link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a class="fb" href="#facebook" data-todo="Facebook link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg>Facebook</a>
+        <a class="ml" href="mailto:hello@ryangrunwald.com">&#9993; Email</a></div></section>
+    </aside></div>
+  </div>
+  <footer>&copy; 2026 Ryan Grunwald &middot; Please don't share the answer.</footer>
+  <a href="../" style="position:fixed;left:16px;bottom:16px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
+  <script src="../where.js"></script>
+</body>
+</html>

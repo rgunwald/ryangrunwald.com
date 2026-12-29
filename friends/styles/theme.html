@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ryan.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script src="../places.js"></script>
+  <style>
+    /* An early-2010s blog-theme nod: fixed sidebar, single column of posts, warm faded photo filters, notes and reblog icons. */
+    :root { --ink: #2d2d2d; --muted: #9a9a9a; --line: #ececec; --accent: #d9776b; --mint: #7fb9a9; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { color: var(--ink); font: 14px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; background: #f7f5f2; }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+    .side { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; padding: 60px 40px; text-align: center; background: #fff; border-right: 1px solid var(--line); overflow: auto; }
+    .side img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: top; filter: sepia(.2) saturate(1.15) contrast(1.05); box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--line); }
+    .side h1 { font: italic 34px/1.1 Lora, Georgia, serif; margin: 22px 0 8px; }
+    .side p { color: #777; font: italic 15px/1.6 Lora, Georgia, serif; }
+    .side nav { margin-top: 24px; display: grid; gap: 6px; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; }
+    .side nav a { color: var(--ink); } .side nav a:hover { color: var(--accent); text-decoration: none; }
+    .side .soc { display: flex; justify-content: center; gap: 14px; margin-top: 24px; } .side .soc a { color: #aaa; } .side .soc a:hover { color: var(--accent); } .side .soc svg { width: 20px; height: 20px; }
+    .side .cred { position: absolute; left: 0; right: 0; bottom: 24px; color: #c4c4c4; font-size: 11px; }
+    .main { margin-left: 300px; padding: 50px 30px 80px; }
+    .posts { max-width: 560px; margin: 0 auto; }
+    .post { background: #fff; margin-bottom: 40px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .post .c { padding: 22px 26px 8px; }
+    .post h2 { font: italic 24px/1.25 Lora, Georgia, serif; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .post .meta { display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 16px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; border-top: 1px solid var(--line); margin-top: 12px; }
+    .post .meta span:last-child { display: flex; gap: 14px; font-size: 15px; letter-spacing: 0; color: #c4c4c4; } .post .meta span:last-child i { font-style: normal; cursor: pointer; } .post .meta i:hover { color: var(--accent); }
+    .quote { font: 26px/1.4 Lora, Georgia, serif; } .quote::before { content: "\201C"; color: var(--accent); font-size: 60px; line-height: 0; vertical-align: -24px; margin-right: 4px; }
+    .quote + cite { display: block; margin-top: 10px; color: var(--muted); font-style: normal; } .quote + cite::before { content: "\2014  "; }
+    .filt { position: relative; display: block; overflow: hidden; }
+    .filt img { display: block; width: 100%; object-fit: cover; filter: sepia(.28) saturate(1.25) contrast(1.08) brightness(1.04) hue-rotate(-8deg); }
+    .filt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(40,20,0,.38) 100%), linear-gradient(rgba(255,180,120,.08), rgba(60,120,140,.08)); pointer-events: none; }
+    .set { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .set .filt img { aspect-ratio: 1; }
+    .cap { padding: 14px 26px 0; color: #666; font: italic 15px Lora, Georgia, serif; }
+    .chat { list-style: none; } .chat li { padding: 6px 0; } .chat li b { color: var(--mint); margin-right: 6px; } .chat li:nth-child(even) { background: #faf9f7; margin: 0 -26px; padding: 6px 26px; }
+    .tags { padding: 0 26px; color: #bbb; font-size: 12px; } .tags span { margin-right: 8px; }
+    .stats { color: var(--muted); font-size: 13px; margin-bottom: 10px; } .stats b { font: italic 22px Lora, Georgia, serif; color: var(--ink); }
+    .tabs { display: flex; gap: 12px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; } .tabs button { font: inherit; letter-spacing: inherit; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; border-bottom: 1px solid transparent; }
+    .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
+    .fmap { background: #fbfaf8; }
+    .tip { background: #fff; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.15); } .tip b { font: italic 16px Lora, Georgia, serif; } .tip span { color: var(--muted); }
+    .key { margin-top: 8px; font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; } .key i { border-radius: 50%; }
+    .ask { display: grid; gap: 8px; } .ask a { display: flex; align-items: center; gap: 10px; color: var(--ink); padding: 10px 14px; border: 1px solid var(--line); border-radius: 3px; }
+    .ask a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; } .ask svg { width: 18px; height: 18px; }
+    @media (max-width: 860px) { .side { position: static; width: auto; padding: 36px 24px 26px; border: 0; border-bottom: 1px solid var(--line); } .side .cred { display: none; } .main { margin: 0; padding: 26px 12px 60px; } .post .c { padding: 18px 18px 6px; } .post .meta { padding: 10px 18px 14px; } .cap, .tags { padding-left: 18px; padding-right: 18px; } }
+
+    [data-where] { position: relative; }
+    :root { --land: #ebe7e1; --visit: #7fb9a9; --lived: #d9776b; --passed: #cfe3dc; }
+    .fmap { min-height: 160px; } .fmap[hidden] { display: none; }
+    .fmap svg { display: block; width: 100%; height: auto; }
+    .fmap path { fill: var(--land); stroke: #fff; stroke-width: .7; }
+    [data-fmap="us"] path { stroke-width: 1.2; }
+    .fmap .v { fill: var(--visit); cursor: pointer; } .fmap .l { fill: var(--lived); cursor: pointer; } .fmap .p { fill: var(--passed); cursor: pointer; }
+    .fmap .dot { stroke: #fff; stroke-width: 1.5; }
+    .fmap .v:hover, .fmap .l:hover, .fmap .p:hover { fill: #e8b64a; }
+    .fmap .city { fill: #e8b64a; stroke: #fff; stroke-width: 1; }
+    .fmap .clab { font: italic 14px Lora, Georgia, serif; fill: #2d2d2d; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+    .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; opacity: 0; z-index: 3; transition: opacity .15s; }
+    .tip.on { opacity: 1; } .tip b { display: block; }
+    .key { display: flex; gap: 14px; flex-wrap: wrap; } .key i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+  <aside class="side">
+    <img src="/img/ryan.jpg" alt="Ryan" />
+    <h1>ryan.</h1>
+    <p>places, pictures, and whatever I'm into lately. friends only.</p>
+    <nav><a href="#map">where i've been</a><a href="#pics">photos</a><a href="#ask">ask me anything</a><a href="https://www.ryangrunwald.com">main site</a><a href="../signout">sign out</a></nav>
+    <div class="soc"><a href="#instagram" data-todo="Instagram link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a href="#facebook" data-todo="Facebook link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg></a><a href="mailto:hello@ryangrunwald.com" aria-label="Email" style="font-size:18px;line-height:20px">&#9993;</a></div>
+    <div class="cred">please don't share the answer</div>
+  </aside>
+  <div class="main"><div class="posts">
+    <article class="post"><div class="c"><p class="quote">Placeholder: a line or two on what you're up to lately.</p><cite>me, december 2026</cite></div><div class="meta"><span>Dec 24 &middot; 12 notes</span><span><i title="Like">&#9825;</i><i title="Reblog">&#8635;</i></span></div></article>
+
+    <article class="post" id="map" data-where><div class="c">
+      <h2>where i've been <div class="tabs" role="tablist"><button data-tab="world">world</button><button data-tab="us">usa</button></div></h2>
+      <div class="stats"><b data-count="countries">0</b> countries &middot; <b data-count="states">0</b> states &middot; <b data-count="pct">0%</b> of the world</div></div>
+      <div class="fmap" data-fmap="world"></div><div class="fmap" data-fmap="us"></div>
+      <div class="c" style="padding-top:0"><div class="key"><span data-only="world"><i style="background:var(--lived)"></i>Home</span><span data-only="us"><i style="background:var(--lived)"></i>Lived there</span><span><i style="background:var(--visit)"></i>Visited</span><span><i style="background:var(--passed)"></i>Passed through</span><span>&#9733; Cities I've lived in</span></div></div>
+      <div class="tags" data-list data-sep=" "></div>
+      <div class="meta"><span>Dec 20 &middot; 48 notes</span><span><i title="Like">&#9825;</i><i title="Reblog">&#8635;</i></span></div></article>
+
+    <article class="post" id="pics"><div class="set"><a class="filt" href="#pics"><img src="/static/img/xmap/id.jpg" alt="Jakarta" /></a><a class="filt" href="#pics"><img src="/static/img/xmap/bt.jpg" alt="Bhutan" /></a><a class="filt" href="#pics"><img src="/static/img/xmap/co.jpg" alt="Colombia" /></a><a class="filt" href="#pics"><img src="/static/img/xmap/oss.jpg" alt="Deployed" /></a></div>
+      <p class="cap">jakarta, bhutan, colombia, and somewhere deployed.</p>
+      <div class="tags" style="margin-top:8px"><span>#travel</span><span>#throwback</span><span>#nofilter (there's a filter)</span></div><div class="meta"><span>Dec 18 &middot; 31 notes</span><span><i title="Like">&#9825;</i><i title="Reblog">&#8635;</i></span></div></article>
+
+    <article class="post"><div class="c"><h2>currently</h2>
+      <ul class="chat"><li><b>reading:</b> nothing yet</li><li><b>watching:</b> taking suggestions</li><li><b>listening to:</b> nothing yet</li></ul></div><div class="meta"><span>Dec 15 &middot; 7 notes</span><span><i title="Like">&#9825;</i><i title="Reblog">&#8635;</i></span></div></article>
+
+    <article class="post" id="ask"><div class="c"><h2>ask me anything</h2>
+      <div class="ask">
+        <a href="#instagram" data-todo="Instagram link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>instagram</a>
+        <a href="#facebook" data-todo="Facebook link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21z"/></svg>facebook</a>
+        <a href="mailto:hello@ryangrunwald.com">&#9993;&nbsp; email</a></div></div><div class="meta"><span>Dec 12 &middot; 3 notes</span><span><i title="Like">&#9825;</i><i title="Reblog">&#8635;</i></span></div></article>
+  </div></div>
+  <a href="../" style="position:fixed;left:16px;bottom:16px;z-index:50;background:#14181f;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; All style options</a>
+  <script src="../where.js"></script>
+</body>
+</html>
